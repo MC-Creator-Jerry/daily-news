@@ -34,20 +34,22 @@ var SECTION_DEFS = [
   ["\u65B0\u4EA7\u54C1\u53D1\u5E03", "New Product Launch", "\u{1F4E6}", null],
   ["\u793E\u4F1A\u4E0E\u8206\u60C5", "Society & Public Opinion", "\u{1F4F1}", "sec-society"]
 ];
+// 中文查询用宽泛词：窄词（如「科技 新品 突破」）在 Bing News RSS 经常 0 命中，
+// 会导致该栏只有英文信号、条数不足而被整期跳过。宽泛词稳定有 10+ 条命中。
 var SECTION_RSS = {
-  "\u4E0A\u70ED\u641C": ["\u5168\u7403 \u70ED\u8BAE", "trending news today"],
-  "\u519B\u4E8B": ["\u519B\u4E8B \u51B2\u7A81 \u6F14\u4E60", "military news"],
-  "\u8D22\u7ECF": ["\u5168\u7403 \u8D22\u7ECF \u5E02\u573A", "global markets economy"],
-  "AI": ["\u4EBA\u5DE5\u667A\u80FD AI \u53D1\u5E03", "artificial intelligence news"],
-  "\u79D1\u6280": ["\u79D1\u6280 \u65B0\u54C1 \u7A81\u7834", "technology news"],
-  "\u56FD\u9645\u653F\u6CBB": ["\u56FD\u9645 \u5916\u4EA4 \u653F\u6CBB", "world politics"],
-  "\u4EA7\u4E1A\u5546\u4E1A": ["\u4EA7\u4E1A \u4F01\u4E1A \u5546\u4E1A", "industry business"],
-  "\u80FD\u6E90\u4E0E\u6C14\u5019": ["\u80FD\u6E90 \u6C14\u5019 \u78B3\u4E2D\u548C", "energy climate"],
-  "\u533B\u7597\u5065\u5EB7": ["\u533B\u7597 \u5065\u5EB7 \u79D1\u7814", "health medicine"],
+  "\u4E0A\u70ED\u641C": ["\u4ECA\u65E5 \u70ED\u70B9", "trending news today"],
+  "\u519B\u4E8B": ["\u519B\u4E8B \u65B0\u95FB", "military news"],
+  "\u8D22\u7ECF": ["\u8D22\u7ECF \u5E02\u573A", "global markets economy"],
+  "AI": ["\u4EBA\u5DE5\u667A\u80FD AI", "artificial intelligence news"],
+  "\u79D1\u6280": ["\u79D1\u6280 \u65B0\u95FB", "technology news"],
+  "\u56FD\u9645\u653F\u6CBB": ["\u56FD\u9645 \u65B0\u95FB", "world politics"],
+  "\u4EA7\u4E1A\u5546\u4E1A": ["\u5546\u4E1A \u65B0\u95FB", "industry business"],
+  "\u80FD\u6E90\u4E0E\u6C14\u5019": ["\u80FD\u6E90 \u6C14\u5019", "energy climate"],
+  "\u533B\u7597\u5065\u5EB7": ["\u533B\u7597 \u5065\u5EB7", "health medicine"],
   "\u534A\u5BFC\u4F53\u4E0E\u786C\u4EF6": ["\u534A\u5BFC\u4F53 \u82AF\u7247", "semiconductor chip"],
-  "\u822A\u5929\u4E0E\u7A7A\u95F4": ["\u822A\u5929 \u706B\u7BAD \u536B\u661F", "space aerospace launch"],
-  "\u65B0\u4EA7\u54C1\u53D1\u5E03": ["\u65B0\u4EA7\u54C1 \u53D1\u5E03", "new product launch"],
-  "\u793E\u4F1A\u4E0E\u8206\u60C5": ["\u793E\u4F1A \u8206\u60C5", "society news"]
+  "\u822A\u5929\u4E0E\u7A7A\u95F4": ["\u822A\u5929 \u536B\u661F", "space aerospace launch"],
+  "\u65B0\u4EA7\u54C1\u53D1\u5E03": ["\u65B0\u54C1 \u53D1\u5E03", "new product launch"],
+  "\u793E\u4F1A\u4E0E\u8206\u60C5": ["\u793E\u4F1A \u65B0\u95FB", "society news"]
 };
 var ITEM_NOTE_ZH = "\u4EE5\u4E0A\u5185\u5BB9\u6839\u636E\u516C\u5F00\u62A5\u9053\u6574\u7406\uFF0C\u4EC5\u4F9B\u5FEB\u901F\u4E86\u89E3\u4E8B\u4EF6\u8109\u7EDC\u3002\u5EFA\u8BAE\u7ED3\u5408\u591A\u5BB6\u6743\u5A01\u5A92\u4F53\u4E0E\u5B98\u65B9\u901A\u62A5\u4EA4\u53C9\u6838\u5B9E\uFF0C\u4EE5\u83B7\u53D6\u66F4\u5B8C\u6574\u3001\u51C6\u786E\u7684\u4FE1\u606F\u3002\u6211\u4EEC\u5C06\u6301\u7EED\u5173\u6CE8\u4E8B\u6001\u8FDB\u5C55\uFF0C\u5E76\u5728\u540E\u7EED\u66F4\u65B0\u4E2D\u8865\u5145\u5173\u952E\u53D8\u5316\u4E0E\u5F71\u54CD\u3002\u672C\u6761\u4FE1\u606F\u4EC5\u4F9B\u53C2\u8003\uFF0C\u4E0D\u6784\u6210\u4EFB\u4F55\u6295\u8D44\u3001\u51B3\u7B56\u6216\u884C\u52A8\u5EFA\u8BAE\uFF0C\u8BF7\u4EE5\u6743\u5A01\u53D1\u5E03\u4E3A\u51C6\u3002";
 var ITEM_NOTE_EN = "The above is compiled from public reports to help you quickly grasp the event context. We recommend cross-checking with multiple authoritative media and official statements for completeness and accuracy. We will keep monitoring developments and add key changes and impacts in later updates. This information is for reference only and does not constitute investment, decision, or action advice; please rely on authoritative releases.";
@@ -204,11 +206,11 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
   // 只取两个源：Google 英文保时效，Bing 中文自带新闻缩略图。
   // 三个源会让单栏 3 次 fetch × 13 栏触发 Cloudflare 单调用 subrequest 上限。
   const feeds = [
-    { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News", cap: 2 },
-    { base: "https://www.bing.com/news/search?q=", q: zhQuery, tail: "&format=RSS", fallback: "Bing News", cap: 3 }
+    { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News", cap: 3 },
+    { base: "https://www.bing.com/news/search?q=", q: zhQuery, tail: "&format=RSS", fallback: "Bing News", cap: 4 }
   ];
   for (const feed of feeds) {
-    if (signals.length >= maxItems + 2) break;
+    if (signals.length >= 8) break;
     if (!feed.q) continue;
     const u = feed.base + encodeURIComponent(feed.q) + feed.tail;
     let data = "";
