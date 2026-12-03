@@ -121,6 +121,82 @@ async function fetchWithTimeout(url, opts, ms) {
   }
 }
 __name(fetchWithTimeout, "fetchWithTimeout");
+function decodeXml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&");
+}
+__name(decodeXml, "decodeXml");
+function safeImageUrl(raw) {
+  let u = decodeXml(raw || "").trim();
+  if (!u) return "";
+  if (u.indexOf("//") === 0) u = "https:" + u;
+  // Bing 的图片缩略图源站是 http，HTTPS 页面必须用 https，否则被浏览器拦截。
+  if (/^http:\/\/(www\.)?bing\.com\//i.test(u)) u = "https://" + u.slice(7);
+  if (!/^https?:\/\//i.test(u)) return "";
+  try {
+    const p = new URL(u);
+    if (!p.hostname) return "";
+    return p.href;
+  } catch (e) {
+    return "";
+  }
+}
+__name(safeImageUrl, "safeImageUrl");
+function extractRssImage(item, descriptionRaw) {
+  const pats = [
+    /<News:Image>([\s\S]*?)<\/News:Image>/i,
+    /<media:thumbnail[^>]*\burl=["']([^"']+)["']/i,
+    /<media:content[^>]*\burl=["']([^"']+)["'][^>]*\bmedium=["']image/i,
+    /<media:content[^>]*\bmedium=["']image[^>]*\burl=["']([^"']+)["']/i,
+    /<enclosure[^>]*\burl=["']([^"']+)["'][^>]*\btype=["']image\//i,
+    /<enclosure[^>]*\btype=["']image\/[^>]*\burl=["']([^"']+)["']/i,
+    /<img[^>]*\bsrc=["']([^"']+)["']/i
+  ];
+  for (const re of pats) {
+    const m = item.match(re);
+    if (m) {
+      const u = safeImageUrl(m[1]);
+      if (u) return u;
+    }
+  }
+  // description 被 XML 转义时，<img src> 要先反转义再找。
+  const raw = decodeXml(descriptionRaw || "");
+  const im = raw.match(/<img[^>]*\bsrc=["']([^"']+)["']/i);
+  return im ? safeImageUrl(im[1]) : "";
+}
+__name(extractRssImage, "extractRssImage");
+var STOP_WORDS = /* @__PURE__ */ new Set(["the", "and", "for", "with", "from", "that", "this", "into", "over", "under", "says", "amid", "news", "today", "new", "after", "before", "about"]);
+function titleTokens(t) {
+  return new Set(String(t || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ").split(/\s+/).filter(function (w) {
+    return w.length > 2 && !STOP_WORDS.has(w);
+  }));
+}
+__name(titleTokens, "titleTokens");
+function titleSimilarity(a, b) {
+  const A = titleTokens(a), B = titleTokens(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  A.forEach(function (w) { if (B.has(w)) inter += 1; });
+  return inter / Math.max(1, Math.min(A.size, B.size));
+}
+__name(titleSimilarity, "titleSimilarity");
+// 同一栏目内，把「自带图」借给标题最接近但无图的信号，避免每条都退化成栏目通用图。
+function borrowImages(signals) {
+  const donors = signals.filter(function (s) { return !!s.image; });
+  if (!donors.length) return signals;
+  signals.forEach(function (s) {
+    if (s.image) return;
+    let best = null, bestScore = 0;
+    donors.forEach(function (d) {
+      const sc = titleSimilarity(s.title, d.title);
+      if (sc > bestScore) { bestScore = sc; best = d; }
+    });
+    if (best && bestScore >= 0.3) s.image = best.image;
+  });
+  return signals;
+}
+__name(borrowImages, "borrowImages");
 async function fetchRss(zhQuery, enQuery, maxItems) {
   maxItems = maxItems || 4;
   const signals = [];
@@ -149,19 +225,24 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
     const items = data.match(/<item>([\s\S]*?)<\/item>/g) || [];
     for (const item of items) {
       const tm = item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/);
-      const sm = item.match(/<source[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/source>/);
+      const sm = item.match(/<source[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/source>/) || item.match(/<News:Source>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/News:Source>/i);
       const dm = item.match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/);
       const pm = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
-      const title = tm ? tm[1].trim() : "";
+      const lm = item.match(/<link>([\s\S]*?)<\/link>/);
+      const title = tm ? decodeXml(tm[1]).replace(/<[^>]+>/g, "").trim() : "";
       if (!title || seen.has(title)) continue;
       seen.add(title);
-      const source = sm ? sm[1].trim() : feed.fallback;
-      let snippet = dm ? dm[1].replace(/<[^>]+>/g, "").trim() : "";
-      signals.push({ title, source, snippet: snippet.slice(0, 240), date: pm ? pm[1].trim() : "" });
+      const source = sm ? decodeXml(sm[1]).trim() : feed.fallback;
+      let snippet = dm ? decodeXml(dm[1]).replace(/<[^>]+>/g, "").trim() : "";
+      const image = extractRssImage(item, dm ? dm[1] : "");
+      signals.push({
+        title, source, snippet: snippet.slice(0, 240), date: pm ? pm[1].trim() : "",
+        link: lm ? decodeXml(lm[1]).trim() : "", image
+      });
       if (signals.length >= maxItems) break;
     }
   }
-  return signals;
+  return borrowImages(signals);
 }
 __name(fetchRss, "fetchRss");
 function buildSectionSystem() {
@@ -173,12 +254,12 @@ function buildSectionUser(zh, en, minItems, maxItems, bodyMin, bodyMax, signals)
   if (signals && signals.length) {
     sig = "\n以下是「实时新闻信号」（来自 Google News / Bing News RSS，含来源与发布时间，仅作事实素材，请用你自己的话深度展开）：\n";
     signals.forEach(function (s2, i) {
-      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + (s2.date ? "（发布时间：" + s2.date + "）" : "") + "\n     摘要：" + (s2.snippet || "") + "\n";
+      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + (s2.date ? "（发布时间：" + s2.date + "）" : "") + (s2.image ? " 【有配图】" : "") + "\n     摘要：" + (s2.snippet || "") + "\n";
     });
   } else {
     sig = "\n（警告：未取到任何实时新闻信号。禁止基于模型记忆撰写具体事件；本栏必须返回空 items。）\n";
   }
-  return freshnessNote(CURRENT_DATE) + "\n为「" + zh + " (" + en + ")」领域撰写 " + CURRENT_DATE + " 的深度新闻条目，数量 " + minItems + "-" + maxItems + " 条，按重要性排序。\n" + sig + "\n每条是一个迷你深度报道（不是短讯）。每条提供：\n  - t_zh / t_en：简洁双语标题（zh 不超过约 40 字）。\n  - b_zh：中文深度正文 " + bodyMin + "-" + bodyMax + " 字，自然流畅、逻辑递进。\n  - b_en：对应英文深度正文，同等深度。\n  - s_zh / s_en：本条真实来源（媒体/机构名）。必须来自上面的实时信号；查不到写「综合外电报道」/「multiple wire reports」，禁止编造。\n  - imgs：固定为 []。\n只返回严格 JSON：{\"items\":[{\"t_zh\":\"...\",\"t_en\":\"...\",\"b_zh\":\"...\",\"b_en\":\"...\",\"s_zh\":\"...\",\"s_en\":\"...\",\"imgs\":[]}]}。\n严禁输出任何 " + (Number(CURRENT_DATE.slice(0, 4)) - 2) + " 年及更早的旧事件；若信号不足，宁可返回空 items。";
+  return freshnessNote(CURRENT_DATE) + "\n为「" + zh + " (" + en + ")」领域撰写 " + CURRENT_DATE + " 的深度新闻条目，数量 " + minItems + "-" + maxItems + " 条，按重要性排序。\n" + sig + "\n每条是一个迷你深度报道（不是短讯）。每条提供：\n  - t_zh / t_en：简洁双语标题（zh 不超过约 40 字）。\n  - b_zh：中文深度正文 " + bodyMin + "-" + bodyMax + " 字，自然流畅、逻辑递进。\n  - b_en：对应英文深度正文，同等深度。\n  - s_zh / s_en：本条真实来源（媒体/机构名）。必须来自上面的实时信号；查不到写「综合外电报道」/「multiple wire reports」，禁止编造。\n  - si：本条对应的实时信号序号（整数，从 1 开始，必须是上面列出的序号之一）。请优先选用标注「有配图」的信号，让配图与新闻内容对应。\n  - imgs：固定为 []（配图由系统按 si 自动绑定，禁止填写图片地址）。\n只返回严格 JSON：{\"items\":[{\"t_zh\":\"...\",\"t_en\":\"...\",\"b_zh\":\"...\",\"b_en\":\"...\",\"s_zh\":\"...\",\"s_en\":\"...\",\"si\":1,\"imgs\":[]}]}。\n严禁输出任何 " + (Number(CURRENT_DATE.slice(0, 4)) - 2) + " 年及更早的旧事件；若信号不足，宁可返回空 items。";
 }
 __name(buildSectionUser, "buildSectionUser");
 function buildOverviewSystem() {
@@ -237,8 +318,19 @@ async function generateSection(env, def) {
     });
     if (!items.length) continue;
     if (items.length !== before) console.warn("Filtered " + (before - items.length) + " stale item(s) in " + zh);
-    items.forEach((it) => {
-      if (imgSlug && (!it.imgs || !it.imgs.length)) it.imgs = ["img/" + imgSlug + ".jpg"];
+    const usedImgs = /* @__PURE__ */ new Set();
+    items.forEach((it, idx) => {
+      let si = Number(it.si);
+      if (!Number.isInteger(si) || si < 1 || si > signals.length) si = idx + 1;
+      const sig = signals[si - 1];
+      let img = sig ? safeImageUrl(sig.image) : "";
+      if (img && usedImgs.has(img)) img = "";
+      if (img) usedImgs.add(img);
+      // 兜底：极端情况下同源图片全部失效，退回栏目通用图。
+      if (!img && imgSlug) img = "img/" + imgSlug + ".jpg";
+      it.imgs = img ? [img] : [];
+      if (img) console.log("image " + zh + " item" + (idx + 1) + " <- signal" + si + " " + img.slice(0, 90));
+      delete it.si;
     });
     return { zh, en, items };
   }
@@ -248,7 +340,8 @@ __name(generateSection, "generateSection");
 function buildSectionsHtml(sections) {
   const out = [];
   SECTION_DEFS.forEach((def, idx) => {
-    const [zh, en, icon] = def;
+    const [zh, en, icon, imgSlug] = def;
+    const sectionFallback = imgSlug ? "img/" + imgSlug + ".jpg" : "";
     const block = idx < sections.length ? sections[idx] : null;
     const items = block && Array.isArray(block.items) ? block.items : [];
     const sid = "sec" + idx;
@@ -288,7 +381,10 @@ function buildSectionsHtml(sections) {
         const u = String(u0 || "").trim();
         if (!u) return;
         const alt = (it.t_zh || "").split(".").slice(1).join(".").trim();
-        figs.push('          <img class="item-figure" src="' + escAttr(u) + '" alt="' + escAttr(alt) + `" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">`);
+        const errJs = sectionFallback
+          ? "this.onerror=null;this.src=" + JSON.stringify(sectionFallback)
+          : "this.onerror=null;this.style.display='none'";
+        figs.push('          <img class="item-figure" src="' + escAttr(u) + '" alt="' + escAttr(alt) + '" loading="lazy" decoding="async" onerror="' + escAttr(errJs) + '">');
       });
       if (figs.length) {
         out.push('        <div class="item-figs">');
