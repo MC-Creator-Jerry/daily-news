@@ -555,12 +555,11 @@ async function run(env, opts) {
   }
   if (!Array.isArray(manifest.dates)) manifest.dates = [];
   if (!manifest.dates.some((d) => d && d.date === dateStr)) manifest.dates.unshift({ date: dateStr, file: outName });
-  manifest.dates.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-  manifest.updated = new Date(now).toISOString();
-  await gh.putFile("dates.json", JSON.stringify(manifest), "\u66F4\u65B0 dates.json");
+  const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
+  // 先删旧 HTML，再按同一阈值过滤 dates.json：文件与清单保持同期，避免清单留死链
+  // （历史遗留条目对应的文件早已被删，listRoot 扫不到，必须靠这里的日期过滤自愈）
   let removed = [];
   try {
-    const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
     const root = await gh.listRoot();
     for (const f of root) {
       const m = /^(\d{4}-\d{2}-\d{2})\.html$/.exec(f.name);
@@ -570,9 +569,15 @@ async function run(env, opts) {
     }
   } catch (e) {
   }
+  const before = manifest.dates.length;
+  manifest.dates = manifest.dates.filter((d) => d && String(d.date || "") >= keepFrom);
+  const pruned = before - manifest.dates.length;
+  manifest.dates.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  manifest.updated = new Date(now).toISOString();
+  await gh.putFile("dates.json", JSON.stringify(manifest), "\u66F4\u65B0 dates.json");
   const total = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
-  console.log("daily-news published " + outName + " items=" + total);
-  return { ok: true, file: outName, sections: sections.length, items: total, bytes: out.length, removed };
+  console.log("daily-news published " + outName + " items=" + total + " pruned=" + pruned);
+  return { ok: true, file: outName, sections: sections.length, items: total, bytes: out.length, removed, pruned };
 }
 __name(run, "run");
 var worker_default = {
