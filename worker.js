@@ -201,13 +201,14 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
   maxItems = maxItems || 4;
   const signals = [];
   const seen = /* @__PURE__ */ new Set();
+  // 只取两个源：Google 英文保时效，Bing 中文自带新闻缩略图。
+  // 三个源会让单栏 3 次 fetch × 13 栏触发 Cloudflare 单调用 subrequest 上限。
   const feeds = [
-    { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News" },
-    { base: "https://news.google.com/rss/search?q=", q: zhQuery, tail: "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", fallback: "Google News" },
-    { base: "https://www.bing.com/news/search?q=", q: enQuery, tail: "&format=RSS", fallback: "Bing News" }
+    { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News", cap: 2 },
+    { base: "https://www.bing.com/news/search?q=", q: zhQuery, tail: "&format=RSS", fallback: "Bing News", cap: 3 }
   ];
   for (const feed of feeds) {
-    if (signals.length >= maxItems) break;
+    if (signals.length >= maxItems + 2) break;
     if (!feed.q) continue;
     const u = feed.base + encodeURIComponent(feed.q) + feed.tail;
     let data = "";
@@ -223,6 +224,7 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
       continue;
     }
     const items = data.match(/<item>([\s\S]*?)<\/item>/g) || [];
+    let added = 0;
     for (const item of items) {
       const tm = item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/);
       const sm = item.match(/<source[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/source>/) || item.match(/<News:Source>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/News:Source>/i);
@@ -239,7 +241,8 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
         title, source, snippet: snippet.slice(0, 240), date: pm ? pm[1].trim() : "",
         link: lm ? decodeXml(lm[1]).trim() : "", image
       });
-      if (signals.length >= maxItems) break;
+      added += 1;
+      if (added >= feed.cap) break;
     }
   }
   return borrowImages(signals);
