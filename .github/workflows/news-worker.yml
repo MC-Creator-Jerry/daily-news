@@ -1,0 +1,74 @@
+name: Daily news worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'init / deploy / run / smoke'
+        required: true
+        default: 'deploy'
+        type: choice
+        options:
+          - init
+          - deploy
+          - run
+          - smoke
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Initialize worker secrets (one time)
+        if: inputs.mode == 'init'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          npm install tweetsodium --no-save --no-audit --no-fund --loglevel=error
+          node .github/scripts/init-secrets.mjs
+
+      - name: Deploy worker
+        if: inputs.mode == 'deploy'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.170.0 deploy
+
+      - name: Run now
+        if: inputs.mode == 'run'
+        env:
+          NEWS_RUN_KEY: ${{ secrets.NEWS_RUN_KEY }}
+        run: |
+          curl -sS --max-time 900 "https://daily-news-generator.jerryjwx.workers.dev/run?key=$NEWS_RUN_KEY&wait=1&force=1" | tee result.json
+
+      - name: Upload run result
+        if: inputs.mode == 'run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-run-result
+          path: result.json
+
+      - name: Smoke test
+        if: inputs.mode == 'smoke'
+        env:
+          NEWS_RUN_KEY: ${{ secrets.NEWS_RUN_KEY }}
+        run: |
+          curl -sS --max-time 900 "https://daily-news-generator.jerryjwx.workers.dev/run?key=$NEWS_RUN_KEY&smoke=1" | tee smoke.json
+
+      - name: Upload smoke result
+        if: inputs.mode == 'smoke'
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-smoke-result
+          path: smoke.json
