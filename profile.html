@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于 Jerry · 每日全球要闻</title>
+<meta name="description" content="Jerry 的作者名片 —— 个人简介同步自小蓝页，以及我的全部站点入口。">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="关于 Jerry · 每日全球要闻">
+<meta property="og:description" content="Jerry 的作者名片，个人简介同步自小蓝页，以及全部站点入口。">
+<link rel="icon" type="image/svg+xml" href="news.svg?v=20260926">
+<link rel="stylesheet" href="ic.css?v=20261031a">
+<style>
+
+  /* 新闻站 ic.css 仅含图标，首页布局样式是内联的，这里补同名变量与顶栏样式 */
+  :root { --bg:#f5f7fa; --bg-soft:#eaeef5; --card:rgba(255,255,255,.92); --text:#1a1a2e; --sub:#6b7280; --accent:#4f6ef7; --accent-soft:#e8edff; --border:rgba(255,255,255,.6); --shadow:0 1px 2px rgba(0,0,0,.08); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1117; --bg-soft:#151821; --card:rgba(26,29,39,.9); --text:#e5e7eb; --sub:#9ca3af; --accent:#6b84ff; --accent-soft:#1d2542; --border:rgba(255,255,255,.08); --shadow:0 1px 2px rgba(0,0,0,.3); } }
+  body { font-family:"Segoe UI","Microsoft YaHei",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .site-header { position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .header-inner { max-width:1080px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:18px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+  .brand-sub { font-size:.72rem; font-weight:500; color:var(--sub); margin-left:5px; letter-spacing:.08em; }
+  .nav { margin-left:auto; display:flex; gap:18px; font-size:.9rem; }
+  .nav a:hover { color:var(--accent); }
+  .site-footer { max-width:1080px; margin:0 auto; padding:24px 22px 36px; text-align:center; color:var(--sub); font-size:.85rem; border-top:1px solid var(--border); }
+  .site-footer a { color:var(--accent); }
+
+  /* ---- 名片页主体布局（配色全部沿用本站 CSS 变量）---- */
+  .pf-wrap { max-width: 1080px; margin: 0 auto; padding: 26px 22px 40px; }
+  .pf-hero {
+    position: relative; overflow: hidden; margin-bottom: 20px; padding: 32px 30px;
+    border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow);
+    background: radial-gradient(900px 220px at 90% -25%, var(--accent-soft), transparent 70%), var(--card);
+  }
+  .pf-hero::before { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--accent),transparent); }
+  .pf-hero-row { display:flex; gap:24px; align-items:center; position:relative; }
+  .pf-avatar {
+    width:88px; height:88px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center;
+    font-size:38px; font-weight:800; font-family:inherit; color:#fff;
+    background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#fff));
+    box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 30%,transparent); border:3px solid var(--card);
+  }
+  .pf-eyebrow { color:var(--accent); font-weight:700; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; }
+  .pf-hero h1 { font-family:inherit; font-size:clamp(1.6rem,4vw,2.3rem); margin:5px 0 7px; }
+  .pf-lead { color:var(--sub); max-width:620px; font-size:1rem; line-height:1.7; }
+  .pf-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .pf-chip { font-size:.78rem; padding:4px 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .pf-chip.plain { background:var(--bg-soft); color:var(--sub); }
+  .pf-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; }
+  .pf-card { padding:24px; border-radius:16px; border:1px solid var(--border); background:var(--card); box-shadow:var(--shadow); }
+  .pf-card h2 { font-family:inherit; font-size:1.16rem; margin-bottom:12px; display:flex; align-items:center; gap:9px; }
+  .pf-card h2 .bar { width:4px; height:18px; border-radius:3px; background:var(--accent); }
+  .pf-card p { color:var(--sub); margin-bottom:12px; }
+  .pf-list { list-style:none; margin:14px 0 0; }
+  .pf-list li { position:relative; padding-left:19px; margin:9px 0; color:var(--sub); }
+  .pf-list li::before { content:""; position:absolute; left:3px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .pf-list b { color:var(--text); }
+  .pf-source { margin-top:16px; padding-top:12px; border-top:1px solid var(--border); font-size:.78rem; color:var(--sub); }
+  .pf-source a { color:var(--accent); }
+  /* 原站主题脚本会往 #themeBtn 写月亮/太阳符号，这里统一显示为纯文字 */
+  #themeBtn { font-size:0; width:auto !important; min-width:34px; padding:0 9px; white-space:nowrap; }
+  #themeBtn::after { content:"主题"; font-size:13px; white-space:nowrap; }
+  .pf-feat { list-style:none; margin:4px 0 18px; }
+  .pf-feat li { position:relative; padding-left:18px; margin:10px 0; color:var(--sub); }
+  .pf-feat li::before { content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .pf-btn { display:inline-flex; align-items:center; gap:6px; margin-top:4px; padding:9px 16px; border-radius:10px; font-weight:600; font-size:.9rem; background:var(--accent); color:#fff; transition:transform .15s,filter .2s; }
+  .pf-btn:hover { transform:translateY(-2px); filter:brightness(1.06); }
+  .pf-sites { margin-top:30px; }
+  .pf-sites h2 { font-family:inherit; font-size:1.25rem; margin-bottom:4px; display:flex; align-items:center; gap:9px; }
+  .pf-sites .sub { color:var(--sub); font-size:.88rem; margin-bottom:16px; }
+  .pf-grid-sites { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+  .pf-site { position:relative; padding:16px 14px; border-radius:14px; border:1px solid var(--border); background:var(--card); transition:transform .18s,border-color .2s; overflow:hidden; text-decoration:none; color:inherit; }
+  .pf-site:hover, .pf-site .nm, .pf-site .ds, .pf-site .host { text-decoration:none; }
+  .pf-site:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .pf-site .nm { font-weight:700; font-family:inherit; }
+  .pf-site .ds { color:var(--sub); font-size:.8rem; margin-top:3px; min-height:2.4em; }
+  .pf-site .host { color:var(--accent); font-size:.7rem; margin-top:9px; word-break:break-all; opacity:.9; }
+  .pf-badge { position:absolute; top:11px; right:11px; font-size:.66rem; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--accent); color:#fff; }
+  @media (max-width:860px){ .pf-grid{grid-template-columns:1fr} .pf-grid-sites{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .pf-wrap{padding:18px 14px 30px} .pf-hero{padding:24px 18px} .pf-hero-row{flex-direction:column;text-align:center;gap:14px} .pf-lead{margin:0 auto} .pf-chips{justify-content:center} .pf-grid-sites{grid-template-columns:1fr 1fr;gap:9px} .pf-site{padding:12px 10px} }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html"><img class="brand-mark" src="news.svg?v=20260926" alt="每日全球要闻" style="width:30px;height:30px;flex:none"><span>每日全球要闻<span class="brand-sub">DAILY NEWS</span></span></a>
+    <nav class="nav"><a href="index.html">今日要闻</a><a href="dates.json">往期索引</a><a href="https://mc-creator-jerry-webpage.pages.dev/" target="_blank" rel="noopener">小蓝页</a></nav>
+  </div></header>
+
+<main class="pf-wrap">
+  <section class="pf-hero">
+    <div class="pf-hero-row">
+      <div class="pf-avatar" aria-hidden="true">J</div>
+      <div>
+        <div class="pf-eyebrow">About the author</div>
+        <h1>你好，我是 Jerry</h1>
+        <p class="pf-lead">我是本站即小蓝页站长<br>有什么问题都可以发我邮箱提出哦~<br>反馈邮箱：jerryprdservice@163.com<br>目前只在b站更新自己的视频<br>快捷使用我的网络产品的网址：jerryweblancher.pages.dev 或 jerrywl.pages.dev<br>记得给我的其他账号关注，点赞；<br>B站请三联<br>谢谢~</p>
+        <div class="pf-chips">        <span class="pf-chip">计算机</span>
+        <span class="pf-chip">AI编程</span>
+        <span class="pf-chip">minecraft</span>
+        <span class="pf-chip">明日方舟：终末地</span>
+        <span class="pf-chip">b站用户</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pf-grid">
+    <section class="pf-card">
+      <h2><span class="bar"></span>关于我</h2>
+      <p>我是 Jerry（GitHub：MC-Creator-Jerry），一名独立开发者。比起做大而全的产品，我更喜欢从自己真实遇到的麻烦出发，做出小而扎实、能天天用上的工具。</p>
+      <ul class="pf-list">        <li>常驻 Windows 环境，关注系统性能、清理与隐私安全。</li>
+        <li>相信「工具应当安静地帮上忙」，而不是弹窗、广告或后台偷跑。</li>
+        <li>独立开发意味着要对用户负责：说明风险、允许预览、尊重选择。</li></ul>
+      <p class="pf-source">资料来源：<a href="https://mc-creator-jerry-webpage.pages.dev/personal_profile/" target="_blank" rel="noopener">小蓝页 · 个人资料</a>（同步于 2026-12-03）</p>
+    </section>
+    <section class="pf-card">
+      <h2><span class="bar"></span>关于本站 · 每日全球要闻</h2>
+      <p>全球要闻 · 全球动态 · 每日更新</p>
+      
+      <a class="pf-btn" href="index.html">进入 每日全球要闻</a>
+    </section>
+  </div>
+
+  <section class="pf-sites">
+    <h2>我的全部站点</h2>
+    <p class="sub">从这张名片出发，去逛逛我搭的其他角落。</p>
+    <div class="pf-grid-sites"><a class="pf-site" href="https://mc-creator-jerry-webpage.pages.dev/" target="_blank" rel="noopener"><div class="nm">小蓝页</div><div class="ds">社交 · 主站</div><div class="host">mc-creator-jerry-webpage.pages.dev</div></a>
+      <a class="pf-site" href="https://jerryteahouse.pages.dev/" target="_blank" rel="noopener"><div class="nm">茶馆</div><div class="ds">慢慢写字的小茶室</div><div class="host">jerryteahouse.pages.dev</div></a>
+      <a class="pf-site" href="https://jerrypianyu.pages.dev/" target="_blank" rel="noopener"><div class="nm">片屿</div><div class="ds">小岛不大，好片管够</div><div class="host">jerrypianyu.pages.dev</div></a>
+      <a class="pf-site" href="https://jerrybookstation.pages.dev/" target="_blank" rel="noopener"><div class="nm">书栈</div><div class="ds">放小说的独立书架</div><div class="host">jerrybookstation.pages.dev</div></a>
+      <a class="pf-site" href="https://jerrymusic.pages.dev/" target="_blank" rel="noopener"><div class="nm">音乐电台</div><div class="ds">收听每一段旋律</div><div class="host">jerrymusic.pages.dev</div></a>
+      <a class="pf-site" href="https://mc-creator-jerry.github.io/daily-news/" target="_blank" rel="noopener"><span class="pf-badge">当前</span><div class="nm">每日新闻</div><div class="ds">每日全球要闻</div><div class="host">mc-creator-jerry.github.io/daily-news</div></a>
+      <a class="pf-site" href="https://jerryweblauncher.pages.dev/" target="_blank" rel="noopener"><div class="nm">启动台</div><div class="ds">一键直达全部站点</div><div class="host">jerryweblauncher.pages.dev</div></a></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>每日全球要闻 · 内容由 AI 生成 · 图片来自公开共享实拍</div>
+  <div style="margin-top:6px">© <span id="yr"></span> Jerry · 遇到问题请联系 <a href="mailto:jerryprdservice@163.com">jerryprdservice@163.com</a></div>
+</footer>
+
+<script>(function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();</script>
+
+<script>(function(){
+  function hasSymbol(s){for(var i=0;i<s.length;i++){var o=s.charCodeAt(i);if((o>=0x2600&&o<=0x27BF)||(o>=0x1F000&&o<=0x1FAFF)||(o>=0x2190&&o<=0x21FF)||(o>=0x2B00&&o<=0x2BFF))return true;}return false;}
+  function clean(){var b=document.getElementById('themeBtn');if(b&&hasSymbol(b.textContent||''))b.textContent='';}
+  clean();
+  if(window.MutationObserver){var b=document.getElementById('themeBtn');if(b)new MutationObserver(clean).observe(b,{childList:true,characterData:true,subtree:true});}
+})();</script>
+
+</body>
+</html>
