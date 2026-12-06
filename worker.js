@@ -551,9 +551,10 @@ async function run(env, opts) {
   );
   if (!out) throw new Error("fill_template failed (leftover placeholders?)");
   const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
-  // 关键顺序：先写 dates.json，再写 HTML / index。
+  // 关键顺序：HTML -> dates.json -> index -> 清理旧文件。
   // 旧实现把 manifest 放在最后，subrequest 触顶时前面已提交、唯独清单没写，
-  // 主页按 dates.json 渲染，表现为「断更」。清单里只放确已写出的当天文件。
+  // 主页按 dates.json 渲染，表现为「断更」。清单紧跟 HTML，避免死链也避免漏写。
+  await gh.putFile(outName, out, "\u6BCF\u65E5\u5168\u7403\u8981\u95FB " + dateStr + " [\u514D\u8D39\xB7\u4E91\u7AEF]");
   const datesFile = await gh.getFile("dates.json");
   let manifest = { updated: "", dates: [] };
   if (datesFile) {
@@ -570,7 +571,6 @@ async function run(env, opts) {
   manifest.dates.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   manifest.updated = new Date(now).toISOString();
   await gh.putFile("dates.json", JSON.stringify(manifest), "\u66F4\u65B0 dates.json", datesFile && datesFile.sha);
-  await gh.putFile(outName, out, "\u6BCF\u65E5\u5168\u7403\u8981\u95FB " + dateStr + " [\u514D\u8D39\xB7\u4E91\u7AEF]");
   const idxFile = await gh.getFile("index.html");
   if (idxFile) {
     const newIdx = idxFile.text.replace(/(id="gotoNews"[^>]*href=")[^"]*(")/, (m, a, b) => a + outName + b);
@@ -681,21 +681,14 @@ var worker_default = {
     return new Response("started", { status: 202 });
   },
   async scheduled(event, env, ctx) {
-    // 定时兜底：先自愈清单（低 subrequest），再尝试生成。生成失败也不会断更。
-    ctx.waitUntil((async function () {
-      try {
-        const rec = await reconcile(env);
-        console.log("daily-news scheduled reconcile " + JSON.stringify(rec));
-      } catch (e) {
-        console.error("daily-news scheduled reconcile failed: " + String(e && e.stack || e));
-      }
-      try {
-        const r = await run(env, {});
-        console.log("daily-news scheduled result " + JSON.stringify(r));
-      } catch (e) {
-        console.error("daily-news scheduled failed: " + String(e && e.stack || e));
-      }
-    })());
+    // 两个 cron 互不叠加 subrequest：01:00 UTC 生成，03:00 UTC 只自愈清单
+    const cron = String((event && event.cron) || "");
+    const task = cron.indexOf("0 3 * * *") >= 0 ? reconcile(env) : run(env, {});
+    ctx.waitUntil(task.then(function (r) {
+      console.log("daily-news scheduled " + cron + " " + JSON.stringify(r));
+    }).catch(function (e) {
+      console.error("daily-news scheduled " + cron + " failed: " + String(e && e.stack || e));
+    }));
   }
 };
 export {
