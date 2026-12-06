@@ -13,6 +13,7 @@ on:
           - deploy
           - run
           - smoke
+          - reconcile
 
 jobs:
   run:
@@ -72,3 +73,17 @@ jobs:
         with:
           name: news-smoke-result
           path: smoke.json
+
+      - name: Reconcile manifest
+        if: inputs.mode == 'reconcile'
+        env:
+          NEWS_RUN_KEY: ${{ secrets.NEWS_RUN_KEY }}
+        run: |
+          curl -sS --max-time 120 "https://daily-news-generator.jerryjwx.workers.dev/reconcile?key=$NEWS_RUN_KEY" | tee reconcile.json
+
+      - name: Upload reconcile result
+        if: inputs.mode == 'reconcile'
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-reconcile-result
+          path: reconcile.json
