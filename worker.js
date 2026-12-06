@@ -448,12 +448,14 @@ function makeGh(env) {
       const j = await r.json();
       return { sha: j.sha, text: b64DecodeUtf8(j.content || "") };
     },
-    async putFile(path, text, message) {
-      let sha = null;
-      const cur = await fetchWithTimeout(base + "/contents/" + path + "?ref=" + BRANCH, { headers }, 3e4);
-      if (cur.status === 200) {
-        const j = await cur.json();
-        sha = j.sha;
+    async putFile(path, text, message, knownSha) {
+      let sha = knownSha || null;
+      if (!sha) {
+        const cur = await fetchWithTimeout(base + "/contents/" + path + "?ref=" + BRANCH, { headers }, 3e4);
+        if (cur.status === 200) {
+          const j = await cur.json();
+          sha = j.sha;
+        }
       }
       const body = { message: message || "update " + path, content: b64EncodeUtf8(text), branch: BRANCH };
       if (sha) body.sha = sha;
@@ -495,7 +497,16 @@ async function run(env, opts) {
   const gh = makeGh(env);
   if (!force && !smoke) {
     const ex = await gh.getFile(outName);
-    if (ex) return { skipped: true, reason: "already exists", file: outName };
+    if (ex) {
+      // HTML 已存在但清单可能没写成功（subrequest 超限/API 抖动），顺手自愈
+      try {
+        const r = await reconcile(env);
+        return { skipped: true, reason: "already exists", file: outName, reconciled: r.dates };
+      } catch (e) {
+        console.error("daily-news reconcile on skip failed: " + String(e && e.message || e));
+        return { skipped: true, reason: "already exists", file: outName };
+      }
+    }
   }
   const tplFile = await gh.getFile("template.html");
   if (!tplFile) throw new Error("template.html not found in repo");
@@ -539,14 +550,12 @@ async function run(env, opts) {
     ov.closing_en || ""
   );
   if (!out) throw new Error("fill_template failed (leftover placeholders?)");
-  await gh.putFile(outName, out, "\u6BCF\u65E5\u5168\u7403\u8981\u95FB " + dateStr + " [\u514D\u8D39\xB7\u4E91\u7AEF]");
-  const idxFile = await gh.getFile("index.html");
-  if (idxFile) {
-    const newIdx = idxFile.text.replace(/(id="gotoNews"[^>]*href=")[^"]*(")/, (m, a, b) => a + outName + b);
-    if (newIdx !== idxFile.text) await gh.putFile("index.html", newIdx, "\u66F4\u65B0 gotoNews -> " + outName);
-  }
-  let manifest = { updated: "", dates: [] };
+  const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
+  // 关键顺序：先写 dates.json，再写 HTML / index。
+  // 旧实现把 manifest 放在最后，subrequest 触顶时前面已提交、唯独清单没写，
+  // 主页按 dates.json 渲染，表现为「断更」。清单里只放确已写出的当天文件。
   const datesFile = await gh.getFile("dates.json");
+  let manifest = { updated: "", dates: [] };
   if (datesFile) {
     try {
       manifest = JSON.parse(datesFile.text.replace(/^\uFEFF/, ""));
@@ -555,9 +564,19 @@ async function run(env, opts) {
   }
   if (!Array.isArray(manifest.dates)) manifest.dates = [];
   if (!manifest.dates.some((d) => d && d.date === dateStr)) manifest.dates.unshift({ date: dateStr, file: outName });
-  const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
-  // 先删旧 HTML，再按同一阈值过滤 dates.json：文件与清单保持同期，避免清单留死链
-  // （历史遗留条目对应的文件早已被删，listRoot 扫不到，必须靠这里的日期过滤自愈）
+  const before = manifest.dates.length;
+  manifest.dates = manifest.dates.filter((d) => d && String(d.date || "") >= keepFrom);
+  const pruned = before - manifest.dates.length;
+  manifest.dates.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  manifest.updated = new Date(now).toISOString();
+  await gh.putFile("dates.json", JSON.stringify(manifest), "\u66F4\u65B0 dates.json", datesFile && datesFile.sha);
+  await gh.putFile(outName, out, "\u6BCF\u65E5\u5168\u7403\u8981\u95FB " + dateStr + " [\u514D\u8D39\xB7\u4E91\u7AEF]");
+  const idxFile = await gh.getFile("index.html");
+  if (idxFile) {
+    const newIdx = idxFile.text.replace(/(id="gotoNews"[^>]*href=")[^"]*(")/, (m, a, b) => a + outName + b);
+    if (newIdx !== idxFile.text) await gh.putFile("index.html", newIdx, "\u66F4\u65B0 gotoNews -> " + outName, idxFile.sha);
+  }
+  // 旧 HTML 清理放最后，失败不影响清单与主页
   let removed = [];
   try {
     const root = await gh.listRoot();
@@ -569,21 +588,62 @@ async function run(env, opts) {
     }
   } catch (e) {
   }
-  const before = manifest.dates.length;
-  manifest.dates = manifest.dates.filter((d) => d && String(d.date || "") >= keepFrom);
-  const pruned = before - manifest.dates.length;
-  manifest.dates.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-  manifest.updated = new Date(now).toISOString();
-  await gh.putFile("dates.json", JSON.stringify(manifest), "\u66F4\u65B0 dates.json");
   const total = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
   console.log("daily-news published " + outName + " items=" + total + " pruned=" + pruned);
   return { ok: true, file: outName, sections: sections.length, items: total, bytes: out.length, removed, pruned };
 }
+
+// 独立自愈：只同步清单与入口，不跑 RSS/AI，subrequest 极少，供定时任务与手动调用
+async function reconcile(env) {
+  const now = Date.now();
+  const gh = makeGh(env);
+  const root = await gh.listRoot();
+  const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
+  const days = [];
+  for (const f of root) {
+    const m = /^(\d{4}-\d{2}-\d{2})\.html$/.exec(f.name);
+    if (m && m[1] >= keepFrom) days.push({ date: m[1], file: f.name });
+  }
+  days.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const datesFile = await gh.getFile("dates.json");
+  let manifest = { updated: "", dates: [] };
+  if (datesFile) {
+    try {
+      manifest = JSON.parse(datesFile.text.replace(/^\uFEFF/, ""));
+    } catch (e) {
+    }
+  }
+  if (!Array.isArray(manifest.dates)) manifest.dates = [];
+  const seen = new Set(days.map((d) => d.date));
+  for (const d of manifest.dates) {
+    if (d && d.date >= keepFrom && !seen.has(d.date)) {
+      days.push({ date: d.date, file: d.file });
+      seen.add(d.date);
+    }
+  }
+  days.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const updated = { dates: days, updated: new Date(now).toISOString() };
+  await gh.putFile("dates.json", JSON.stringify(updated), "\u81EA\u6108 dates.json", datesFile && datesFile.sha);
+  const newest = days[0];
+  let indexFixed = false;
+  if (newest) {
+    const idxFile = await gh.getFile("index.html");
+    if (idxFile) {
+      const newIdx = idxFile.text.replace(/(id="gotoNews"[^>]*href=")[^"]*(")/, (m, a, b) => a + newest.file + b);
+      if (newIdx !== idxFile.text) {
+        await gh.putFile("index.html", newIdx, "\u81EA\u6108 gotoNews -> " + newest.file, idxFile.sha);
+        indexFixed = true;
+      }
+    }
+  }
+  return { ok: true, mode: "reconcile", dates: days, indexFixed };
+}
+__name(reconcile, "reconcile");
 __name(run, "run");
 var worker_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname !== "/" && url.pathname !== "/run" && url.pathname !== "/health") {
+    if (url.pathname !== "/" && url.pathname !== "/run" && url.pathname !== "/health" && url.pathname !== "/reconcile") {
       return new Response("daily-news-generator", { status: 200 });
     }
     const key = url.searchParams.get("key");
@@ -592,6 +652,14 @@ var worker_default = {
     }
     if (url.pathname === "/health") {
       return Response.json({ ok: true, time: new Date().toISOString(), last_date: CURRENT_DATE || null });
+    }
+    if (url.pathname === "/reconcile") {
+      try {
+        return Response.json(await reconcile(env));
+      } catch (e) {
+        console.error("daily-news reconcile failed: " + String(e && e.stack || e));
+        return Response.json({ error: String(e && e.message || e) }, { status: 500 });
+      }
     }
     const smoke = url.searchParams.get("smoke") === "1";
     const force = url.searchParams.get("force") === "1";
@@ -613,11 +681,21 @@ var worker_default = {
     return new Response("started", { status: 202 });
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(run(env, {}).then(function (r) {
-      console.log("daily-news scheduled result " + JSON.stringify(r));
-    }).catch(function (e) {
-      console.error("daily-news scheduled failed: " + String(e && e.stack || e));
-    }));
+    // 定时兜底：先自愈清单（低 subrequest），再尝试生成。生成失败也不会断更。
+    ctx.waitUntil((async function () {
+      try {
+        const rec = await reconcile(env);
+        console.log("daily-news scheduled reconcile " + JSON.stringify(rec));
+      } catch (e) {
+        console.error("daily-news scheduled reconcile failed: " + String(e && e.stack || e));
+      }
+      try {
+        const r = await run(env, {});
+        console.log("daily-news scheduled result " + JSON.stringify(r));
+      } catch (e) {
+        console.error("daily-news scheduled failed: " + String(e && e.stack || e));
+      }
+    })());
   }
 };
 export {
