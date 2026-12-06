@@ -681,9 +681,11 @@ var worker_default = {
     return new Response("started", { status: 202 });
   },
   async scheduled(event, env, ctx) {
-    // 两个 cron 互不叠加 subrequest：01:00 UTC 生成，03:00 UTC 只自愈清单
+    // 两个 cron 互不叠加 subrequest：20:00 UTC(北京04:00) 生成；22:00 UTC(北京06:00) 只自愈清单
+    // 用「小时」判断而非整串匹配，改 cron 时间也不会让自愈任务误跑生成。
     const cron = String((event && event.cron) || "");
-    const task = cron.indexOf("0 3 * * *") >= 0 ? reconcile(env) : run(env, {});
+    const hour = (cron.split(/\s+/)[1] || "");
+    const task = hour === "22" ? reconcile(env) : run(env, {});
     ctx.waitUntil(task.then(function (r) {
       console.log("daily-news scheduled " + cron + " " + JSON.stringify(r));
     }).catch(function (e) {
