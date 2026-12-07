@@ -148,10 +148,12 @@ function safeLinkUrl(raw) {
   let u = decodeXml(raw || "").trim();
   if (!u) return "";
   if (u.indexOf("//") === 0) u = "https:" + u;
-  if (!/^https?:\/\//i.test(u)) return "";
+  // Bing news 的 apiclick 跳转链是 http，HTTPS 页面会被混合内容策略拦截；升级到 https。
+  if (/^http:\/\//i.test(u)) u = "https://" + u.slice(7);
+  if (!/^https:\/\//i.test(u)) return "";
   try {
     const p = new URL(u);
-    return (p.protocol === "http:" || p.protocol === "https:") ? p.href : "";
+    return p.protocol === "https:" ? p.href : "";
   } catch (e) {
     return "";
   }
