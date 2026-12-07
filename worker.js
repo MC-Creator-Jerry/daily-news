@@ -359,13 +359,6 @@ async function generateSection(env, def) {
   if (queries && queries.length) {
     signals = await fetchRss(queries[0], queries[queries.length - 1], nowMs);
   }
-  // 信号不足时放宽到 14 天再拉一轮，冷门栏也能凑够素材。
-  if (signals.length < 3) {
-    const relaxed = await fetchRss(queries[0], queries[queries.length - 1], nowMs, 8, 14);
-    const seenT = new Set(signals.map(function (s) { return s.title; }));
-    relaxed.forEach(function (s) { if (!seenT.has(s.title) && signals.length < 8) { signals.push(s); seenT.add(s.title); } });
-    signals.sort(function (a, b) { return (a.stale ? 1 : 0) - (b.stale ? 1 : 0); });
-  }
   if (!signals.length) {
     console.warn("No live RSS signals for " + zh + "; refusing to invent news.");
     return null;
