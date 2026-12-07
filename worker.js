@@ -730,6 +730,15 @@ var worker_default = {
           out[k] = { error: String(e && e.message || e) };
         }
       }
+      try {
+        const res = await env.AI.run(MODEL, {
+          messages: [{ role: "user", content: '只返回严格 JSON：{"items":[{"t_zh":"测试标题"}]}' }],
+          max_tokens: 100
+        });
+        out.ai = { ok: true, raw: JSON.stringify(res).slice(0, 300) };
+      } catch (e) {
+        out.ai = { error: String(e && e.message || e) };
+      }
       return Response.json(out);
     }
     if (url.pathname !== "/" && url.pathname !== "/run" && url.pathname !== "/health" && url.pathname !== "/reconcile") {
