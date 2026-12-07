@@ -325,6 +325,9 @@
   .item-body.zoomed { font-size: 1.25em; line-height: 1.7; }
   /* 出处标注：默认隐藏，随正文展开而显示；放大时同步放大 */
   .item-source { display: none; padding: 8px 0 2px 4px; margin-top: 8px; border-top: 1px dashed var(--border); color: var(--text-secondary); font-size: .82em; opacity: .9; white-space: pre-line; }
+  .item-source a.source-link { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .item-source a.source-link:hover { text-decoration: none; border-bottom-style: solid; }
+  .section-header img.header-art.img-loaded { opacity: .75; }
   .item-body.open ~ .item-source { display: block; }
   .item-body.zoomed ~ .item-source { font-size: 1em; line-height: 1.7; }
   .zoom-btn {
@@ -1101,7 +1104,6 @@ img.xl-fade.loaded { opacity: 1; }
   <!-- CONTENT_SECTIONS_PLACEHOLDER -->
     <div class="section-card" id="sec0">
     <div class="section-header" onclick="toggleSection('sec0')">
-      <img alt="" loading="lazy" decoding="async">
       <div class="section-titlebar">
         <span class="section-title" data-zh="上热搜" data-en="Trending"><span class="section-icon">🔥</span>上热搜</span>
         <span class="section-actions">
@@ -1114,36 +1116,36 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec0">
       <div class="item" id="item-sec0-0">
         <div class="item-title" onclick="toggleItem('item-sec0-0')">
-          <strong data-zh="1. 韩国即将推出虚拟男团选秀节目" data-en="1. Korea to Launch Virtual Boy Band Audition Show">1. 韩国即将推出虚拟男团选秀节目</strong>
+          <strong data-zh="1. 韩国将推出虚拟男团选秀节目" data-en="1. Korea to Launch Virtual Boy Band Audition Show">1. 韩国将推出虚拟男团选秀节目</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec0-0" onclick="event.stopPropagation();toggleItem('item-sec0-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec0-0" onclick="event.stopPropagation();toggleZoomItem('item-sec0-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec0-0" onclick="event.stopPropagation();toggleFsItem('item-sec0-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="据韩国媒体报道，Mnet电视台近日宣布，将推出一档全新的虚拟男团选秀节目。该节目旨在通过先进的虚拟技术，打造一个全新的男团组合。这一消息引起了广泛关注，尤其是在年轻观众中，他们对于虚拟偶像和虚拟选秀节目表现出极大的兴趣。据悉，该节目将采用先进的AI技术和3D建模技术，创造出全新的虚拟偶像形象。这些虚拟偶像将拥有自己的个性、音乐风格和舞蹈动作。节目组表示，他们希望通过这档节目，发现更多有才华的虚拟偶像，并为他们提供一个展示自己的平台。" data-en="According to Korean media reports, Mnet TV has announced the launch of a new virtual boy band audition show. The show aims to create a new boy band using advanced virtual technology. This news has generated significant interest, especially among young audiences who are enthusiastic about virtual idols and virtual audition shows. The show will utilize advanced AI technology and 3D modeling to create new virtual idol images. These virtual idols will have their own personalities, music styles, and dance moves. The program organizers hope to discover talented virtual idols and provide them with a platform to showcase their abilities.">据韩国媒体报道，Mnet电视台近日宣布，将推出一档全新的虚拟男团选秀节目。该节目旨在通过先进的虚拟技术，打造一个全新的男团组合。这一消息引起了广泛关注，尤其是在年轻观众中，他们对于虚拟偶像和虚拟选秀节目表现出极大的兴趣。据悉，该节目将采用先进的AI技术和3D建模技术，创造出全新的虚拟偶像形象。这些虚拟偶像将拥有自己的个性、音乐风格和舞蹈动作。节目组表示，他们希望通过这档节目，发现更多有才华的虚拟偶像，并为他们提供一个展示自己的平台。</div>
+        <div class="item-body" data-zh="据韩国媒体报道，Mnet电视台近日宣布，将推出一款名为'虚拟男团选秀'的综艺节目。该节目将通过虚拟现实技术，打造一个全新的男团选秀模式。节目组表示，他们希望通过这种方式，让更多有才华的年轻人有机会展示自己的音乐才华。据悉，该节目预计将于明年年初播出。" data-en="According to Korean media reports, Mnet TV has announced plans to launch a new variety show called 'Virtual Boy Band Audition.' The show will utilize virtual reality technology to create a new type of boy band audition format. The program aims to provide more opportunities for talented young people to showcase their musical abilities using this innovative approach. The show is expected to air early next year.">据韩国媒体报道，Mnet电视台近日宣布，将推出一款名为'虚拟男团选秀'的综艺节目。该节目将通过虚拟现实技术，打造一个全新的男团选秀模式。节目组表示，他们希望通过这种方式，让更多有才华的年轻人有机会展示自己的音乐才华。据悉，该节目预计将于明年年初播出。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.HB21PePuUIPs1_1JT6oxUw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">
         </div>
-        <div class="item-source" data-zh="出处：红板报 on MSN" data-en="Source: Red Board on MSN">出处：红板报 on MSN</div>
+        <div class="item-source" data-zh="出处：红板报 on MSN" data-en="Source: Red Board on MSN" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3769d94ae8aefdf566f140a378&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2fentertainment%2f%25E5%2590%258D%25E4%25BA%25BA%2f%25E4%25BB%258A%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9-%25E5%2588%2598%25E6%25B5%25A9%25E5%25AD%2598%25E6%2596%25B9%25E5%259B%259E%25E5%25BA%2594%25E6%2589%2593%25E7%25A7%2581%25E7%2594%259F%25E6%2589%258B%25E6%259C%25BA-%25E9%259F%25A9%25E5%259B%25BD%25E5%25B0%2586%25E6%258E%25A8%25E5%2587%25BA%25E8%2599%259A%25E6%258B%259F%25E7%2594%25B7%25E5%259B%25A2%25E9%2580%2589%25E7%25A7%2580%2far-AA2ikRKH&amp;c=11504999000341094815&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3769d94ae8aefdf566f140a378&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2fentertainment%2f%25E5%2590%258D%25E4%25BA%25BA%2f%25E4%25BB%258A%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9-%25E5%2588%2598%25E6%25B5%25A9%25E5%25AD%2598%25E6%2596%25B9%25E5%259B%259E%25E5%25BA%2594%25E6%2589%2593%25E7%25A7%2581%25E7%2594%259F%25E6%2589%258B%25E6%259C%25BA-%25E9%259F%25A9%25E5%259B%25BD%25E5%25B0%2586%25E6%258E%25A8%25E5%2587%25BA%25E8%2599%259A%25E6%258B%259F%25E7%2594%25B7%25E5%259B%25A2%25E9%2580%2589%25E7%25A7%2580%2far-AA2ikRKH&amp;c=11504999000341094815&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：红板报 on MSN</a></div>
       </div>
       <div class="item" id="item-sec0-1">
         <div class="item-title" onclick="toggleItem('item-sec0-1')">
-          <strong data-zh="2. 刘浩存方回应私生手机事件" data-en="2. Liu Hao's Team Responds to Private Life Phone Incident">2. 刘浩存方回应私生手机事件</strong>
+          <strong data-zh="2. 刘浩存方回应遭私生围堵" data-en="2. Liu Hao's Team Responds to Stalker Incident">2. 刘浩存方回应遭私生围堵</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec0-1" onclick="event.stopPropagation();toggleItem('item-sec0-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec0-1" onclick="event.stopPropagation();toggleZoomItem('item-sec0-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec0-1" onclick="event.stopPropagation();toggleFsItem('item-sec0-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="近日，刘浩存的团队发布了一份声明，回应了近期发生的私生手机事件。声明中，刘浩存的团队表示，对于私生粉丝的行为，他们深感困扰和无奈。团队呼吁粉丝们尊重刘浩存的隐私权，不要过度追踪和干扰他的正常生活。据悉，刘浩存的团队已经采取了一系列措施，加强对私生粉丝的管理和监控。" data-en="Recently, Liu Hao's team released a statement responding to the private life phone incident. In the statement, Liu Hao's team expressed that they are deeply disturbed and helpless by the behavior of private fans. The team appealed to fans to respect Liu Hao's privacy rights and not to excessively track and interfere with his normal life. It is reported that Liu Hao's team has taken a series of measures to strengthen the management and monitoring of private fans.">近日，刘浩存的团队发布了一份声明，回应了近期发生的私生手机事件。声明中，刘浩存的团队表示，对于私生粉丝的行为，他们深感困扰和无奈。团队呼吁粉丝们尊重刘浩存的隐私权，不要过度追踪和干扰他的正常生活。据悉，刘浩存的团队已经采取了一系列措施，加强对私生粉丝的管理和监控。</div>
-        <div class="item-source" data-zh="出处：红板报 on MSN" data-en="Source: Red Board on MSN">出处：红板报 on MSN</div>
+        <div class="item-body" data-zh="近日，刘浩存的团队发布声明，回应此前遭私生围堵及阻挡拍摄的行为。团队表示，刘浩存一直以来都非常尊重粉丝，但也希望粉丝能够理解和尊重他的个人空间和工作安排。团队呼吁粉丝拒绝跟踪和围堵刘浩存，理性追星。" data-en="Recently, Liu Hao's team released a statement responding to a stalker incident. The team expressed that Liu Hao has always respected his fans, but also hopes that fans will understand and respect his personal space and work schedule. The team urged fans to reject following and surrounding Liu Hao, and to pursue their interest in him rationally.">近日，刘浩存的团队发布声明，回应此前遭私生围堵及阻挡拍摄的行为。团队表示，刘浩存一直以来都非常尊重粉丝，但也希望粉丝能够理解和尊重他的个人空间和工作安排。团队呼吁粉丝拒绝跟踪和围堵刘浩存，理性追星。</div>
+        <div class="item-source" data-zh="出处：红板报 on MSN" data-en="Source: Red Board on MSN" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3769d94ae8aefdf566f140a378&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2fentertainment%2f%25E5%2590%258D%25E4%25BA%25BA%2f%25E4%25BB%258A%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9-%25E5%2588%2598%25E6%25B5%25A9%25E5%25AD%2598%25E6%2596%25B9%25E5%259B%259E%25E5%25BA%2594%25E6%2589%2593%25E7%25A7%2581%25E7%2594%259F%25E6%2589%258B%25E6%259C%25BA-%25E9%259F%25A9%25E5%259B%25BD%25E5%25B0%2586%25E6%258E%25A8%25E5%2587%25BA%25E8%2599%259A%25E6%258B%259F%25E7%2594%25B7%25E5%259B%25A2%25E9%2580%2589%25E7%25A7%2580%2far-AA2ikRKH&amp;c=11504999000341094815&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3769d94ae8aefdf566f140a378&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2fentertainment%2f%25E5%2590%258D%25E4%25BA%25BA%2f%25E4%25BB%258A%25E6%2597%25A5%25E7%2583%25AD%25E7%2582%25B9-%25E5%2588%2598%25E6%25B5%25A9%25E5%25AD%2598%25E6%2596%25B9%25E5%259B%259E%25E5%25BA%2594%25E6%2589%2593%25E7%25A7%2581%25E7%2594%259F%25E6%2589%258B%25E6%259C%25BA-%25E9%259F%25A9%25E5%259B%25BD%25E5%25B0%2586%25E6%258E%25A8%25E5%2587%25BA%25E8%2599%259A%25E6%258B%259F%25E7%2594%25B7%25E5%259B%25A2%25E9%2580%2589%25E7%25A7%2580%2far-AA2ikRKH&amp;c=11504999000341094815&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：红板报 on MSN</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec1">
     <div class="section-header" onclick="toggleSection('sec1')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-military.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="军事" data-en="Military"><span class="section-icon">🎖️</span>军事</span>
         <span class="section-actions">
@@ -1156,54 +1158,54 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec1">
       <div class="item" id="item-sec1-0">
         <div class="item-title" onclick="toggleItem('item-sec1-0')">
-          <strong data-zh="1. 美中达成 AI 军事决策共识" data-en="1. US, China reach consensus on human involvement in AI military decision-making">1. 美中达成 AI 军事决策共识</strong>
+          <strong data-zh="1. 新加坡武装部队强调军官与军事专才融合" data-en="1. Singapore Armed Forces Emphasize Integration of Officers and Military Experts">1. 新加坡武装部队强调军官与军事专才融合</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec1-0" onclick="event.stopPropagation();toggleItem('item-sec1-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec1-0" onclick="event.stopPropagation();toggleZoomItem('item-sec1-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec1-0" onclick="event.stopPropagation();toggleFsItem('item-sec1-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="美国财政部长斯科特·贝森特近日表示，美国总统唐纳德·特朗普与中国国家主席习近平已就人工智能 (AI) 军事决策达成重要共识：未来 AI 军事决策必须有人类参与。这一共识反映了国际社会对 AI 快速发展的谨慎态度。贝森特强调，特朗普和习近平认为，在涉及超级智能技术的军事决策中，必须确保有人类在决策过程中的参与，以避免 AI 完全自主决策可能带来的风险。这一表态得到了美国 AI 领军人物的支持，他们警告人类不应将社会“移交”给 AI。近日，多个科技领袖和专家呼吁，在 AI 发展过程中，必须确保人类能够控制和监督 AI 的决策过程，以防止 AI 带来的潜在风险。" data-en="US Treasury Secretary Scott Bessent recently stated that US President Donald Trump and Chinese President Xi Jinping have reached a crucial consensus on the involvement of human oversight in military decision-making involving artificial intelligence (AI). This consensus reflects the international community's cautious approach to the rapid development of AI. Bessent emphasized that Trump and Xi agree that military decisions involving superintelligent technology must have human participation to avoid the risks associated with fully autonomous AI decision-making. This stance has been supported by leading figures in the US AI community, who warn that humans should not cede control of society to AI. In recent days, multiple tech leaders and experts have called for ensuring that humans can control and supervise AI decision-making processes to mitigate potential risks.">美国财政部长斯科特·贝森特近日表示，美国总统唐纳德·特朗普与中国国家主席习近平已就人工智能 (AI) 军事决策达成重要共识：未来 AI 军事决策必须有人类参与。这一共识反映了国际社会对 AI 快速发展的谨慎态度。贝森特强调，特朗普和习近平认为，在涉及超级智能技术的军事决策中，必须确保有人类在决策过程中的参与，以避免 AI 完全自主决策可能带来的风险。这一表态得到了美国 AI 领军人物的支持，他们警告人类不应将社会“移交”给 AI。近日，多个科技领袖和专家呼吁，在 AI 发展过程中，必须确保人类能够控制和监督 AI 的决策过程，以防止 AI 带来的潜在风险。</div>
+        <div class="item-body" data-zh="新加坡总统尚达曼近日强调，现代战争中，军官和军事专才各有所长，对于完成军事任务同样至关重要。他在新加坡武装部队军事学院的结业礼上指出，指挥官需要懂得借助专才的专业意见，即使这些意见与自己最初的判断相左；军事专才也需要理解自身专业知识所支持的军事行动决策。这是武装部队首次为军官和军事专才同场举行联合结业礼。尚达曼表示，科技不断改变现代战场，军官和军事专才需要相互理解对方的职能，以更好地完成任务。" data-en="Singapore President Tharman Shanmugaratnam recently emphasized the importance of integrating officers and military experts in the Singapore Armed Forces. He noted that in modern warfare, officers and experts each bring unique strengths that are equally crucial to mission success. At the graduation ceremony of the Armed Forces Military Academy, Tharman highlighted the need for commanders to be open to experts' professional opinions, even if they contradict their initial assessments. Conversely, military experts must understand how their expertise supports broader military operational decisions. This joint graduation ceremony for officers and experts marks a first for the Armed Forces, underscoring the evolving nature of modern warfare where technology plays a significant role.">新加坡总统尚达曼近日强调，现代战争中，军官和军事专才各有所长，对于完成军事任务同样至关重要。他在新加坡武装部队军事学院的结业礼上指出，指挥官需要懂得借助专才的专业意见，即使这些意见与自己最初的判断相左；军事专才也需要理解自身专业知识所支持的军事行动决策。这是武装部队首次为军官和军事专才同场举行联合结业礼。尚达曼表示，科技不断改变现代战场，军官和军事专才需要相互理解对方的职能，以更好地完成任务。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.4G4bNHIIUzyBF5JPSUquug&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-military.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.IQf-tIqe-3W3cPEUS4zQcA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-military.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：美国之音中文网" data-en="Source: VOA">出处：美国之音中文网</div>
+        <div class="item-source" data-zh="出处：联合早报" data-en="Source: The Straits Times" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38222c48c18b2ea0906090bec6&amp;url=https%3a%2f%2fwww.zaobao.com.sg%2fnews%2fsingapore%2fstory20261205-10110731&amp;c=17715803754598790040&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38222c48c18b2ea0906090bec6&amp;url=https%3a%2f%2fwww.zaobao.com.sg%2fnews%2fsingapore%2fstory20261205-10110731&amp;c=17715803754598790040&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：联合早报</a></div>
       </div>
       <div class="item" id="item-sec1-1">
         <div class="item-title" onclick="toggleItem('item-sec1-1')">
-          <strong data-zh="2. 新加坡武装部队强调军官与专才整合" data-en="2. Singapore Armed Forces stress integration of officers and specialists">2. 新加坡武装部队强调军官与专才整合</strong>
+          <strong data-zh="2. 以军称打死哈马斯军事负责人萨比赫" data-en="2. Israel Claims to Have Killed Hamas Military Leader Sabih">2. 以军称打死哈马斯军事负责人萨比赫</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec1-1" onclick="event.stopPropagation();toggleItem('item-sec1-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec1-1" onclick="event.stopPropagation();toggleZoomItem('item-sec1-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec1-1" onclick="event.stopPropagation();toggleFsItem('item-sec1-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="新加坡总统尚达曼近日强调，现代战争中，军官和军事专才各有所长，对于完成军事任务同样至关重要。他指出，指挥官必须懂得借助专才的专业意见，即使这些意见与自己最初的判断相左；军事专才也必须理解自身专业知识所支持的军事行动决策。尚达曼在新加坡武装部队军事学院检阅军官和军事专才结业礼时强调了两者在职能上的相互理解的重要性。这是武装部队首次为军官和军事专才同场举行联合结业礼。新加坡国防部表示，这一仪式旨在加强军官和专才之间的合作与理解，以适应现代战争的需求。" data-en="Singapore President Tharman Shanmugaratnam recently emphasized that in modern warfare, officers and military specialists each bring unique strengths that are equally crucial for the successful completion of military tasks. He noted that commanders must be willing to incorporate the professional opinions of specialists, even if they differ from their initial assessments, and that specialists must understand the military operational decisions that their expertise supports. During a ceremony at the Singapore Armed Forces Military Academy, Shanmugaratnam highlighted the importance of functional understanding between officers and specialists. This was the first joint graduation ceremony for officers and specialists, aimed at enhancing collaboration and mutual understanding to meet the demands of modern warfare.">新加坡总统尚达曼近日强调，现代战争中，军官和军事专才各有所长，对于完成军事任务同样至关重要。他指出，指挥官必须懂得借助专才的专业意见，即使这些意见与自己最初的判断相左；军事专才也必须理解自身专业知识所支持的军事行动决策。尚达曼在新加坡武装部队军事学院检阅军官和军事专才结业礼时强调了两者在职能上的相互理解的重要性。这是武装部队首次为军官和军事专才同场举行联合结业礼。新加坡国防部表示，这一仪式旨在加强军官和专才之间的合作与理解，以适应现代战争的需求。</div>
+        <div class="item-body" data-zh="以色列国防军近日对加沙城发动空袭，称已打死巴勒斯坦伊斯兰抵抗运动（哈马斯）在加沙地带的军事负责人纳菲兹·萨比赫。以色列看守政府总理内塔尼亚胡与国防部长卡茨发布联合声明，确认此次行动由以色列国防军与以国家安全总局（辛贝特）共同实施。这一行动引发国际社会的广泛关注，关于中东和平进程的讨论再度升温。" data-en="The Israeli Defense Forces (IDF) have confirmed that they carried out an airstrike in Gaza City, resulting in the death of Nafiz Sabih, a senior military leader of Hamas. The operation, which was a joint effort between the IDF and Israel's domestic security agency Shin Bet, was announced by Prime Minister Benjamin Netanyahu and Defense Minister Yoav Gallant. This development has sparked renewed international debate over the Middle East peace process.">以色列国防军近日对加沙城发动空袭，称已打死巴勒斯坦伊斯兰抵抗运动（哈马斯）在加沙地带的军事负责人纳菲兹·萨比赫。以色列看守政府总理内塔尼亚胡与国防部长卡茨发布联合声明，确认此次行动由以色列国防军与以国家安全总局（辛贝特）共同实施。这一行动引发国际社会的广泛关注，关于中东和平进程的讨论再度升温。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.IQf-tIqe-3W3cPEUS4zQcA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-military.jpg&quot;">
+          <img class="item-figure" src="img/sec-military.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-military.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：联合早报" data-en="Source: The Straits Times">出处：联合早报</div>
+        <div class="item-source" data-zh="出处：倍可亲" data-en="Source: Epoch Times" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38222c48c18b2ea0906090bec6&amp;url=https%3a%2f%2fwww.backchina.com%2fnews%2f2026%2f12%2f06%2f1060058.html&amp;c=18154958835816030116&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38222c48c18b2ea0906090bec6&amp;url=https%3a%2f%2fwww.backchina.com%2fnews%2f2026%2f12%2f06%2f1060058.html&amp;c=18154958835816030116&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：倍可亲</a></div>
       </div>
       <div class="item" id="item-sec1-2">
         <div class="item-title" onclick="toggleItem('item-sec1-2')">
-          <strong data-zh="3. 以军称打死哈马斯军事负责人萨比赫" data-en="3. Israel claims to have killed Hamas military leader Sabih">3. 以军称打死哈马斯军事负责人萨比赫</strong>
+          <strong data-zh="3. 美中就AI军事决策达成人类参与共识" data-en="3. US and China Reach Consensus on Human Oversight in AI Military Decision-Making">3. 美中就AI军事决策达成人类参与共识</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec1-2" onclick="event.stopPropagation();toggleItem('item-sec1-2')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec1-2" onclick="event.stopPropagation();toggleZoomItem('item-sec1-2')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec1-2" onclick="event.stopPropagation();toggleFsItem('item-sec1-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="以色列国防军近日发表声明称，以色列国防军与以国家安全总局（辛贝特）对加沙城发动空袭，打死了巴勒斯坦伊斯兰抵抗运动（哈马斯）在加沙地带的军事负责人纳菲兹·萨比赫。以色列看守政府总理内塔尼亚胡与国防部长卡茨发表联合声明，宣布以色列国防军于夜间对加沙地带实施了针对性打击。声明指出，此次行动旨在消除哈马斯的军事威胁，保护以色列民众的安全。以色列国防军表示，萨比赫是哈马斯在加沙地带的重要军事领导人，负责指挥哈马斯的军事行动。" data-en="The Israeli Defense Forces (IDF) announced that they, in conjunction with Israel's internal security agency Shin Bet, conducted an airstrike in Gaza City, killing Nafiz Sabih, the military chief of Hamas in Gaza. Israeli caretaker Prime Minister Benjamin Netanyahu and Defense Minister Yoav Gallant issued a joint statement, confirming that the IDF carried out a targeted strike in the Gaza Strip overnight. The operation aimed to neutralize the military threat posed by Hamas and protect the security of Israeli citizens. According to the IDF, Sabih was a key Hamas military leader in Gaza, responsible for directing Hamas's military operations.">以色列国防军近日发表声明称，以色列国防军与以国家安全总局（辛贝特）对加沙城发动空袭，打死了巴勒斯坦伊斯兰抵抗运动（哈马斯）在加沙地带的军事负责人纳菲兹·萨比赫。以色列看守政府总理内塔尼亚胡与国防部长卡茨发表联合声明，宣布以色列国防军于夜间对加沙地带实施了针对性打击。声明指出，此次行动旨在消除哈马斯的军事威胁，保护以色列民众的安全。以色列国防军表示，萨比赫是哈马斯在加沙地带的重要军事领导人，负责指挥哈马斯的军事行动。</div>
+        <div class="item-body" data-zh="美国财政部长斯科特·贝森特近日表示，美国总统与中国国家主席在涉及超级智能技术的军事决策中已达成必须有人类参与的重要共识。这一表态反映出国际社会对人工智能在军事领域应用的深切关注。美国人工智能领域的领军人物也警告，人类绝不应将社会“移交”给人工智能。" data-en="US Treasury Secretary Scott Bessent has announced that the US and China have reached a critical consensus on the necessity of human oversight in military decision-making involving superintelligent technology. This agreement underscores the global concern over the implications of artificial intelligence in military applications. Leaders in the AI sector have also cautioned against relinquishing societal control to AI systems.">美国财政部长斯科特·贝森特近日表示，美国总统与中国国家主席在涉及超级智能技术的军事决策中已达成必须有人类参与的重要共识。这一表态反映出国际社会对人工智能在军事领域应用的深切关注。美国人工智能领域的领军人物也警告，人类绝不应将社会“移交”给人工智能。</div>
         <div class="item-figs">
           <img class="item-figure" src="img/sec-military.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-military.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：倍可亲" data-en="Source: Ynetnews">出处：倍可亲</div>
+        <div class="item-source" data-zh="出处：美国之音中文网" data-en="Source: VOA Chinese" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38222c48c18b2ea0906090bec6&amp;url=https%3a%2f%2fwww.voachinese.com%2fa%2ftrump-xi-agreed-that-military-ai-decisions-should-involve-humans-20261123%2f8227080.html&amp;c=2050875311576315126&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38222c48c18b2ea0906090bec6&amp;url=https%3a%2f%2fwww.voachinese.com%2fa%2ftrump-xi-agreed-that-military-ai-decisions-should-involve-humans-20261123%2f8227080.html&amp;c=2050875311576315126&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：美国之音中文网</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec2">
     <div class="section-header" onclick="toggleSection('sec2')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-finance.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="财经" data-en="Finance &amp; Markets"><span class="section-icon">💵</span>财经</span>
         <span class="section-actions">
@@ -1223,47 +1225,47 @@ img.xl-fade.loaded { opacity: 1; }
             <button class="fs-btn" id="fs-item-sec2-0" onclick="event.stopPropagation();toggleFsItem('item-sec2-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="近日，业内人士表示，促进资本市场平稳健康发展，需要实施好存量政策，同时谋划出台增量政策。这一表态引发了市场的广泛关注。资本市场作为金融体系的重要组成部分，其稳定与健康发展对于整个经济的繁荣至关重要。在当前经济环境下，资本市场的政策调整显得尤为关键。" data-en="Recently, industry insiders stated that promoting the stable and healthy development of the capital market requires implementing existing policies while planning for new ones. This statement has garnered significant attention from the market. As a crucial component of the financial system, the stability and healthy development of the capital market are vital for the overall economy's prosperity. In the current economic environment, adjustments to capital market policies are particularly important.">近日，业内人士表示，促进资本市场平稳健康发展，需要实施好存量政策，同时谋划出台增量政策。这一表态引发了市场的广泛关注。资本市场作为金融体系的重要组成部分，其稳定与健康发展对于整个经济的繁荣至关重要。在当前经济环境下，资本市场的政策调整显得尤为关键。</div>
+        <div class="item-body" data-zh="近日，业内人士表示，促进资本市场平稳健康发展，需要实施好存量政策，同时谋划出台增量政策。这一表态引发了市场的广泛关注和热烈讨论。资本市场的稳定与健康发展，对于一个国家的经济发展至关重要。它不仅为企业提供了融资渠道，也为投资者提供了多样化的投资机会。当前，我国资本市场正面临着新的机遇和挑战。如何更好地实施存量政策，推出更多增量政策，成为市场参与各方共同关注的焦点。" data-en="Recently, industry insiders stated that promoting the stable and healthy development of the capital market requires implementing existing policies while planning for new ones. This statement has attracted widespread attention and discussion in the market. The stable and healthy development of the capital market is crucial for a country's economic development. It not only provides financing channels for enterprises but also offers diversified investment opportunities for investors. At present, China's capital market is facing new opportunities and challenges. How to better implement existing policies and introduce more new ones has become a focal point of concern for all market participants.">近日，业内人士表示，促进资本市场平稳健康发展，需要实施好存量政策，同时谋划出台增量政策。这一表态引发了市场的广泛关注和热烈讨论。资本市场的稳定与健康发展，对于一个国家的经济发展至关重要。它不仅为企业提供了融资渠道，也为投资者提供了多样化的投资机会。当前，我国资本市场正面临着新的机遇和挑战。如何更好地实施存量政策，推出更多增量政策，成为市场参与各方共同关注的焦点。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.eGH-otwwP4Bk2BfTsTD_mw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-finance.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：央视网" data-en="Source: CCTV">出处：央视网</div>
+        <div class="item-source" data-zh="出处：央视网" data-en="Source: CCTV" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3773ee4d8d9b93aa24752c1dbb&amp;url=https%3a%2f%2ftv.cctv.com%2f2026%2f11%2f29%2fVIDE71Mo9km62mLcwlMor28f261129.shtml&amp;c=1399659404779744895&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3773ee4d8d9b93aa24752c1dbb&amp;url=https%3a%2f%2ftv.cctv.com%2f2026%2f11%2f29%2fVIDE71Mo9km62mLcwlMor28f261129.shtml&amp;c=1399659404779744895&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：央视网</a></div>
       </div>
       <div class="item" id="item-sec2-1">
         <div class="item-title" onclick="toggleItem('item-sec2-1')">
-          <strong data-zh="2. 财经资讯软件大评测" data-en="2. Financial Information Software Review">2. 财经资讯软件大评测</strong>
+          <strong data-zh="2. 财经资讯软件大评测" data-en="2. Financial Information Apps Under Review">2. 财经资讯软件大评测</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec2-1" onclick="event.stopPropagation();toggleItem('item-sec2-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec2-1" onclick="event.stopPropagation();toggleZoomItem('item-sec2-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec2-1" onclick="event.stopPropagation();toggleFsItem('item-sec2-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="在信息爆炸的时代，及时获取财经资讯对于投资者至关重要。近期，一篇关于2026年6款主流财经资讯软件的评测文章引发了广泛关注。文章对这些软件的性能、资讯更新速度、用户体验等方面进行了详细对比。投资者在选择财经资讯软件时，通常会考虑其资讯的及时性、准确性以及操作的便捷性。" data-en="In the era of information overload, accessing financial news in a timely manner is crucial for investors. Recently, an article reviewing six mainstream financial information software in 2026 has garnered significant attention. The article provides a detailed comparison of these software in terms of performance, news update speed, and user experience. When choosing financial information software, investors typically consider factors such as the timeliness and accuracy of the information, as well as the ease of use.">在信息爆炸的时代，及时获取财经资讯对于投资者至关重要。近期，一篇关于2026年6款主流财经资讯软件的评测文章引发了广泛关注。文章对这些软件的性能、资讯更新速度、用户体验等方面进行了详细对比。投资者在选择财经资讯软件时，通常会考虑其资讯的及时性、准确性以及操作的便捷性。</div>
+        <div class="item-body" data-zh="在信息爆炸的时代，及时获取准确的财经资讯对于投资者来说至关重要。2026年，市场上出现了多款财经资讯软件，它们各有特色，功能也各不相同。本文将对六款主流财经资讯软件进行评测，帮助投资者选择最适合自己的工具。这些软件涵盖了市场突发消息、股票、基金以及全球金融市场的动态。投资者通过这些软件，可以更好地追踪市场变化，做出明智的投资决策。" data-en="In the era of information overload, accessing accurate financial news in a timely manner is crucial for investors. In 2026, several financial information apps have emerged in the market, each with its unique features and functionalities. This article will review six mainstream financial information apps to help investors choose the tool that best suits their needs. These apps cover market突发 news, stocks, funds, and global financial market dynamics. By using these apps, investors can better track market changes and make informed investment decisions.">在信息爆炸的时代，及时获取准确的财经资讯对于投资者来说至关重要。2026年，市场上出现了多款财经资讯软件，它们各有特色，功能也各不相同。本文将对六款主流财经资讯软件进行评测，帮助投资者选择最适合自己的工具。这些软件涵盖了市场突发消息、股票、基金以及全球金融市场的动态。投资者通过这些软件，可以更好地追踪市场变化，做出明智的投资决策。</div>
         <div class="item-figs">
           <img class="item-figure" src="img/sec-finance.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-finance.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：新浪网" data-en="Source: Sina.com">出处：新浪网</div>
+        <div class="item-source" data-zh="出处：新浪网" data-en="Source: Sina.com" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3773ee4d8d9b93aa24752c1dbb&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fstock%2fusstock%2fc%2f2026-11-12%2fdoc-iniyniex1156506.shtml&amp;c=9847426740538475251&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3773ee4d8d9b93aa24752c1dbb&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fstock%2fusstock%2fc%2f2026-11-12%2fdoc-iniyniex1156506.shtml&amp;c=9847426740538475251&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪网</a></div>
       </div>
       <div class="item" id="item-sec2-2">
         <div class="item-title" onclick="toggleItem('item-sec2-2')">
-          <strong data-zh="3. 全球市场动态与财经资讯" data-en="3. Global Market Trends and Financial News">3. 全球市场动态与财经资讯</strong>
+          <strong data-zh="3. 全球市场动态尽在掌握" data-en="3. Global Market Dynamics at Your Fingertips">3. 全球市场动态尽在掌握</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec2-2" onclick="event.stopPropagation();toggleItem('item-sec2-2')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec2-2" onclick="event.stopPropagation();toggleZoomItem('item-sec2-2')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec2-2" onclick="event.stopPropagation();toggleFsItem('item-sec2-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="全球金融市场瞬息万变，各种突发事件可能对市场产生重大影响。近期，一款财经资讯应用因其能够提供全球财经动态的抢先资讯而受到关注。该应用不仅提供及时的财经新闻，还包括市场分析、专家观点等内容，帮助投资者更好地把握市场脉搏。" data-en="The global financial market is constantly changing, with various unexpected events potentially having a significant impact on the market. Recently, a financial information application has gained attention for providing cutting-edge global financial news. The app not only offers timely financial news but also includes market analysis, expert opinions, and other content to help investors better understand market trends.">全球金融市场瞬息万变，各种突发事件可能对市场产生重大影响。近期，一款财经资讯应用因其能够提供全球财经动态的抢先资讯而受到关注。该应用不仅提供及时的财经新闻，还包括市场分析、专家观点等内容，帮助投资者更好地把握市场脉搏。</div>
+        <div class="item-body" data-zh="全球金融市场瞬息万变，一条突发消息可能改变市场预期，一次央行政策调整可能引发全球资产重新定价。投资者需要一个能够提供及时、准确资讯的平台，以便做出快速反应。新浪财经App正是为了满足这一需求而设计的。它能够让用户抢先一步掌握全球财经动态，无论是突发新闻还是深度分析，都能在这里找到。" data-en="The global financial market is changing rapidly. A piece of突发 news can change market expectations, and a central bank's policy adjustment can trigger a global asset revaluation. Investors need a platform that provides timely and accurate information to react quickly. The Sina Finance App is designed to meet this demand. It allows users to grasp global financial dynamics ahead of the curve, whether it's突发 news or in-depth analysis.">全球金融市场瞬息万变，一条突发消息可能改变市场预期，一次央行政策调整可能引发全球资产重新定价。投资者需要一个能够提供及时、准确资讯的平台，以便做出快速反应。新浪财经App正是为了满足这一需求而设计的。它能够让用户抢先一步掌握全球财经动态，无论是突发新闻还是深度分析，都能在这里找到。</div>
         <div class="item-figs">
           <img class="item-figure" src="img/sec-finance.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-finance.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：新浪网" data-en="Source: Sina.com">出处：新浪网</div>
+        <div class="item-source" data-zh="出处：新浪网" data-en="Source: Sina.com" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3773ee4d8d9b93aa24752c1dbb&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fstock%2fusstock%2fc%2f2026-11-04%2fdoc-inixqhks9333901.shtml&amp;c=13604010320298887186&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3773ee4d8d9b93aa24752c1dbb&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fstock%2fusstock%2fc%2f2026-11-04%2fdoc-inixqhks9333901.shtml&amp;c=13604010320298887186&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪网</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec3">
     <div class="section-header" onclick="toggleSection('sec3')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-ai.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="AI" data-en="Artificial Intelligence"><span class="section-icon">🤖</span>AI</span>
         <span class="section-actions">
@@ -1274,11 +1276,56 @@ img.xl-fade.loaded { opacity: 1; }
       </div>
     </div>
     <div class="section-body" id="body-sec3">
+      <div class="item" id="item-sec3-0">
+        <div class="item-title" onclick="toggleItem('item-sec3-0')">
+          <strong data-zh="1. 多国人士热议人工智能发展与治理" data-en="1. Global Figures Discuss AI Development and Governance">1. 多国人士热议人工智能发展与治理</strong>
+          <span class="item-actions">
+            <button class="fold-btn" id="fold-item-sec3-0" onclick="event.stopPropagation();toggleItem('item-sec3-0')">▼</button>
+            <button class="zoom-btn" id="zoom-item-sec3-0" onclick="event.stopPropagation();toggleZoomItem('item-sec3-0')" title="放大/缩小字体">□</button>
+            <button class="fs-btn" id="fs-item-sec3-0" onclick="event.stopPropagation();toggleFsItem('item-sec3-0')" title="放大该内容至网页全屏">⛶</button>
+          </span>
+        </div>
+        <div class="item-body" data-zh="当前，全球人工智能（AI）技术创新进入前所未有的活跃期。面对不断涌现的人工智能新应用，人类不得不直面时代之问：当机器开始思考，人类如何与之相处？当算法参与决策，安全如何保障？当技术挑战伦理，治理如何跟上？当发展鸿沟不断拉大，如何确保人工智能的益处被所有人共享？近日，多国人士在相关活动上热烈讨论了人工智能的发展和治理问题。国际在线报道，当前人工智能技术正在深刻地改变着人类的生产和生活方式，但同时也带来了诸多挑战和问题。如何平衡人工智能的发展与治理，确保其为人类社会带来更多的益处，是当前各国面临的重要课题。" data-en="The rapid evolution of artificial intelligence (AI) has brought about unprecedented opportunities and challenges. As AI technologies continue to advance, humans are faced with pressing questions: How can we coexist with machines that think? How can we ensure safety when algorithms make decisions? How can we address the ethical implications of AI? And how can we bridge the growing gap in AI development to ensure its benefits are shared by all? Recently, international figures gathered to discuss the development and governance of AI. The discussions highlighted the need for a balanced approach to AI development, one that fosters innovation while addressing the associated risks and challenges.">当前，全球人工智能（AI）技术创新进入前所未有的活跃期。面对不断涌现的人工智能新应用，人类不得不直面时代之问：当机器开始思考，人类如何与之相处？当算法参与决策，安全如何保障？当技术挑战伦理，治理如何跟上？当发展鸿沟不断拉大，如何确保人工智能的益处被所有人共享？近日，多国人士在相关活动上热烈讨论了人工智能的发展和治理问题。国际在线报道，当前人工智能技术正在深刻地改变着人类的生产和生活方式，但同时也带来了诸多挑战和问题。如何平衡人工智能的发展与治理，确保其为人类社会带来更多的益处，是当前各国面临的重要课题。</div>
+        <div class="item-figs">
+          <img class="item-figure" src="img/sec-ai.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-ai.jpg&quot;">
+        </div>
+        <div class="item-source" data-zh="出处：新浪新闻" data-en="Source: Sina News" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e384d9f42dc9f4f081eebb72d31&amp;url=https%3a%2f%2fnews.sina.cn%2f2026-12-07%2fdetail-inkcimun3311148.d.html%3fvt%3d4&amp;c=13404612431531597846&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e384d9f42dc9f4f081eebb72d31&amp;url=https%3a%2f%2fnews.sina.cn%2f2026-12-07%2fdetail-inkcimun3311148.d.html%3fvt%3d4&amp;c=13404612431531597846&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪新闻</a></div>
+      </div>
+      <div class="item" id="item-sec3-1">
+        <div class="item-title" onclick="toggleItem('item-sec3-1')">
+          <strong data-zh="2. 英伟达紧急停止AI芯片和服务器出货" data-en="2. NVIDIA Halts AI Chip and Server Shipments">2. 英伟达紧急停止AI芯片和服务器出货</strong>
+          <span class="item-actions">
+            <button class="fold-btn" id="fold-item-sec3-1" onclick="event.stopPropagation();toggleItem('item-sec3-1')">▼</button>
+            <button class="zoom-btn" id="zoom-item-sec3-1" onclick="event.stopPropagation();toggleZoomItem('item-sec3-1')" title="放大/缩小字体">□</button>
+            <button class="fs-btn" id="fs-item-sec3-1" onclick="event.stopPropagation();toggleFsItem('item-sec3-1')" title="放大该内容至网页全屏">⛶</button>
+          </span>
+        </div>
+        <div class="item-body" data-zh="近日，英伟达宣布紧急停止向全球客户出货AI芯片和服务器，这一举动引发了市场的广泛关注。业内人士分析，这一决定可能与美国政府加强对中国科技出口管制有关。英伟达是全球领先的AI芯片供应商，其产品被广泛应用于数据中心、人工智能研究和开发等领域。国内方面，算力供需格局持续偏紧，人工智能ETF华富（515980）标的指数盘中冲高涨近2%。分析人士指出，尽管短期内可能会出现波动，但长期来看，人工智能产业的发展前景依然广阔。" data-en="NVIDIA recently announced an emergency halt on the shipment of its AI chips and servers to global customers, a move that has garnered significant market attention. Industry analysts speculate that this decision may be related to the US government's tightening of export controls on Chinese technology. As a leading global supplier of AI chips, NVIDIA's products are widely used in data centers, AI research, and development. In China, the demand for computing power continues to outstrip supply, and the AI ETF market has seen significant interest, with the Huafu AI ETF (515980) experiencing a notable surge.">近日，英伟达宣布紧急停止向全球客户出货AI芯片和服务器，这一举动引发了市场的广泛关注。业内人士分析，这一决定可能与美国政府加强对中国科技出口管制有关。英伟达是全球领先的AI芯片供应商，其产品被广泛应用于数据中心、人工智能研究和开发等领域。国内方面，算力供需格局持续偏紧，人工智能ETF华富（515980）标的指数盘中冲高涨近2%。分析人士指出，尽管短期内可能会出现波动，但长期来看，人工智能产业的发展前景依然广阔。</div>
+        <div class="item-figs">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.RhjSkb1rVg9DfPki9UyeUA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-ai.jpg&quot;">
+        </div>
+        <div class="item-source" data-zh="出处：商业新知 on MSN" data-en="Source: Commercial News on MSN" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e384d9f42dc9f4f081eebb72d31&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2fmoney%2f%25E6%258A%2580%25E6%259C%25AF%2f%25E8%258B%25B1%25E4%25BC%259F%25E8%25BE%25BE%25E7%25B4%25A7%25E6%2580%25A5%25E5%2581%259C%25E6%25AD%25A2ai%25E8%258A%25AF%25E7%2589%2587-%25E6%259C%258D%25E5%258A%25A1%25E5%2599%25A8%25E5%2585%25A8%25E7%2590%2583%25E5%2587%25BA%25E8%25B4%25A7-%25E5%259B%25BD%25E5%2586%2585%25E7%25AE%2597%25E5%258A%259B%25E4%25BE%259B%25E9%259C%2580%25E6%25A0%25BC%25E5%25B1%2580%25E6%258C%2581%25E7%25BB%25AD%25E5%2581%258F%25E7%25B4%25A7-%25E4%25BA%25BA%25E5%25B7%25A5%25E6%2599%25BA%25E8%2583%25BDetf%25E5%258D%258E%25E5%25AF%258C-515980-%25E6%25A0%2587%25E7%259A%2584%25E6%258C%2587%25E6%2595%25B0%25E7%259B%2598%25E4%25B8%25AD%25E5%2586%25B2%25E9%25AB%2598%25E6%25B6%25A8%25E8%25BF%25912%2far-AA2iOr0E&amp;c=5349834687214148313&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e384d9f42dc9f4f081eebb72d31&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2fmoney%2f%25E6%258A%2580%25E6%259C%25AF%2f%25E8%258B%25B1%25E4%25BC%259F%25E8%25BE%25BE%25E7%25B4%25A7%25E6%2580%25A5%25E5%2581%259C%25E6%25AD%25A2ai%25E8%258A%25AF%25E7%2589%2587-%25E6%259C%258D%25E5%258A%25A1%25E5%2599%25A8%25E5%2585%25A8%25E7%2590%2583%25E5%2587%25BA%25E8%25B4%25A7-%25E5%259B%25BD%25E5%2586%2585%25E7%25AE%2597%25E5%258A%259B%25E4%25BE%259B%25E9%259C%2580%25E6%25A0%25BC%25E5%25B1%2580%25E6%258C%2581%25E7%25BB%25AD%25E5%2581%258F%25E7%25B4%25A7-%25E4%25BA%25BA%25E5%25B7%25A5%25E6%2599%25BA%25E8%2583%25BDetf%25E5%258D%258E%25E5%25AF%258C-515980-%25E6%25A0%2587%25E7%259A%2584%25E6%258C%2587%25E6%2595%25B0%25E7%259B%2598%25E4%25B8%25AD%25E5%2586%25B2%25E9%25AB%2598%25E6%25B6%25A8%25E8%25BF%25912%2far-AA2iOr0E&amp;c=5349834687214148313&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：商业新知 on MSN</a></div>
+      </div>
+      <div class="item" id="item-sec3-2">
+        <div class="item-title" onclick="toggleItem('item-sec3-2')">
+          <strong data-zh="3. AI能否读懂文化与人心？" data-en="3. Can AI Understand Culture and Human Hearts?">3. AI能否读懂文化与人心？</strong>
+          <span class="item-actions">
+            <button class="fold-btn" id="fold-item-sec3-2" onclick="event.stopPropagation();toggleItem('item-sec3-2')">▼</button>
+            <button class="zoom-btn" id="zoom-item-sec3-2" onclick="event.stopPropagation();toggleZoomItem('item-sec3-2')" title="放大/缩小字体">□</button>
+            <button class="fs-btn" id="fs-item-sec3-2" onclick="event.stopPropagation();toggleFsItem('item-sec3-2')" title="放大该内容至网页全屏">⛶</button>
+          </span>
+        </div>
+        <div class="item-body" data-zh="人工智能正在重塑人们获取信息、表达自我的方式，也让不同文化背景的相遇变得更加日常。对全球南方青年而言，技术带来的既有机遇，也有关于文化表达、身份认同与平等对话的现实课题。近日，复旦大学新闻学院举办了“人工智能时代的全球南方：青年视角下的发展与未来”青年案例汇报活动，来自不同国家和地区的青年分享了他们在人工智能领域的实践和思考。" data-en="Artificial intelligence is transforming the way people access information and express themselves, making cross-cultural encounters more common. For young people in the Global South, AI presents both opportunities and challenges related to cultural expression, identity, and equal dialogue. Recently, Fudan University's School of Journalism held a youth case report on 'The Global South in the AI Era: Youth Perspectives on Development and Future.' The event featured young participants from various countries and regions sharing their experiences and insights into AI.">人工智能正在重塑人们获取信息、表达自我的方式，也让不同文化背景的相遇变得更加日常。对全球南方青年而言，技术带来的既有机遇，也有关于文化表达、身份认同与平等对话的现实课题。近日，复旦大学新闻学院举办了“人工智能时代的全球南方：青年视角下的发展与未来”青年案例汇报活动，来自不同国家和地区的青年分享了他们在人工智能领域的实践和思考。</div>
+        <div class="item-figs">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.zpsVkH_sHrXbPuZXXa0iAw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-ai.jpg&quot;">
+        </div>
+        <div class="item-source" data-zh="出处：澎湃新闻" data-en="Source: The Paper" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e384d9f42dc9f4f081eebb72d31&amp;url=https%3a%2f%2fwww.thepaper.cn%2fnewsDetail_forward_34644722&amp;c=5024364256381356586&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e384d9f42dc9f4f081eebb72d31&amp;url=https%3a%2f%2fwww.thepaper.cn%2fnewsDetail_forward_34644722&amp;c=5024364256381356586&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：澎湃新闻</a></div>
+      </div>
     </div>
   </div>
   <div class="section-card" id="sec4">
     <div class="section-header" onclick="toggleSection('sec4')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-industry.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="科技" data-en="Technology"><span class="section-icon">💻</span>科技</span>
         <span class="section-actions">
@@ -1291,24 +1338,63 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec4">
       <div class="item" id="item-sec4-0">
         <div class="item-title" onclick="toggleItem('item-sec4-0')">
-          <strong data-zh="1. 美国科技巨头面临监管压力，纷纷设立“作战室”" data-en="1. U.S. Tech Giants Face Regulatory Pressure, Establish 'War Rooms'">1. 美国科技巨头面临监管压力，纷纷设立“作战室”</strong>
+          <strong data-zh="1. 美科技巨头成立作战室应对监管" data-en="1. US tech giants set up 'war rooms' to cope with regulatory scrutiny">1. 美科技巨头成立作战室应对监管</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec4-0" onclick="event.stopPropagation();toggleItem('item-sec4-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec4-0" onclick="event.stopPropagation();toggleZoomItem('item-sec4-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec4-0" onclick="event.stopPropagation();toggleFsItem('item-sec4-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="近年来，美国科技巨头在全球范围内展现出强大的影响力，然而随着监管环境的日益收紧，这些公司也面临着前所未有的挑战。近日，英伟达首席执行官黄仁勋遭到美国国会质询，这进一步引发了市场对科技公司监管风险的担忧。据《环球时报》报道，多家美国科技巨头在公司内部设立了专门的“作战室”，用于梳理高管与特朗普政府的往来记录，评估企业面临的监管风险，并模拟应对国会议员质询时的潜在场景。 过去两年中，美国头部科技企业与特朗普政府建立了密切的联系，但在民主党即将于明年1月掌控国会两院的情况下，这些企业开始担心，他们与特朗普政府的密切往来可能会受到更严格的审查。这些公司不仅需要应对来自国会的质询，还需要面对公众舆论的压力。 监管压力的增加，使得科技公司不得不重新评估其业务模式和政策立场。许多公司开始加强合规部门的建设，并与法律顾问紧密合作，以确保在面对监管审查时能够提供充分的证明材料。 此外，这些公司还在积极寻求与监管机构的对话，以期通过合作的方式减少潜在的法律风险。然而，监管环境的不确定性依然存在，未来科技公司将如何应对这些挑战，仍然是一个值得关注的问题。" data-en="In recent years, U.S. tech giants have demonstrated immense global influence. However, with tightening regulatory environments, these companies are facing unprecedented challenges. Recently, NVIDIA CEO Jensen Huang faced questioning from the U.S. Congress, further fueling market concerns over regulatory risks for tech companies. According to the Global Times, several U.S. tech giants have established 'war rooms' within their companies to review records of executive interactions with the Trump administration, assess regulatory risks, and simulate potential scenarios for responding to congressional inquiries. Over the past two years, top U.S. tech firms have developed close ties with the Trump administration. However, with Democrats poised to take control of both houses of Congress in January, these companies are worried that their ties to the Trump administration may face stricter scrutiny. These firms not only need to address congressional inquiries but also public opinion pressure. Increased regulatory pressure is forcing tech companies to reassess their business models and policy stances. Many are bolstering their compliance departments and working closely with legal advisors to ensure they can provide adequate documentation during regulatory scrutiny. Furthermore, these companies are actively seeking dialogue with regulatory bodies to mitigate potential legal risks through cooperation. However, regulatory uncertainty persists, and how tech companies will navigate these challenges remains a critical issue to watch.">近年来，美国科技巨头在全球范围内展现出强大的影响力，然而随着监管环境的日益收紧，这些公司也面临着前所未有的挑战。近日，英伟达首席执行官黄仁勋遭到美国国会质询，这进一步引发了市场对科技公司监管风险的担忧。据《环球时报》报道，多家美国科技巨头在公司内部设立了专门的“作战室”，用于梳理高管与特朗普政府的往来记录，评估企业面临的监管风险，并模拟应对国会议员质询时的潜在场景。 过去两年中，美国头部科技企业与特朗普政府建立了密切的联系，但在民主党即将于明年1月掌控国会两院的情况下，这些企业开始担心，他们与特朗普政府的密切往来可能会受到更严格的审查。这些公司不仅需要应对来自国会的质询，还需要面对公众舆论的压力。 监管压力的增加，使得科技公司不得不重新评估其业务模式和政策立场。许多公司开始加强合规部门的建设，并与法律顾问紧密合作，以确保在面对监管审查时能够提供充分的证明材料。 此外，这些公司还在积极寻求与监管机构的对话，以期通过合作的方式减少潜在的法律风险。然而，监管环境的不确定性依然存在，未来科技公司将如何应对这些挑战，仍然是一个值得关注的问题。</div>
+        <div class="item-body" data-zh="近日，美国科技巨头纷纷在公司内部设立「作战室」，专门梳理高管与特朗普政府的往来记录，评估企业面临的监管风险，并模拟应对国会议员质询时的潜在场景。这一举动被视为美国科技企业对监管压力的回应。
+
+据《环球时报》报道，英伟达首席执行官黄仁勋遭到美国国会质询后，许多美国科技巨头开始担心他们与特朗普政府的密切往来可能会受到审查。过去两年，美国头部科技企业与特朗普政府建立了密切的联系，但随着民主党即将于明年1月掌控国会两院，这些企业开始感到监管压力正在逼近。
+
+这些「作战室」的主要任务包括评估企业面临的监管风险，梳理高管与特朗普政府的往来记录，以及模拟应对国会议员质询时的潜在场景。企业还将密切关注监管政策的变化，以便及时调整业务策略。
+
+业内人士认为，美国科技巨头的这一举动表明他们对监管风险的重视，也反映出美国政府对科技行业的监管态度正在发生变化。" data-en="Recently, US tech giants have set up 'war rooms' within their companies to review executives' interactions with the Trump administration, assess regulatory risks, and prepare for potential Congressional scrutiny. This move is seen as a response to growing regulatory pressure on the tech industry.
+
+According to reports, the CEO of Nvidia, Jensen Huang, was questioned by US lawmakers, prompting concerns among tech giants about potential scrutiny of their close ties with the Trump administration. Over the past two years, top US tech companies have established close relationships with the Trump administration, but with Democrats set to take control of Congress in January, these companies are worried about potential repercussions.
+
+The 'war rooms' are tasked with evaluating regulatory risks, reviewing executives' interactions with the Trump administration, and simulating responses to Congressional questioning. Companies will also closely monitor changes in regulatory policies to adjust their business strategies accordingly.
+
+Industry insiders believe that the move by US tech giants reflects their awareness of growing regulatory risks and the changing regulatory landscape in the US.">近日，美国科技巨头纷纷在公司内部设立「作战室」，专门梳理高管与特朗普政府的往来记录，评估企业面临的监管风险，并模拟应对国会议员质询时的潜在场景。这一举动被视为美国科技企业对监管压力的回应。
+
+据《环球时报》报道，英伟达首席执行官黄仁勋遭到美国国会质询后，许多美国科技巨头开始担心他们与特朗普政府的密切往来可能会受到审查。过去两年，美国头部科技企业与特朗普政府建立了密切的联系，但随着民主党即将于明年1月掌控国会两院，这些企业开始感到监管压力正在逼近。
+
+这些「作战室」的主要任务包括评估企业面临的监管风险，梳理高管与特朗普政府的往来记录，以及模拟应对国会议员质询时的潜在场景。企业还将密切关注监管政策的变化，以便及时调整业务策略。
+
+业内人士认为，美国科技巨头的这一举动表明他们对监管风险的重视，也反映出美国政府对科技行业的监管态度正在发生变化。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.ircSzsEsqkTkMm-sNgP0-g&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-industry.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent News">出处：腾讯网</div>
+        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent.com" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3887114e0696c42d1fb1a3dc04&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A08WNE00&amp;c=10651365735351968784&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3887114e0696c42d1fb1a3dc04&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A08WNE00&amp;c=10651365735351968784&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：腾讯网</a></div>
+      </div>
+      <div class="item" id="item-sec4-1">
+        <div class="item-title" onclick="toggleItem('item-sec4-1')">
+          <strong data-zh="2. 恒生科技指数调整生效，ETF受关注" data-en="2. Hang Seng Tech Index adjusts, ETFs gain attention">2. 恒生科技指数调整生效，ETF受关注</strong>
+          <span class="item-actions">
+            <button class="fold-btn" id="fold-item-sec4-1" onclick="event.stopPropagation();toggleItem('item-sec4-1')">▼</button>
+            <button class="zoom-btn" id="zoom-item-sec4-1" onclick="event.stopPropagation();toggleZoomItem('item-sec4-1')" title="放大/缩小字体">□</button>
+            <button class="fs-btn" id="fs-item-sec4-1" onclick="event.stopPropagation();toggleFsItem('item-sec4-1')" title="放大该内容至网页全屏">⛶</button>
+          </span>
+        </div>
+        <div class="item-body" data-zh="恒生科技指数迎来推出六年来的首次「全链条大修」。11月20日，恒生指数公司公布最新季度检讨结果：恒生科技指数成份股将由30只扩大至50只，20只新增成份股正式纳入，相关调整于12月4日收市后实施，并于12月7日起生效。
+
+此次调整后，恒生科技指数的行业覆盖范围更广，成份股数量增加，代表性更强。业内人士认为，这次调整将增强指数的代表性和吸引力，有利于吸引更多投资者。" data-en="The Hang Seng Tech Index has undergone its first major adjustment in six years. On November 20, the Hang Seng Index Company announced the results of its quarterly review: the index's constituent stocks will increase from 30 to 50, with 20 new constituent stocks added, effective December 4 and taking effect on December 7.
+
+After this adjustment, the Hang Seng Tech Index has broader industry coverage, a larger number of constituent stocks, and stronger representativeness. Industry insiders believe that this adjustment will enhance the index's representativeness and attractiveness, benefiting investors.">恒生科技指数迎来推出六年来的首次「全链条大修」。11月20日，恒生指数公司公布最新季度检讨结果：恒生科技指数成份股将由30只扩大至50只，20只新增成份股正式纳入，相关调整于12月4日收市后实施，并于12月7日起生效。
+
+此次调整后，恒生科技指数的行业覆盖范围更广，成份股数量增加，代表性更强。业内人士认为，这次调整将增强指数的代表性和吸引力，有利于吸引更多投资者。</div>
+        <div class="item-figs">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.A83PJfuvRCC244uAfY4-ew&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-industry.jpg&quot;">
+        </div>
+        <div class="item-source" data-zh="出处：东方财富网财经频道" data-en="Source: East Money Information Co., Ltd." data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3887114e0696c42d1fb1a3dc04&amp;url=https%3a%2f%2ffinance.eastmoney.com%2fa%2f202612073948837418.html&amp;c=8502255079019231406&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3887114e0696c42d1fb1a3dc04&amp;url=https%3a%2f%2ffinance.eastmoney.com%2fa%2f202612073948837418.html&amp;c=8502255079019231406&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：东方财富网财经频道</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec5">
     <div class="section-header" onclick="toggleSection('sec5')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-politics.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="国际政治" data-en="International Politics"><span class="section-icon">🌍</span>国际政治</span>
         <span class="section-actions">
@@ -1321,54 +1407,54 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec5">
       <div class="item" id="item-sec5-0">
         <div class="item-title" onclick="toggleItem('item-sec5-0')">
-          <strong data-zh="1. 国际足联主席因凡蒂诺访华 为中国足协杯颁奖" data-en="1. FIFA President Infantino Visits China, Awards Chinese Football Association Cup">1. 国际足联主席因凡蒂诺访华 为中国足协杯颁奖</strong>
+          <strong data-zh="1. 国际刑警大会首度在港召开引关注" data-en="1. Interpol Congress Held in Hong Kong Amid Scrutiny">1. 国际刑警大会首度在港召开引关注</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec5-0" onclick="event.stopPropagation();toggleItem('item-sec5-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec5-0" onclick="event.stopPropagation();toggleZoomItem('item-sec5-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec5-0" onclick="event.stopPropagation();toggleFsItem('item-sec5-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="12月6日晚，国际足联主席因凡蒂诺现身苏州奥体中心，为夺得2026中国足球协会杯冠军的上海海港队颁奖。这一活动不仅展现了国际足联对中国足球的支持，也体现了中国足球近年来取得的进步。上海海港队在决赛中的出色表现赢得了观众的热烈掌声。因凡蒂诺在颁奖仪式上的讲话强调了足球在全球范围内的影响力，以及中国在推动足球发展中的关键作用。" data-en="On the evening of December 6, FIFA President Gianni Infantino attended the award ceremony at the Suzhou Olympic Sports Center for the 2026 Chinese Football Association Cup champions, Shanghai Port FC. This event not only demonstrates FIFA's support for Chinese football but also highlights the progress made by Chinese football in recent years. The impressive performance of Shanghai Port FC in the final match earned them a thunderous applause from the audience. In his speech at the award ceremony, Infantino emphasized the global impact of football and China's crucial role in promoting its development.">12月6日晚，国际足联主席因凡蒂诺现身苏州奥体中心，为夺得2026中国足球协会杯冠军的上海海港队颁奖。这一活动不仅展现了国际足联对中国足球的支持，也体现了中国足球近年来取得的进步。上海海港队在决赛中的出色表现赢得了观众的热烈掌声。因凡蒂诺在颁奖仪式上的讲话强调了足球在全球范围内的影响力，以及中国在推动足球发展中的关键作用。</div>
+        <div class="item-body" data-zh="国际刑警组织第94届全体大会于11月30日在香港湾仔会议展览中心开幕。会议首日，各成员国一致通过追缉跨国骗款的「银色通缉令」。然而，人权组织对香港及中国滥用「红色通缉令」跨境镇压异议人士表示担忧。分析人士认为，香港特区政府藉此机会试图粉饰太平、改善国际形象。" data-en="The 94th Interpol Congress opened on November 30 in Hong Kong's Wan Chai Convention and Exhibition Centre. On its first day, member countries unanimously approved the 'Silver Notice' for tracking cross-border financial scams. However, human rights groups raised concerns about the abuse of 'Red Notices' by Hong Kong and China to suppress dissidents across borders. Analysts believe that the Hong Kong government is using this opportunity to project a more stable image and improve its international reputation.">国际刑警组织第94届全体大会于11月30日在香港湾仔会议展览中心开幕。会议首日，各成员国一致通过追缉跨国骗款的「银色通缉令」。然而，人权组织对香港及中国滥用「红色通缉令」跨境镇压异议人士表示担忧。分析人士认为，香港特区政府藉此机会试图粉饰太平、改善国际形象。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.JlxDkJ4u5l-MdETI98MWxA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-politics.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.8as5OpmaZQh7E21ReWk1sg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-politics.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent">出处：腾讯网</div>
+        <div class="item-source" data-zh="出处：美国之音中文网" data-en="Source: VOA" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38f6a244c0bfe478fb94e46152&amp;url=https%3a%2f%2fwww.voachinese.com%2fa%2finterpol-general-assembly-convenes-in-hong-kong-for-first-time-20261130%2f8229448.html&amp;c=8006437948719793060&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38f6a244c0bfe478fb94e46152&amp;url=https%3a%2f%2fwww.voachinese.com%2fa%2finterpol-general-assembly-convenes-in-hong-kong-for-first-time-20261130%2f8229448.html&amp;c=8006437948719793060&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：美国之音中文网</a></div>
       </div>
       <div class="item" id="item-sec5-1">
         <div class="item-title" onclick="toggleItem('item-sec5-1')">
-          <strong data-zh="2. 国际刑警大会在香港召开 引发人权关注" data-en="2. INTERPOL General Assembly Held in Hong Kong, Raises Human Rights Concerns">2. 国际刑警大会在香港召开 引发人权关注</strong>
+          <strong data-zh="2. 因凡蒂诺现身苏州为2026中国足协杯颁奖" data-en="2. Infantino Attends 2026 Chinese Football Association Cup Awards in Suzhou">2. 因凡蒂诺现身苏州为2026中国足协杯颁奖</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec5-1" onclick="event.stopPropagation();toggleItem('item-sec5-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec5-1" onclick="event.stopPropagation();toggleZoomItem('item-sec5-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec5-1" onclick="event.stopPropagation();toggleFsItem('item-sec5-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="11月30日，国际刑警组织第94届全体大会在香港湾仔会议展览中心开幕。大会期间，各成员国一致通过了追缉跨国骗款的“银色通缉令”。然而，人权组织对香港及中国滥用“红色通缉令”跨境镇压异议人士表示担忧。这一事件引发了外界对国际刑警组织在香港召开会议的意义和影响的广泛讨论。" data-en="On November 30, the 94th INTERPOL General Assembly opened at the Hong Kong Convention and Exhibition Centre in Wan Chai, Hong Kong. During the meeting, member countries unanimously adopted the 'Silver Notice' aimed at tracking down international fraudsters. However, human rights organizations have expressed concerns over the abuse of 'Red Notices' by Hong Kong and China to crack down on dissidents across borders. This has sparked a global debate on the significance and implications of INTERPOL's meeting in Hong Kong.">11月30日，国际刑警组织第94届全体大会在香港湾仔会议展览中心开幕。大会期间，各成员国一致通过了追缉跨国骗款的“银色通缉令”。然而，人权组织对香港及中国滥用“红色通缉令”跨境镇压异议人士表示担忧。这一事件引发了外界对国际刑警组织在香港召开会议的意义和影响的广泛讨论。</div>
+        <div class="item-body" data-zh="12月6日晚，国际足联主席因凡蒂诺现身苏州奥体中心，为夺得2026中国足球协会杯冠军的上海海港队颁奖。上海海港队球员武磊从因凡蒂诺手中接过冠军奖杯。这一活动展示了国际足球界对中国足球发展的关注和支持。" data-en="On the evening of December 6, FIFA President Infantino attended the awards ceremony for the 2026 Chinese Football Association Cup in Suzhou. He presented the championship trophy to the Shanghai Port FC players, including Wu Lei. This event highlights the international football community's interest and support for the development of Chinese football.">12月6日晚，国际足联主席因凡蒂诺现身苏州奥体中心，为夺得2026中国足球协会杯冠军的上海海港队颁奖。上海海港队球员武磊从因凡蒂诺手中接过冠军奖杯。这一活动展示了国际足球界对中国足球发展的关注和支持。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.8as5OpmaZQh7E21ReWk1sg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-politics.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.JlxDkJ4u5l-MdETI98MWxA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-politics.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：美国之音中文网" data-en="Source: Voice of America">出处：美国之音中文网</div>
+        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38f6a244c0bfe478fb94e46152&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A06JHH00&amp;c=9291775895992982586&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38f6a244c0bfe478fb94e46152&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A06JHH00&amp;c=9291775895992982586&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：腾讯网</a></div>
       </div>
       <div class="item" id="item-sec5-2">
         <div class="item-title" onclick="toggleItem('item-sec5-2')">
-          <strong data-zh="3. 意甲：国际米兰与弗罗西诺内激战四球平" data-en="3. Serie A: Inter Milan Battle to 4-4 Draw with Frosinone">3. 意甲：国际米兰与弗罗西诺内激战四球平</strong>
+          <strong data-zh="3. 国际米兰客场战平弗罗西诺内 意甲争冠局势生变" data-en="3. Inter Milan Draws with Frosinone in Italian League">3. 国际米兰客场战平弗罗西诺内 意甲争冠局势生变</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec5-2" onclick="event.stopPropagation();toggleItem('item-sec5-2')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec5-2" onclick="event.stopPropagation();toggleZoomItem('item-sec5-2')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec5-2" onclick="event.stopPropagation();toggleFsItem('item-sec5-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="在意甲第14轮的一场激动人心的比赛中，国际米兰客场挑战弗罗西诺内，最终双方以4-4的比分握手言和。比赛伊始，弗罗西诺内迅速发起进攻并取得领先，但国际米兰通过迪马尔科和马库斯·图拉姆的进球将比分扳平。尽管国际米兰未能取得胜利，但他们仍然在意甲联赛中保持第三名。" data-en="In an action-packed match of Serie A's 14th round, Inter Milan fought to a thrilling 4-4 draw with Frosinone. The match began with Frosinone taking the lead, but Inter Milan equalized through goals from D'Ambrosio and Marcus Thuram. Despite not securing a win, Inter Milan maintained their third position in the Serie A standings.">在意甲第14轮的一场激动人心的比赛中，国际米兰客场挑战弗罗西诺内，最终双方以4-4的比分握手言和。比赛伊始，弗罗西诺内迅速发起进攻并取得领先，但国际米兰通过迪马尔科和马库斯·图拉姆的进球将比分扳平。尽管国际米兰未能取得胜利，但他们仍然在意甲联赛中保持第三名。</div>
+        <div class="item-body" data-zh="在意甲第14轮的较量中，国际米兰在客场以4-4战平弗罗西诺内。比赛中，弗罗西诺内迅速发起进攻，国际米兰则通过迪马尔科和马库斯·图拉姆的进球将比分扳平。然而，国际米兰的防守失误让拉齐奥等对手看到了机遇。这一结果对意甲争冠局势产生了影响。" data-en="In the 14th round of the Italian league, Inter Milan drew 4-4 with Frosinone away. Frosinone quickly took the lead, while Inter Milan equalized through goals from Di Marco and Marcus Thuram. However, Inter's defensive errors have given Lazio and other competitors an opportunity to catch up. This result has impacted the Italian league title race.">在意甲第14轮的较量中，国际米兰在客场以4-4战平弗罗西诺内。比赛中，弗罗西诺内迅速发起进攻，国际米兰则通过迪马尔科和马库斯·图拉姆的进球将比分扳平。然而，国际米兰的防守失误让拉齐奥等对手看到了机遇。这一结果对意甲争冠局势产生了影响。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.fVfNl8Xl-7vENn6KnlS9-g&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-politics.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38f6a244c0bfe478fb94e46152&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111383983_629410&amp;c=1387105375504048600&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38f6a244c0bfe478fb94e46152&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111383983_629410&amp;c=1387105375504048600&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec6">
     <div class="section-header" onclick="toggleSection('sec6')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-industry.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="产业商业" data-en="Industry &amp; Business"><span class="section-icon">🏭</span>产业商业</span>
         <span class="section-actions">
@@ -1381,54 +1467,39 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec6">
       <div class="item" id="item-sec6-0">
         <div class="item-title" onclick="toggleItem('item-sec6-0')">
-          <strong data-zh="1. 国家航天局发布商业航天公共试验平台" data-en="1. China's National Space Administration Unveils Commercial Spaceflight Test Platforms">1. 国家航天局发布商业航天公共试验平台</strong>
+          <strong data-zh="1. 商业航天产学研用金分论坛在京举办，全国首单商业卫星在轨保险签发" data-en="1. Commercial Aerospace Forum Held in Beijing, China's First Commercial Satellite In-Orbit Insurance Issued">1. 商业航天产学研用金分论坛在京举办，全国首单商业卫星在轨保险签发</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec6-0" onclick="event.stopPropagation();toggleItem('item-sec6-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec6-0" onclick="event.stopPropagation();toggleZoomItem('item-sec6-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec6-0" onclick="event.stopPropagation();toggleFsItem('item-sec6-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="2026年12月6日，国家航天局在珠海论坛上正式发布了《商业航天公共试验与中试验证平台目录（首批）》，共有7个平台入选。这些平台主要聚焦商业液体运载火箭动力系统及发动机试验、商业运载火箭和卫星综合环境试验两大方向。这一举措意味着商业航天企业在研发火箭、卫星及相关零部件时，不必所有试验设施都从头自建，可以直接使用这些公共试验平台进行测试和验证。" data-en="On December 6, 2026, China's National Space Administration officially released the 'Directory of Commercial Spaceflight Public Test and Verification Platforms (First Batch)' at the Zhuhai Forum. A total of 7 platforms have been selected, primarily focusing on two areas: commercial liquid launch vehicle propulsion systems and engine testing, as well as comprehensive environmental testing for commercial launch vehicles and satellites. This move allows commercial spaceflight enterprises to utilize these public test platforms for research and development of rockets, satellites, and related components, rather than having to build all testing facilities from scratch.">2026年12月6日，国家航天局在珠海论坛上正式发布了《商业航天公共试验与中试验证平台目录（首批）》，共有7个平台入选。这些平台主要聚焦商业液体运载火箭动力系统及发动机试验、商业运载火箭和卫星综合环境试验两大方向。这一举措意味着商业航天企业在研发火箭、卫星及相关零部件时，不必所有试验设施都从头自建，可以直接使用这些公共试验平台进行测试和验证。</div>
+        <div class="item-body" data-zh="2026年12月5日，2026通明湖论坛——商业航天产学研用金分论坛在北京亦庄国家信创园举办。本次论坛以“商业航天产学研用金共筑空天生态”为主题，由北京开运联合信息技术集团股份有限公司（以下简称“开运航天”）、清华大学航天航空学院、北京物联网智能技术应用协会商业航天专委会联合主办，原子观察、空天国际合作专委会协办。在论坛上，全国首单商业卫星在轨保险正式签发。这一保险的推出，标志着商业航天领域在风险管理方面取得了重要进展，对于推动商业航天产业的发展具有重要意义。" data-en="On December 5, 2026, the 2026 Tongming Lake Forum - Commercial Aerospace Industry, Academic, Research, and Financial Forum was held in Beijing. The forum, themed 'Building a New Ecology for Commercial Aerospace through Industry, Academic, Research, and Financial Collaboration,' was jointly organized by Beijing Kaiyun United Information Technology Co., Ltd. (hereinafter referred to as 'Kaiyun Aerospace'), Tsinghua University's School of Aerospace Engineering, and Beijing IoT Intelligent Technology Application Association's Commercial Aerospace Committee, with Atom Observation and the International Cooperation Committee on Space and Aerospace as co-organizers. At the forum, China's first commercial satellite in-orbit insurance was officially issued. The launch of this insurance marks a significant progress in risk management for the commercial aerospace sector and is of great importance for promoting the development of the commercial aerospace industry.">2026年12月5日，2026通明湖论坛——商业航天产学研用金分论坛在北京亦庄国家信创园举办。本次论坛以“商业航天产学研用金共筑空天生态”为主题，由北京开运联合信息技术集团股份有限公司（以下简称“开运航天”）、清华大学航天航空学院、北京物联网智能技术应用协会商业航天专委会联合主办，原子观察、空天国际合作专委会协办。在论坛上，全国首单商业卫星在轨保险正式签发。这一保险的推出，标志着商业航天领域在风险管理方面取得了重要进展，对于推动商业航天产业的发展具有重要意义。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.L4hyTiJN10JRQSftKfxWhA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-industry.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.CPHDYMZfF3uveEM3ixOBYg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-industry.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：快科技 on MSN" data-en="Source: Kuai Technology on MSN">出处：快科技 on MSN</div>
+        <div class="item-source" data-zh="出处：新华网" data-en="Source: Xinhua News" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3834e14f9ab776e7adbd36ed8e&amp;url=https%3a%2f%2fwww.news.cn%2ffinance%2f20261207%2f2ec6aa2230144e1087edab99549250df%2fc.html&amp;c=1775401716137510696&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3834e14f9ab776e7adbd36ed8e&amp;url=https%3a%2f%2fwww.news.cn%2ffinance%2f20261207%2f2ec6aa2230144e1087edab99549250df%2fc.html&amp;c=1775401716137510696&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新华网</a></div>
       </div>
       <div class="item" id="item-sec6-1">
         <div class="item-title" onclick="toggleItem('item-sec6-1')">
-          <strong data-zh="2. 汽车创新技术准入新规发布" data-en="2. New Regulations for Automobile Innovation Technology Approval Released">2. 汽车创新技术准入新规发布</strong>
+          <strong data-zh="2. 汽车创新技术准入新规发布，智能网联商业化需跨过测试与安全门槛" data-en="2. New Regulations on Automobile Innovation Technology Access Published, Intelligent Connected Commercialization Needs to Cross Testing and Safety Thresholds">2. 汽车创新技术准入新规发布，智能网联商业化需跨过测试与安全门槛</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec6-1" onclick="event.stopPropagation();toggleItem('item-sec6-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec6-1" onclick="event.stopPropagation();toggleZoomItem('item-sec6-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec6-1" onclick="event.stopPropagation();toggleFsItem('item-sec6-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="2026年12月7日，工业和信息化部发布《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》，明确采用创新技术的汽车产品进入市场的条件与程序。新规要求，企业或产品应用新技术、新工艺、新材料申请产品准入前，须完成样车研发和测试验证；产品须具备产业化条件和实际应用价值，安全、环保、节能、防盗等性能不得低于现行强制性国家标准等要求。" data-en="On December 7, 2026, the Ministry of Industry and Information Technology released the 'Interim Measures for the Administration of New Technologies, New Processes, and New Materials Applied by Road Motor Vehicle Manufacturers and Products (Trial)', which clarifies the conditions and procedures for automobile products with innovative technologies to enter the market. The new regulations require that before applying for product approval, enterprises or products must complete the research and development of sample vehicles and test verification; products must have industrialization conditions and practical application value, and their safety, environmental protection, energy saving, anti-theft, and other performances must not be lower than the current mandatory national standards.">2026年12月7日，工业和信息化部发布《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》，明确采用创新技术的汽车产品进入市场的条件与程序。新规要求，企业或产品应用新技术、新工艺、新材料申请产品准入前，须完成样车研发和测试验证；产品须具备产业化条件和实际应用价值，安全、环保、节能、防盗等性能不得低于现行强制性国家标准等要求。</div>
+        <div class="item-body" data-zh="2026年12月7日，工业和信息化部发布《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》，明确采用创新技术的汽车产品进入市场的条件与程序。该办法自2027年1月1日起施行。新规要求，企业或产品应用新技术、新工艺、新材料申请产品准入前，须完成样车研发和测试验证；产品须具备产业化条件和实际应用价值，安全、环保、节能、防盗等性能不得低于现行强制性国家标准等要求。这一新规的发布，对于推动汽车产业的创新发展具有重要意义。" data-en="On December 7, 2026, the Ministry of Industry and Information Technology issued the 'Measures for the Administration of New Technologies, New Processes, and New Materials Applied by Road Motor Vehicle Manufacturers and Products (Trial),' which clarifies the conditions and procedures for automobile products adopting innovative technologies to enter the market. The measures will come into effect on January 1, 2027. The new regulations require that before applying for product access, enterprises or products must complete the development and testing verification of sample vehicles using new technologies, new processes, and new materials. The products must meet the conditions for industrialization and have practical application value, and their safety, environmental protection, energy saving, anti-theft, and other performances must not be lower than the requirements of existing mandatory national standards. The issuance of these new regulations is of great significance for promoting the innovative development of the automobile industry.">2026年12月7日，工业和信息化部发布《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》，明确采用创新技术的汽车产品进入市场的条件与程序。该办法自2027年1月1日起施行。新规要求，企业或产品应用新技术、新工艺、新材料申请产品准入前，须完成样车研发和测试验证；产品须具备产业化条件和实际应用价值，安全、环保、节能、防盗等性能不得低于现行强制性国家标准等要求。这一新规的发布，对于推动汽车产业的创新发展具有重要意义。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT._B0KlOYl5YG98VzxyYudXQ&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-industry.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent.com">出处：腾讯网</div>
-      </div>
-      <div class="item" id="item-sec6-2">
-        <div class="item-title" onclick="toggleItem('item-sec6-2')">
-          <strong data-zh="3. 蓝色起源完成首轮外部股权融资" data-en="3. Blue Origin Completes First Round of External Equity Financing">3. 蓝色起源完成首轮外部股权融资</strong>
-          <span class="item-actions">
-            <button class="fold-btn" id="fold-item-sec6-2" onclick="event.stopPropagation();toggleItem('item-sec6-2')">▼</button>
-            <button class="zoom-btn" id="zoom-item-sec6-2" onclick="event.stopPropagation();toggleZoomItem('item-sec6-2')" title="放大/缩小字体">□</button>
-            <button class="fs-btn" id="fs-item-sec6-2" onclick="event.stopPropagation();toggleFsItem('item-sec6-2')" title="放大该内容至网页全屏">⛶</button>
-          </span>
-        </div>
-        <div class="item-body" data-zh="当地时间周一，蓝色起源宣布完成首轮外部股权融资，募集超100亿美元、投后估值超1400亿美元，由Coatue与贝索斯领投，亚马逊、英伟达、OpenAI等参投。资金将用于提高新格伦火箭发射频率并推进TeraWave和Project Sunrise卫星星座部署。" data-en="On Monday, Blue Origin announced the completion of its first round of external equity financing, raising over $10 billion and achieving a post-investment valuation of over $140 billion. The financing was led by Coatue and Bezos, with participation from Amazon, NVIDIA, OpenAI, and others. The funds will be used to increase the launch frequency of the New Glenn rocket and advance the deployment of the TeraWave and Project Sunrise satellite constellations.">当地时间周一，蓝色起源宣布完成首轮外部股权融资，募集超100亿美元、投后估值超1400亿美元，由Coatue与贝索斯领投，亚马逊、英伟达、OpenAI等参投。资金将用于提高新格伦火箭发射频率并推进TeraWave和Project Sunrise卫星星座部署。</div>
-        <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.hQeZOag9jig8neEKNAEITQ&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-industry.jpg&quot;">
-        </div>
-        <div class="item-source" data-zh="出处：虎嗅网" data-en="Source: Houhao.com">出处：虎嗅网</div>
+        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent.com" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3834e14f9ab776e7adbd36ed8e&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A04IX900&amp;c=16823380220171838431&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3834e14f9ab776e7adbd36ed8e&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A04IX900&amp;c=16823380220171838431&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：腾讯网</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec7">
     <div class="section-header" onclick="toggleSection('sec7')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-energy.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="能源与气候" data-en="Energy &amp; Climate"><span class="section-icon">⚡</span>能源与气候</span>
         <span class="section-actions">
@@ -1441,39 +1512,54 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec7">
       <div class="item" id="item-sec7-0">
         <div class="item-title" onclick="toggleItem('item-sec7-0')">
-          <strong data-zh="1. 地缘政治如何重塑全球能源与气候格局？" data-en="1. How Geopolitics Is Reshaping the Global Energy and Climate Landscape">1. 地缘政治如何重塑全球能源与气候格局？</strong>
+          <strong data-zh="1. OpenAI 气候污染问题遭人权申诉" data-en="1. OpenAI faces human rights complaint over climate pollution">1. OpenAI 气候污染问题遭人权申诉</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec7-0" onclick="event.stopPropagation();toggleItem('item-sec7-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec7-0" onclick="event.stopPropagation();toggleZoomItem('item-sec7-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec7-0" onclick="event.stopPropagation();toggleFsItem('item-sec7-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="在全球不确定性加剧的背景下，能源安全、气候目标与地缘政治变化相互交织，领袖需要妥善处理由此产生的矛盾，统筹协调各方面的要求。从全球到地方，能源与气候转型都面临着日益复杂、不确定的外部环境。霍尔木兹海峡、乌克兰等多个地区的冲突与地缘政治动荡，正在扰乱能源市场、干扰基础设施运行，并造成能源基础设施资产损毁。" data-en="Against the backdrop of rising global uncertainties, energy security, climate goals, and geopolitical shifts are increasingly intertwined, requiring leaders to navigate the resulting contradictions and balance competing demands. At both the global and local levels, the energy and climate transition is facing a more complex and uncertain external environment. Conflicts and geopolitical turmoil in multiple regions, such as the Strait of Hormuz and Ukraine, are disrupting energy markets, interfering with infrastructure operations, and causing damage to energy infrastructure assets.">在全球不确定性加剧的背景下，能源安全、气候目标与地缘政治变化相互交织，领袖需要妥善处理由此产生的矛盾，统筹协调各方面的要求。从全球到地方，能源与气候转型都面临着日益复杂、不确定的外部环境。霍尔木兹海峡、乌克兰等多个地区的冲突与地缘政治动荡，正在扰乱能源市场、干扰基础设施运行，并造成能源基础设施资产损毁。</div>
+        <div class="item-body" data-zh="近日，国际组织 ClientEarth 与欧洲智库 Leitmotiv 向联合国人权理事会提交申诉，指控 OpenAI 未能阻止其高耗能 AI 数据中心通过气候变化造成的人权损害。申诉方认为，OpenAI 计划在本十年末之前大幅扩充数据中心容量，其由此产生的气候污染将相当于爱尔兰和挪威两国一年排放的总和。申诉的核心论点是，OpenAI '未能采取充分行动，防止或减轻其活动与服务通过气候变化所助长的对人权的损害'。" data-en="Recently, international organization ClientEarth and European think tank Leitmotiv submitted a complaint to the United Nations Human Rights Council, accusing OpenAI of failing to prevent its high-energy-consuming AI data centers from causing human rights damage through climate change. The complainants argue that OpenAI plans to significantly expand its data center capacity by the end of this decade, resulting in climate pollution equivalent to the annual emissions of Ireland and Norway combined. The core argument of the complaint is that OpenAI 'has failed to take adequate action to prevent or mitigate the human rights harm caused by its activities and services through climate change'.">近日，国际组织 ClientEarth 与欧洲智库 Leitmotiv 向联合国人权理事会提交申诉，指控 OpenAI 未能阻止其高耗能 AI 数据中心通过气候变化造成的人权损害。申诉方认为，OpenAI 计划在本十年末之前大幅扩充数据中心容量，其由此产生的气候污染将相当于爱尔兰和挪威两国一年排放的总和。申诉的核心论点是，OpenAI '未能采取充分行动，防止或减轻其活动与服务通过气候变化所助长的对人权的损害'。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.8TXoBDxlhYWJ3-Q5QG5Qeg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-energy.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.kVirMG9ZCOod6No-kr6ONg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-energy.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：新浪财经" data-en="Source: Sina Finance">出处：新浪财经</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3ab75f41b78e6bc5e55573a4a9&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111598080_114765&amp;c=11910198557605835655&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3ab75f41b78e6bc5e55573a4a9&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111598080_114765&amp;c=11910198557605835655&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
       <div class="item" id="item-sec7-1">
         <div class="item-title" onclick="toggleItem('item-sec7-1')">
-          <strong data-zh="2. 智能气候与能源企业 Carrier 运用 AI 重塑全球员工服务体验" data-en="2. Carrier Uses AI to Revolutionize Global Employee Service Experience">2. 智能气候与能源企业 Carrier 运用 AI 重塑全球员工服务体验</strong>
+          <strong data-zh="2. 地缘政治重塑全球能源与气候格局" data-en="2. Geopolitics reshapes global energy and climate landscape">2. 地缘政治重塑全球能源与气候格局</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec7-1" onclick="event.stopPropagation();toggleItem('item-sec7-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec7-1" onclick="event.stopPropagation();toggleZoomItem('item-sec7-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec7-1" onclick="event.stopPropagation();toggleFsItem('item-sec7-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="全球气候与能源巨头 Carrier 近日宣布，借助 Microsoft 365 Copilot 和 Copilot Studio 打造 'Here for You' 智能体，将企业知识、标准流程与 AI 能力融为一体，为 200 多名全球 HR 顾问提供实时指导，推动员工服务跨地区、跨语言实现标准化与个性化。" data-en="Global climate and energy giant Carrier recently announced that it has used Microsoft 365 Copilot and Copilot Studio to create an intelligent entity called 'Here for You', integrating enterprise knowledge, standard processes, and AI capabilities. This aims to provide real-time guidance to over 200 global HR consultants, facilitating standardized and personalized employee services across regions and languages.">全球气候与能源巨头 Carrier 近日宣布，借助 Microsoft 365 Copilot 和 Copilot Studio 打造 'Here for You' 智能体，将企业知识、标准流程与 AI 能力融为一体，为 200 多名全球 HR 顾问提供实时指导，推动员工服务跨地区、跨语言实现标准化与个性化。</div>
+        <div class="item-body" data-zh="在全球不确定性加剧的背景下，能源安全、气候目标与地缘政治变化相互交织，领袖需要妥善处理由此产生的矛盾，统筹协调各方面的要求。从全球到地方，能源与气候转型都面临着日益复杂、不确定的外部环境。多个地区的冲突与地缘政治动荡，正在扰乱能源市场、干扰基础设施运行，并造成能源基础设施资产损毁。" data-en="Against the backdrop of rising global uncertainty, energy security, climate goals, and geopolitical shifts are increasingly intertwined, requiring leaders to navigate the resulting contradictions and balance competing demands. At both the global and local levels, the energy and climate transition faces a growing complex and uncertain external environment. Conflicts and geopolitical turmoil in multiple regions are disrupting energy markets, interfering with infrastructure operations, and causing damage to energy infrastructure assets.">在全球不确定性加剧的背景下，能源安全、气候目标与地缘政治变化相互交织，领袖需要妥善处理由此产生的矛盾，统筹协调各方面的要求。从全球到地方，能源与气候转型都面临着日益复杂、不确定的外部环境。多个地区的冲突与地缘政治动荡，正在扰乱能源市场、干扰基础设施运行，并造成能源基础设施资产损毁。</div>
+        <div class="item-figs">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.8TXoBDxlhYWJ3-Q5QG5Qeg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-energy.jpg&quot;">
+        </div>
+        <div class="item-source" data-zh="出处：新浪财经" data-en="Source: Sina Finance" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3ab75f41b78e6bc5e55573a4a9&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fcj%2f2026-11-25%2fdoc-inizyefz1719963.shtml&amp;c=6618357512757814802&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3ab75f41b78e6bc5e55573a4a9&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fcj%2f2026-11-25%2fdoc-inizyefz1719963.shtml&amp;c=6618357512757814802&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪财经</a></div>
+      </div>
+      <div class="item" id="item-sec7-2">
+        <div class="item-title" onclick="toggleItem('item-sec7-2')">
+          <strong data-zh="3. Carrier 用 AI 重塑全球员工服务体验" data-en="3. Carrier uses AI to transform global employee service experience">3. Carrier 用 AI 重塑全球员工服务体验</strong>
+          <span class="item-actions">
+            <button class="fold-btn" id="fold-item-sec7-2" onclick="event.stopPropagation();toggleItem('item-sec7-2')">▼</button>
+            <button class="zoom-btn" id="zoom-item-sec7-2" onclick="event.stopPropagation();toggleZoomItem('item-sec7-2')" title="放大/缩小字体">□</button>
+            <button class="fs-btn" id="fs-item-sec7-2" onclick="event.stopPropagation();toggleFsItem('item-sec7-2')" title="放大该内容至网页全屏">⛶</button>
+          </span>
+        </div>
+        <div class="item-body" data-zh="全球气候与能源巨头 Carrier 借助 Microsoft 365 Copilot 和 Copilot Studio 打造 'Here for You' 智能体，将企业知识、标准流程与 AI 能力融为一体，为 200 多名全球 HR 顾问提供实时指导，推动员工服务跨地区、跨语言实现标准化与个性化。更重要的是，AI 不替代人的判断，而是释放顾问的时间与精力，让技术赋能服务，让每一次员工互动都充满温度和关怀。" data-en="Global climate and energy giant Carrier has leveraged Microsoft 365 Copilot and Copilot Studio to create the 'Here for You' intelligent agent, integrating enterprise knowledge, standard processes, and AI capabilities to provide real-time guidance to over 200 global HR advisors. This enables employee services to achieve standardization and personalization across regions and languages. Importantly, AI does not replace human judgment but rather frees up advisors' time and energy, empowering them to deliver services with technology and make every employee interaction warm and caring.">全球气候与能源巨头 Carrier 借助 Microsoft 365 Copilot 和 Copilot Studio 打造 'Here for You' 智能体，将企业知识、标准流程与 AI 能力融为一体，为 200 多名全球 HR 顾问提供实时指导，推动员工服务跨地区、跨语言实现标准化与个性化。更重要的是，AI 不替代人的判断，而是释放顾问的时间与精力，让技术赋能服务，让每一次员工互动都充满温度和关怀。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.dmiuKk2hCTvfgPPTWYeR1w&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-energy.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3ab75f41b78e6bc5e55573a4a9&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111414519_121124373&amp;c=4810800278432374140&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3ab75f41b78e6bc5e55573a4a9&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111414519_121124373&amp;c=4810800278432374140&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec8">
     <div class="section-header" onclick="toggleSection('sec8')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-health.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="医疗健康" data-en="Health &amp; Medicine"><span class="section-icon">🏥</span>医疗健康</span>
         <span class="section-actions">
@@ -1486,39 +1572,54 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec8">
       <div class="item" id="item-sec8-0">
         <div class="item-title" onclick="toggleItem('item-sec8-0')">
-          <strong data-zh="1. 沪上共探医疗数智转化创新之路" data-en="1. Exploring Medical Data Innovation in Shanghai">1. 沪上共探医疗数智转化创新之路</strong>
+          <strong data-zh="1. 医疗AI新进展：OpenAI推出医疗AI智能体，2%机构实现规模化落地" data-en="1. Medical AI Advances: OpenAI Introduces Medical AI Agent, Only 2% of Institutions Achieve Scalable Landing">1. 医疗AI新进展：OpenAI推出医疗AI智能体，2%机构实现规模化落地</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec8-0" onclick="event.stopPropagation();toggleItem('item-sec8-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec8-0" onclick="event.stopPropagation();toggleZoomItem('item-sec8-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec8-0" onclick="event.stopPropagation();toggleFsItem('item-sec8-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="2026年12月5日，2026上海市医师协会医学大数据与转化创新专业委员会学术会议暨全民健康大讲堂一周年活动在上海报业集团举行。来自卫生健康主管部门、医疗机构、高校科研院所及产业界的领导、专家和嘉宾齐聚一堂，围绕医学大数据转化创新与人工智能在医疗健康领域的落地应用展开交流。上海市医师协会、上海市医师协会医学大数据与转化创新专业委员会主办，澎湃新闻协办此次会议。" data-en="On December 5, 2026, the 2026 Shanghai Medical Association's Medical Big Data and Transformation Innovation Professional Committee Academic Conference and the first anniversary event of the Healthy China Grand Lecture Hall were held at the Shanghai Press and Publication Group. Leaders, experts, and guests from health and health administrative departments, medical institutions, universities, research institutions, and industry gathered to discuss the transformation and innovation of medical big data and the application of artificial intelligence in the medical and health field.">2026年12月5日，2026上海市医师协会医学大数据与转化创新专业委员会学术会议暨全民健康大讲堂一周年活动在上海报业集团举行。来自卫生健康主管部门、医疗机构、高校科研院所及产业界的领导、专家和嘉宾齐聚一堂，围绕医学大数据转化创新与人工智能在医疗健康领域的落地应用展开交流。上海市医师协会、上海市医师协会医学大数据与转化创新专业委员会主办，澎湃新闻协办此次会议。</div>
+        <div class="item-body" data-zh="近日，医疗AI产业在技术应用、商业投资和医疗体系建设等方面持续推进。OpenAI进一步将AI智能体引入医院现有软件系统，探索跨系统工作流自动化，推动临床效率提升。在药物研发领域，诺华希望借助AI缩短药物研发周期、提高临床成功率。然而，尽管美国医疗AI支出快速增长，但KPMG调查显示，真正实现AI规模化落地的医疗机构仍然只有2%。这一数据引发了人们对医疗AI发展现状的思考。医疗AI要想真正发挥价值，还需要解决数据质量、算法精度、落地场景等问题。" data-en="Recently, the medical AI industry has seen continuous advancements in technology applications, commercial investments, and healthcare system construction. OpenAI has introduced AI agents into existing hospital software systems, exploring cross-system workflow automation to improve clinical efficiency. In the field of drug research and development, Novartis hopes to use AI to shorten the drug development cycle and improve clinical success rates. However, despite the rapid growth of medical AI spending in the US, a KPMG survey shows that only 2% of medical institutions have truly achieved scalable AI implementation. This data has sparked people's thinking about the current state of medical AI development. For medical AI to truly deliver value, it still needs to address issues such as data quality, algorithm accuracy, and landing scenarios.">近日，医疗AI产业在技术应用、商业投资和医疗体系建设等方面持续推进。OpenAI进一步将AI智能体引入医院现有软件系统，探索跨系统工作流自动化，推动临床效率提升。在药物研发领域，诺华希望借助AI缩短药物研发周期、提高临床成功率。然而，尽管美国医疗AI支出快速增长，但KPMG调查显示，真正实现AI规模化落地的医疗机构仍然只有2%。这一数据引发了人们对医疗AI发展现状的思考。医疗AI要想真正发挥价值，还需要解决数据质量、算法精度、落地场景等问题。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.MPDzVQdguyEPDrjtJqbJ1Q&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-health.jpg&quot;">
+          <img class="item-figure" src="img/sec-health.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-health.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e39dc3c46cc9b9a5c5283a58486&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1105066236_120178509&amp;c=13256630452663708418&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e39dc3c46cc9b9a5c5283a58486&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1105066236_120178509&amp;c=13256630452663708418&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
       <div class="item" id="item-sec8-1">
         <div class="item-title" onclick="toggleItem('item-sec8-1')">
-          <strong data-zh="2. 优质医疗下沉基层 健康服务温暖民心" data-en="2. High-Quality Healthcare Services for Rural Areas">2. 优质医疗下沉基层 健康服务温暖民心</strong>
+          <strong data-zh="2. 辉瑞与星锐医药达成独家许可协议，布局In Vivo CAR-T技术" data-en="2. Pfizer and Starwise Medicine Reach Exclusive Licensing Agreement for In Vivo CAR-T Technology">2. 辉瑞与星锐医药达成独家许可协议，布局In Vivo CAR-T技术</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec8-1" onclick="event.stopPropagation();toggleItem('item-sec8-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec8-1" onclick="event.stopPropagation();toggleZoomItem('item-sec8-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec8-1" onclick="event.stopPropagation();toggleFsItem('item-sec8-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="近日，西安交通大学第二附属医院耳鼻咽喉头颈外科病院专家团队携手华阴市人民医院眼耳鼻喉科，一同走进华阴市罗敷镇竹峪村，开展了一场暖心的健康义诊活动。此次活动将三甲医院的精湛技术与基层医院的贴心服务直接送到了村民的家门口，以实际行动践行了“健康中国”战略与医者仁心的使命担当。" data-en="Recently, the expert team from the ENT department of Xi'an Jiaotong University's Second Affiliated Hospital, along with the ophthalmology, otorhinolaryngology department of Huayin People's Hospital, went to Zhu'yu Village, Luofu Town, Huayin City, to carry out a heartwarming health diagnosis activity.">近日，西安交通大学第二附属医院耳鼻咽喉头颈外科病院专家团队携手华阴市人民医院眼耳鼻喉科，一同走进华阴市罗敷镇竹峪村，开展了一场暖心的健康义诊活动。此次活动将三甲医院的精湛技术与基层医院的贴心服务直接送到了村民的家门口，以实际行动践行了“健康中国”战略与医者仁心的使命担当。</div>
+        <div class="item-body" data-zh="近日，辉瑞与星锐医药宣布达成独家许可协议，获得三款体内嵌合抗原受体T细胞（In Vivo CAR-T）项目在大中华区以外地域的独家开发、生产及商业化权益。此外，辉瑞获得在炎症与免疫疾病及肿瘤领域使用星锐医药专有In Vivo CAR-T技术的权利。In Vivo CAR-T技术旨在治疗自身免疫性疾病，通过递送包含表达CAR的载荷的病毒载体或脂质纳米颗粒（LNP）制剂，使免疫细胞在体内表达CAR，发挥治疗作用。" data-en="Recently, Pfizer and Starwise Medicine announced an exclusive licensing agreement, granting Pfizer the exclusive development, manufacturing, and commercialization rights for three In Vivo Chimeric Antigen Receptor T-cell (CAR-T) projects outside the Greater China region. Additionally, Pfizer obtained the rights to use Starwise Medicine's proprietary In Vivo CAR-T technology in the fields of inflammatory and immune diseases, as well as oncology. The In Vivo CAR-T technology aims to treat autoimmune diseases by delivering viral vectors or lipid nanoparticles (LNPs) containing the CAR payload, allowing immune cells to express CAR in vivo and exert therapeutic effects.">近日，辉瑞与星锐医药宣布达成独家许可协议，获得三款体内嵌合抗原受体T细胞（In Vivo CAR-T）项目在大中华区以外地域的独家开发、生产及商业化权益。此外，辉瑞获得在炎症与免疫疾病及肿瘤领域使用星锐医药专有In Vivo CAR-T技术的权利。In Vivo CAR-T技术旨在治疗自身免疫性疾病，通过递送包含表达CAR的载荷的病毒载体或脂质纳米颗粒（LNP）制剂，使免疫细胞在体内表达CAR，发挥治疗作用。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.2Ty1tDWh69zV8WaQ2L0bvg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-health.jpg&quot;">
+          <img class="item-figure" src="img/sec-health.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-health.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：手机网易网" data-en="Source: Netease Mobile" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e39dc3c46cc9b9a5c5283a58486&amp;url=https%3a%2f%2fm.163.com%2fnews%2farticle%2fLDHS7ILT05118K7K.html&amp;c=14092599496666727092&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e39dc3c46cc9b9a5c5283a58486&amp;url=https%3a%2f%2fm.163.com%2fnews%2farticle%2fLDHS7ILT05118K7K.html&amp;c=14092599496666727092&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：手机网易网</a></div>
+      </div>
+      <div class="item" id="item-sec8-2">
+        <div class="item-title" onclick="toggleItem('item-sec8-2')">
+          <strong data-zh="3. 上海大学附属上海和平眼科医院参与飞机医院“全球健康合作”案例" data-en="3. Shanghai Peace Eye Hospital Participates in 'Global Health Cooperation' Case with Flying Hospital">3. 上海大学附属上海和平眼科医院参与飞机医院“全球健康合作”案例</strong>
+          <span class="item-actions">
+            <button class="fold-btn" id="fold-item-sec8-2" onclick="event.stopPropagation();toggleItem('item-sec8-2')">▼</button>
+            <button class="zoom-btn" id="zoom-item-sec8-2" onclick="event.stopPropagation();toggleZoomItem('item-sec8-2')" title="放大/缩小字体">□</button>
+            <button class="fs-btn" id="fs-item-sec8-2" onclick="event.stopPropagation();toggleFsItem('item-sec8-2')" title="放大该内容至网页全屏">⛶</button>
+          </span>
+        </div>
+        <div class="item-body" data-zh="近日，首届CMG健康中国盛典在北京举行。上海大学附属上海和平眼科医院参与的飞机医院“全球健康合作”案例在盛典上亮相。复旦大学附属眼耳鼻喉科医院院长周行涛代表飞机医院登台，介绍项目实践与发展愿景。该案例展示了上海和平眼科医院在全球健康合作方面的探索和实践。" data-en="Recently, the first CMG Health China Summit was held in Beijing. The 'Global Health Cooperation' case featuring the flying hospital, in which Shanghai Peace Eye Hospital participated, was showcased at the summit. Zhou Xingtao, Dean of the Eye, Ear, and Throat Hospital of Fudan University, represented the flying hospital and introduced the project's practice and development vision. The case demonstrates Shanghai Peace Eye Hospital's exploration and practice in global health cooperation.">近日，首届CMG健康中国盛典在北京举行。上海大学附属上海和平眼科医院参与的飞机医院“全球健康合作”案例在盛典上亮相。复旦大学附属眼耳鼻喉科医院院长周行涛代表飞机医院登台，介绍项目实践与发展愿景。该案例展示了上海和平眼科医院在全球健康合作方面的探索和实践。</div>
+        <div class="item-figs">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.XPDzmVwa3i3j8A4JvY7LZw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-health.jpg&quot;">
+        </div>
+        <div class="item-source" data-zh="出处：新浪新闻" data-en="Source: Sina News" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e39dc3c46cc9b9a5c5283a58486&amp;url=https%3a%2f%2fnews.sina.cn%2fsx%2f2026-12-03%2fdetail-inkavyue8970949.d.html%3fvt%3d4&amp;c=1046930769388203294&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e39dc3c46cc9b9a5c5283a58486&amp;url=https%3a%2f%2fnews.sina.cn%2fsx%2f2026-12-03%2fdetail-inkavyue8970949.d.html%3fvt%3d4&amp;c=1046930769388203294&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪新闻</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec9">
     <div class="section-header" onclick="toggleSection('sec9')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-semiconductor.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="半导体与硬件" data-en="Semiconductors &amp; Hardware"><span class="section-icon">⚙️</span>半导体与硬件</span>
         <span class="section-actions">
@@ -1531,54 +1632,54 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec9">
       <div class="item" id="item-sec9-0">
         <div class="item-title" onclick="toggleItem('item-sec9-0')">
-          <strong data-zh="1. 台积电追加投资推动国产芯片发展" data-en="1. TSMC's Massive Investment Fuels Domestic Chip Development">1. 台积电追加投资推动国产芯片发展</strong>
+          <strong data-zh="1. 台积电追加投资，国内AI算力转向国产芯片" data-en="1. TSMC Boosts Investment, Domestic AI Computing Shifts to Homegrown Chips">1. 台积电追加投资，国内AI算力转向国产芯片</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec9-0" onclick="event.stopPropagation();toggleItem('item-sec9-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec9-0" onclick="event.stopPropagation();toggleZoomItem('item-sec9-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec9-0" onclick="event.stopPropagation();toggleFsItem('item-sec9-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="近日，台积电宣布追加千亿美元投资，引发市场广泛关注。这一举动被视为推动国产芯片发展的重要一步。国内AI算力采购转向国产芯片的趋势也日渐明显。科创半导体设备ETF华泰柏瑞（588710）交投升温，上周日均成交额达36.22亿元，较今年1—11月9.31亿元的日均水平明显放量。业内人士指出，随着政策、资金与产业预期形成共振，半导体设备板块近期交易热度持续升温。12月2日，有报道称，随着美国持续收紧先进AI芯片出口管制，国内三大互联网巨头正在重新调整2027年的AI算力采购预算，将部分订单转向国产芯片。" data-en="Recently, TSMC announced a massive investment of $1 trillion, sparking widespread attention in the market. This move is seen as a significant step towards promoting domestic chip development. The trend of domestic AI computing power procurement shifting towards domestic chips is becoming increasingly evident. The Science and Technology Innovation Semiconductor Equipment ETF, Huatai Berry (588710), saw a significant increase in trading volume, with an average daily trading volume of 36.22 billion yuan last week, compared to 9.31 billion yuan from January to November this year. Industry insiders pointed out that with policy, capital, and industry expectations forming a resonance, the semiconductor equipment sector has seen a sustained increase in trading volume. On December 2, it was reported that as the US continues to tighten export controls on advanced AI chips, three major domestic internet giants are readjusting their 2027 AI computing power procurement budgets, shifting some orders towards domestic chips.">近日，台积电宣布追加千亿美元投资，引发市场广泛关注。这一举动被视为推动国产芯片发展的重要一步。国内AI算力采购转向国产芯片的趋势也日渐明显。科创半导体设备ETF华泰柏瑞（588710）交投升温，上周日均成交额达36.22亿元，较今年1—11月9.31亿元的日均水平明显放量。业内人士指出，随着政策、资金与产业预期形成共振，半导体设备板块近期交易热度持续升温。12月2日，有报道称，随着美国持续收紧先进AI芯片出口管制，国内三大互联网巨头正在重新调整2027年的AI算力采购预算，将部分订单转向国产芯片。</div>
+        <div class="item-body" data-zh="近日，台积电宣布追加千亿美元投资，引发市场广泛关注。这一举动被视为半导体行业进一步扩张的信号。同时，国内三大互联网巨头正在重新调整2027年的AI算力采购预算，倾向于使用国产芯片。这一转变的背后，是美国持续收紧先进AI芯片出口管制，国内企业寻求自主可控的算力解决方案。Wind数据显示，科创半导体设备ETF华泰柏瑞（588710）近期交易热度显著升温，上周日均成交额达到36.22亿元，较今年1—11月9.31亿元的日均水平明显放量。业内人士认为，政策、资金与产业预期的共振，正在推动半导体设备板块的行情。" data-en="Recently, TSMC announced a significant increase in investment, sparking widespread market attention. This move is seen as a signal of further expansion in the semiconductor industry. Meanwhile, China's three major internet giants are readjusting their 2027 AI computing power procurement budgets, leaning towards using domestically produced chips. This shift comes in response to the US tightening its export controls on advanced AI chips, prompting domestic enterprises to seek self-controlled computing power solutions. According to Wind data, the trading volume of the Sci-Tech Innovation Board Semiconductor Equipment ETF, Huatai Berry (588710), has surged recently. The average daily trading volume for the week reached 3.622 billion RMB, significantly up from 931 million RMB during January to November this year. Industry insiders believe that the resonance of policy, capital, and industry expectations is driving the recent rally in the semiconductor equipment sector.">近日，台积电宣布追加千亿美元投资，引发市场广泛关注。这一举动被视为半导体行业进一步扩张的信号。同时，国内三大互联网巨头正在重新调整2027年的AI算力采购预算，倾向于使用国产芯片。这一转变的背后，是美国持续收紧先进AI芯片出口管制，国内企业寻求自主可控的算力解决方案。Wind数据显示，科创半导体设备ETF华泰柏瑞（588710）近期交易热度显著升温，上周日均成交额达到36.22亿元，较今年1—11月9.31亿元的日均水平明显放量。业内人士认为，政策、资金与产业预期的共振，正在推动半导体设备板块的行情。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.vRqefRzVW-XpxlKHmWGEUA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-semiconductor.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38e50f4d09a6281653a5282b0b&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111407429_223785&amp;c=10434437191759238818&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38e50f4d09a6281653a5282b0b&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111407429_223785&amp;c=10434437191759238818&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
       <div class="item" id="item-sec9-1">
         <div class="item-title" onclick="toggleItem('item-sec9-1')">
-          <strong data-zh="2. 2027年国产芯片迎来重大转折点" data-en="2. 2027: A Pivotal Year for Domestic Chips">2. 2027年国产芯片迎来重大转折点</strong>
+          <strong data-zh="2. 豪威集团84.29亿收购镭芯光电布局AI光芯片" data-en="2. Houwei Group Acquires Leixio Optoelectronics for AI Optical Chip Expansion">2. 豪威集团84.29亿收购镭芯光电布局AI光芯片</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec9-1" onclick="event.stopPropagation();toggleItem('item-sec9-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec9-1" onclick="event.stopPropagation();toggleZoomItem('item-sec9-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec9-1" onclick="event.stopPropagation();toggleFsItem('item-sec9-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="野村证券最新研究指出，2027年将成为中国AI芯片、HBM和半导体设备国产化的重要转折点。随着美国11月19日生效的新出口限制进一步收紧，中国企业获取海外先进AI算力及晶圆代工服务的渠道受到影响。市场需求方面，中国互联网企业2025年约占国内智能算力需求的60%、服务器采购量的69%。野村估计，相关企业每年约有200亿美元（约合人民币1332亿元）的芯片采购及海外代工服务需求。" data-en="Nomura Securities' latest research indicates that 2027 will be a pivotal year for the localization of AI chips, HBM, and semiconductor equipment in China. With the new export restrictions taking effect on November 19, Chinese companies' access to overseas advanced AI computing power and wafer foundry services has been affected. In terms of market demand, Chinese internet companies are expected to account for about 60% of the country's intelligent computing power demand and 69% of server procurement by 2025. Nomura estimates that related companies have an annual demand of around $200 billion (approximately RMB 1332 billion) for chip procurement and overseas foundry services.">野村证券最新研究指出，2027年将成为中国AI芯片、HBM和半导体设备国产化的重要转折点。随着美国11月19日生效的新出口限制进一步收紧，中国企业获取海外先进AI算力及晶圆代工服务的渠道受到影响。市场需求方面，中国互联网企业2025年约占国内智能算力需求的60%、服务器采购量的69%。野村估计，相关企业每年约有200亿美元（约合人民币1332亿元）的芯片采购及海外代工服务需求。</div>
+        <div class="item-body" data-zh="12月4日晚间，豪威集团发布重大收购公告，拟以现金方式收购BEM等49名股东持有的南京镭芯光电股份有限公司99.1671% 股份，交易对价合计84.29亿元。交易完成后，镭芯光电将成为豪威集团控股子公司并纳入合并报表。这一举动标志着豪威集团正式从光模块模拟电路领域扩展至AI光芯片领域。业内人士认为，此次收购是豪威近年来规模最大的一笔现金收购，体现了公司对光芯片赛道的长期看好。" data-en="On the evening of December 4, Houwei Group announced a major acquisition, planning to buy 99.1671% of Nanjing Leixio Optoelectronics Co., Ltd. from 49 shareholders, including BEM, for a total consideration of 8.429 billion RMB. Upon completion, Leixio Optoelectronics will become a controlling subsidiary of Houwei Group and be consolidated into its financial statements. This move signifies Houwei Group's official expansion from optical module analog circuits into the AI optical chip sector. Industry insiders view this acquisition as Houwei's largest cash deal in recent years, reflecting the company's long-term optimism about the optical chip track.">12月4日晚间，豪威集团发布重大收购公告，拟以现金方式收购BEM等49名股东持有的南京镭芯光电股份有限公司99.1671% 股份，交易对价合计84.29亿元。交易完成后，镭芯光电将成为豪威集团控股子公司并纳入合并报表。这一举动标志着豪威集团正式从光模块模拟电路领域扩展至AI光芯片领域。业内人士认为，此次收购是豪威近年来规模最大的一笔现金收购，体现了公司对光芯片赛道的长期看好。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.oQjD1KWfCqyKd0p5ZDggZw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-semiconductor.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.RQkf048nOZCYxqkQysEzMw&amp;pid=News" alt="29亿收购镭芯光电布局AI光芯片" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-semiconductor.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38e50f4d09a6281653a5282b0b&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1110849924_100034932&amp;c=787946797824995250&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38e50f4d09a6281653a5282b0b&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1110849924_100034932&amp;c=787946797824995250&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
       <div class="item" id="item-sec9-2">
         <div class="item-title" onclick="toggleItem('item-sec9-2')">
-          <strong data-zh="3. 半导体芯片产业链现分化趋势" data-en="3. Semiconductor Chip Industry Chain Shows Differentiation Trend">3. 半导体芯片产业链现分化趋势</strong>
+          <strong data-zh="3. 2027年AI芯片、HBM、晶圆设备国产化迎来重大转折" data-en="3. 2027 Marks Critical Year for AI Chips, HBM, and Wafer Equipment Localization">3. 2027年AI芯片、HBM、晶圆设备国产化迎来重大转折</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec9-2" onclick="event.stopPropagation();toggleItem('item-sec9-2')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec9-2" onclick="event.stopPropagation();toggleZoomItem('item-sec9-2')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec9-2" onclick="event.stopPropagation();toggleFsItem('item-sec9-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="上周（截至2026年12月4日），半导体芯片产业链相关指数走势分化。科创新材料ETF南方（588160）跟踪的上证科创板新材料指数上涨4.32%，半导体ETF南方（159325）跟踪的中证半导体行业精选指数上涨3.35%，科创芯片ETF南方（588890）跟踪的上证科创板芯片指数上涨1.79%，而创业板人工智能ETF南方（159382）跟踪的创业板人工智能指数下跌2.78%。业内人士指出，近期市场呈现出先进封装与国产算力动态密集落地的趋势。" data-en="Last week (as of December 4, 2026), the semiconductor chip industry chain showed a differentiation trend. The Science and Technology Innovation New Materials ETF, Southern (588160), which tracks the Shanghai Stock Exchange Science and Technology Innovation Board New Materials Index, rose by 4.32%. The Semiconductor ETF, Southern (159325), which tracks the China Securities Semiconductor Industry Select Index, increased by 3.35%. The Science and Technology Innovation Chip ETF, Southern (588890), which tracks the Shanghai Stock Exchange Science and Technology Innovation Board Chip Index, rose by 1.79%. In contrast, the ChiNext Artificial Intelligence ETF, Southern (159382), which tracks the ChiNext Artificial Intelligence Index, fell by 2.78%. Industry insiders pointed out that the recent market has shown a trend of intensive landing of advanced packaging and domestic computing power.">上周（截至2026年12月4日），半导体芯片产业链相关指数走势分化。科创新材料ETF南方（588160）跟踪的上证科创板新材料指数上涨4.32%，半导体ETF南方（159325）跟踪的中证半导体行业精选指数上涨3.35%，科创芯片ETF南方（588890）跟踪的上证科创板芯片指数上涨1.79%，而创业板人工智能ETF南方（159382）跟踪的创业板人工智能指数下跌2.78%。业内人士指出，近期市场呈现出先进封装与国产算力动态密集落地的趋势。</div>
+        <div class="item-body" data-zh="野村证券最新研究指出，随着美国11月19日生效的新出口限制进一步收紧，中国企业获取海外先进AI算力及晶圆代工服务的渠道受到影响，2027年将成为中国AI芯片、HBM和半导体设备国产化的重要转折点。市场需求方面，中国互联网企业2025年约占国内智能算力需求的60%、服务器采购量的69%。野村估计，未来中国市场对自主可控的AI算力和半导体设备的需求将持续增长。" data-en="Nomura Securities' latest research indicates that with the US tightening export restrictions effective November 19, Chinese enterprises' access to overseas advanced AI computing power and wafer foundry services has been impacted. 2027 will be a critical year for the localization of AI chips, HBM, and semiconductor equipment in China. In terms of market demand, Chinese internet companies are expected to account for about 60% of the country's intelligent computing power demand and 69% of server procurement by 2025. Nomura estimates that the demand for self-controlled AI computing power and semiconductor equipment in the Chinese market will continue to grow.">野村证券最新研究指出，随着美国11月19日生效的新出口限制进一步收紧，中国企业获取海外先进AI算力及晶圆代工服务的渠道受到影响，2027年将成为中国AI芯片、HBM和半导体设备国产化的重要转折点。市场需求方面，中国互联网企业2025年约占国内智能算力需求的60%、服务器采购量的69%。野村估计，未来中国市场对自主可控的AI算力和半导体设备的需求将持续增长。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.I4DAsyB1yRmYWIziusSmNA&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-semiconductor.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.vYdGBHK6FZf06uJgbK1-oQ&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-semiconductor.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：东方财富网财经频道" data-en="Source: East Fortune Network Finance Channel">出处：东方财富网财经频道</div>
+        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent Net" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38e50f4d09a6281653a5282b0b&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A08YAI00&amp;c=2701872391710393206&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e38e50f4d09a6281653a5282b0b&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A08YAI00&amp;c=2701872391710393206&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：腾讯网</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec10">
     <div class="section-header" onclick="toggleSection('sec10')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-space.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="航天与空间" data-en="Space &amp; Aerospace"><span class="section-icon">🚀</span>航天与空间</span>
         <span class="section-actions">
@@ -1591,54 +1692,53 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec10">
       <div class="item" id="item-sec10-0">
         <div class="item-title" onclick="toggleItem('item-sec10-0')">
-          <strong data-zh="1. 中国商业航天发射59次 可复用火箭标准出台" data-en="1. China's Commercial Space Sector Soars with 59 Launches, Reusable Rocket Standards">1. 中国商业航天发射59次 可复用火箭标准出台</strong>
+          <strong data-zh="1. 商业航天产学研用金分论坛在京举办，全国首单商业卫星在轨保险签发" data-en="1. Commercial Aerospace Forum Held in Beijing, China's First On-Orbit Commercial Satellite Insurance Issued">1. 商业航天产学研用金分论坛在京举办，全国首单商业卫星在轨保险签发</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec10-0" onclick="event.stopPropagation();toggleItem('item-sec10-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec10-0" onclick="event.stopPropagation();toggleZoomItem('item-sec10-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec10-0" onclick="event.stopPropagation();toggleFsItem('item-sec10-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="2026年12月6日，广东珠海，2026珠海论坛开幕。国家航天局在这里发布了一组数字：今年截至11月底，我国已开展商业航天发射59次，入轨商业卫星410余颗。论坛现场还发布了《重复使用运载火箭标准体系（1.0版）》和首批7个商业航天公共试验与中试验证平台目录。第十六届中国国际航空航天博览会12月7日在这座城市开幕。这批数据和标准赶在航展开幕前一天落地，把商业航天这一年的进度摆到了台面上。" data-en="On December 6, 2026, the 2026 Zhuhai Forum opened in Zhuhai, Guangdong. The National Space Administration released a set of numbers: as of November this year, China has conducted 59 commercial space launches, with over 410 commercial satellites entering orbit. The forum also released the 'Reusable Launch Vehicle Standard System (Version 1.0)' and the first batch of 7 commercial space public test and verification platforms. The 16th China International Aerospace Expo opened on December 7 in the same city. This data and standards were released just before the expo, showcasing the progress of China's commercial space sector.">2026年12月6日，广东珠海，2026珠海论坛开幕。国家航天局在这里发布了一组数字：今年截至11月底，我国已开展商业航天发射59次，入轨商业卫星410余颗。论坛现场还发布了《重复使用运载火箭标准体系（1.0版）》和首批7个商业航天公共试验与中试验证平台目录。第十六届中国国际航空航天博览会12月7日在这座城市开幕。这批数据和标准赶在航展开幕前一天落地，把商业航天这一年的进度摆到了台面上。</div>
+        <div class="item-body" data-zh="2026年12月5日，2026通明湖论坛——商业航天产学研用金分论坛在北京亦庄国家信创园举办。本次论坛以“商业航天产学研用金共筑空天生态”为主题，由北京开运联合信息技术集团股份有限公司、清华大学航天航空学院、北京物联网智能技术应用协会商业航天专委会联合主办，原子观察、空天国际合作专委会协办。论坛上，全国首单商业卫星在轨保险正式签发，这标志着商业航天领域在风险管理方面取得了重要进展。此外，论坛还聚焦商业航天产业的产学研用金协同发展，探讨了如何通过资本市场的力量推动商业航天技术创新和产业化进程。" data-en="On December 5, 2026, the 2026 Tongming Lake Forum - Commercial Aerospace Industry-Academia-Research-Finance Sub-Forum was held in Beijing. The forum, themed 'Building a New Ecology for Commercial Aerospace through Industry-Academia-Research-Finance Collaboration,' was jointly organized by several entities including Beijing Kaiyun United Information Technology Co., Ltd., Tsinghua University's School of Aerospace Engineering, and the Commercial Aerospace Committee of Beijing IoT Intelligent Technology Application Association. At the forum, China's first on-orbit commercial satellite insurance was issued, marking a significant advancement in risk management for the commercial aerospace sector. The forum also focused on the collaborative development of industry, academia, research, and finance in the commercial aerospace industry, exploring how to leverage the capital market to drive technological innovation and industrialization in commercial aerospace.">2026年12月5日，2026通明湖论坛——商业航天产学研用金分论坛在北京亦庄国家信创园举办。本次论坛以“商业航天产学研用金共筑空天生态”为主题，由北京开运联合信息技术集团股份有限公司、清华大学航天航空学院、北京物联网智能技术应用协会商业航天专委会联合主办，原子观察、空天国际合作专委会协办。论坛上，全国首单商业卫星在轨保险正式签发，这标志着商业航天领域在风险管理方面取得了重要进展。此外，论坛还聚焦商业航天产业的产学研用金协同发展，探讨了如何通过资本市场的力量推动商业航天技术创新和产业化进程。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.DbaHyfEZ2mJdmvksSWANDg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-space.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.CPHDYMZfF3uveEM3ixOBYg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-space.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent">出处：腾讯网</div>
+        <div class="item-source" data-zh="出处：新华网" data-en="Source: Xinhua News Agency" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3913c14abe873581a736a7173d&amp;url=https%3a%2f%2fwww.news.cn%2ffinance%2f20261207%2f2ec6aa2230144e1087edab99549250df%2fc.html&amp;c=1775401716137510696&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3913c14abe873581a736a7173d&amp;url=https%3a%2f%2fwww.news.cn%2ffinance%2f20261207%2f2ec6aa2230144e1087edab99549250df%2fc.html&amp;c=1775401716137510696&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新华网</a></div>
       </div>
       <div class="item" id="item-sec10-1">
         <div class="item-title" onclick="toggleItem('item-sec10-1')">
-          <strong data-zh="2. 失联46年卫星突然发信 专家称无需高兴" data-en="2. Lost Satellite Suddenly Sends Signal After 46 Years, Experts Cautious">2. 失联46年卫星突然发信 专家称无需高兴</strong>
+          <strong data-zh="2. 中国商业航天发射59次，入轨商业卫星410余颗" data-en="2. China's Commercial Aerospace Sector Sees 59 Launches, Over 410 Satellites in Orbit">2. 中国商业航天发射59次，入轨商业卫星410余颗</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec10-1" onclick="event.stopPropagation();toggleItem('item-sec10-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec10-1" onclick="event.stopPropagation();toggleZoomItem('item-sec10-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec10-1" onclick="event.stopPropagation();toggleFsItem('item-sec10-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="欧洲航天局新出的空间环境报告里，有个数字挺让人在意：平均每天都有三个以上完整的卫星或火箭箭体，重新掉回大气层。掉下来的只是很小一部分，更多早已报废的航天器，还在我们头顶上一圈圈地转。它们绝大多数一声不吭，可偏偏有个例外。有一颗美国早年发射的试验卫星，在档案里明明已经关机多年，隔了四十多年，又把信号送回了地面。" data-en="The European Space Agency's latest space environment report notes that on average, more than three complete satellites or rocket bodies re-enter the atmosphere every day. While most burn up, many defunct spacecraft continue to orbit silently. However, one exception has garnered attention: a US experimental satellite that had been offline for decades suddenly sent signals back to Earth.">欧洲航天局新出的空间环境报告里，有个数字挺让人在意：平均每天都有三个以上完整的卫星或火箭箭体，重新掉回大气层。掉下来的只是很小一部分，更多早已报废的航天器，还在我们头顶上一圈圈地转。它们绝大多数一声不吭，可偏偏有个例外。有一颗美国早年发射的试验卫星，在档案里明明已经关机多年，隔了四十多年，又把信号送回了地面。</div>
+        <div class="item-body" data-zh="2026年12月6日，在广东珠海举行的2026珠海论坛上，国家航天局发布了一组令人瞩目的数据：截至2026年11月底，我国已开展商业航天发射59次，成功将410余颗商业卫星送入轨道。这一成绩单展现了中国商业航天在过去一年中的快速发展。此外，论坛现场还发布了《重复使用运载火箭标准体系（1.0版）》和首批7个商业航天公共试验与中试验证平台目录。这些标准的出台和平台的建立，旨在进一步规范和促进商业航天的发展，提高产业的整体竞争力。" data-en="On December 6, 2026, at the 2026 Zhuhai Forum held in Guangdong, Zhuhai, China's National Space Administration released impressive data: as of November 2026, China had conducted 59 commercial aerospace launches, successfully placing over 410 commercial satellites into orbit. This achievement demonstrates the rapid growth of China's commercial aerospace sector over the past year. Additionally, the forum saw the release of the 'Reusable Launch Vehicle Standard System (Version 1.0)' and the first batch of 7 public test and verification platforms for commercial aerospace. These standards and platforms aim to further regulate and promote the development of commercial aerospace, enhancing the industry's overall competitiveness.">2026年12月6日，在广东珠海举行的2026珠海论坛上，国家航天局发布了一组令人瞩目的数据：截至2026年11月底，我国已开展商业航天发射59次，成功将410余颗商业卫星送入轨道。这一成绩单展现了中国商业航天在过去一年中的快速发展。此外，论坛现场还发布了《重复使用运载火箭标准体系（1.0版）》和首批7个商业航天公共试验与中试验证平台目录。这些标准的出台和平台的建立，旨在进一步规范和促进商业航天的发展，提高产业的整体竞争力。</div>
         <div class="item-figs">
-          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.6D8_QX8pdprRMYgzUkwIqw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-space.jpg&quot;">
+          <img class="item-figure" src="https://www.bing.com/th?id=ONUT.DbaHyfEZ2mJdmvksSWANDg&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-space.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：一点资讯" data-en="Source: OnePoint Information">出处：一点资讯</div>
+        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent.com" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3913c14abe873581a736a7173d&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A0DFRA00&amp;c=5442001427913993805&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3913c14abe873581a736a7173d&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A0DFRA00&amp;c=5442001427913993805&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：腾讯网</a></div>
       </div>
       <div class="item" id="item-sec10-2">
         <div class="item-title" onclick="toggleItem('item-sec10-2')">
-          <strong data-zh="3. 英伟达与商业航天企业联合设计太空算力" data-en="3. NVIDIA and Commercial Space Company Collaborate on Space Computing">3. 英伟达与商业航天企业联合设计太空算力</strong>
+          <strong data-zh="3. 英伟达与商业航天企业联合设计太空算力平台" data-en="3. NVIDIA and Commercial Aerospace Company Collaborate on Space Computing Platform">3. 英伟达与商业航天企业联合设计太空算力平台</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec10-2" onclick="event.stopPropagation();toggleItem('item-sec10-2')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec10-2" onclick="event.stopPropagation();toggleZoomItem('item-sec10-2')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec10-2" onclick="event.stopPropagation();toggleFsItem('item-sec10-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="芯片厂商与航天企业联手，把地面级的高性能计算系统搬上轨道。英伟达在美国华盛顿举办的年度技术大会上公布与一家商业航天企业联合设计的轨道计算系统，该系统计划于2027年发射入轨，采用新一代加速计算平台的旗舰配置，并针对太空环境做了紧凑化与抗辐射设计。" data-en="Chipmaker NVIDIA has partnered with a commercial space company to bring high-performance computing to space. At its annual technology conference in Washington, DC, NVIDIA unveiled a jointly designed orbital computing system, set to launch in 2027. The system features a next-generation accelerated computing platform and is designed to be compact and resistant to radiation in space.">芯片厂商与航天企业联手，把地面级的高性能计算系统搬上轨道。英伟达在美国华盛顿举办的年度技术大会上公布与一家商业航天企业联合设计的轨道计算系统，该系统计划于2027年发射入轨，采用新一代加速计算平台的旗舰配置，并针对太空环境做了紧凑化与抗辐射设计。</div>
+        <div class="item-body" data-zh="2026年12月7日，芯片厂商英伟达在美国华盛顿举办的年度技术大会上公布了一项与商业航天企业的合作成果：联合设计的高性能轨道计算系统。该系统计划于2027年发射入轨，采用新一代加速计算平台的旗舰配置，并针对太空环境做了紧凑化与抗辐射设计。这一平台的主要作用是把卫星数据在轨转化为有关地球的可用信息，为灾害应对、气候监测与地理空间研究等场景提供支持。英伟达与商业航天企业的此次合作，标志着太空计算能力的一大突破。" data-en="On December 7, 2026, at its annual technology conference in Washington, D.C., NVIDIA announced a collaboration with a commercial aerospace company to design a high-performance orbital computing system. The system, planned for launch in 2027, is based on the latest accelerated computing platform and is designed to be compact and radiation-resistant for space environments. Its primary function is to process satellite data in orbit into usable information about Earth, supporting applications such as disaster response, climate monitoring, and geospatial research. This collaboration between NVIDIA and the commercial aerospace company represents a significant advancement in space computing capabilities.">2026年12月7日，芯片厂商英伟达在美国华盛顿举办的年度技术大会上公布了一项与商业航天企业的合作成果：联合设计的高性能轨道计算系统。该系统计划于2027年发射入轨，采用新一代加速计算平台的旗舰配置，并针对太空环境做了紧凑化与抗辐射设计。这一平台的主要作用是把卫星数据在轨转化为有关地球的可用信息，为灾害应对、气候监测与地理空间研究等场景提供支持。英伟达与商业航天企业的此次合作，标志着太空计算能力的一大突破。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.VHyijfsdn2lc5vGdZ8rg8w&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-space.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3913c14abe873581a736a7173d&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111512839_122947352&amp;c=1830051850004401203&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3913c14abe873581a736a7173d&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1111512839_122947352&amp;c=1830051850004401203&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec11">
     <div class="section-header" onclick="toggleSection('sec11')">
-      <img alt="" loading="lazy" decoding="async">
       <div class="section-titlebar">
         <span class="section-title" data-zh="新产品发布" data-en="New Product Launch"><span class="section-icon">📦</span>新产品发布</span>
         <span class="section-actions">
@@ -1651,33 +1751,39 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec11">
       <div class="item" id="item-sec11-0">
         <div class="item-title" onclick="toggleItem('item-sec11-0')">
-          <strong data-zh="1. 东莞AI新品澳门发布 9家企业推出18款创新产品" data-en="1. Dongguan AI New Product Launch in Macau: 9 Companies Unveil 18 Innovative Products">1. 东莞AI新品澳门发布 9家企业推出18款创新产品</strong>
+          <strong data-zh="1. 东莞AI新品澳门发布 9家企业推出18款创新产品" data-en="1. Dongguan AI New Product Launch in Macau, 9 Enterprises Unveil 18 Innovative Products">1. 东莞AI新品澳门发布 9家企业推出18款创新产品</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec11-0" onclick="event.stopPropagation();toggleItem('item-sec11-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec11-0" onclick="event.stopPropagation();toggleZoomItem('item-sec11-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec11-0" onclick="event.stopPropagation();toggleFsItem('item-sec11-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="12月4日，「智创优品、和美宜居——东莞AI与美好生活新品发布会」在澳门威尼斯人金光会展中心举行。发布会由东莞市商务局主办、东莞文旅有限公司承办，是2026全球智能制造与电子产品博览会配套活动之一。9家东莞企业集中发布18款产品，其中多款为全球首发。本次发布会设AI智能眼镜、健康穿戴、潮玩互动、航空科技、智能硬件、智慧睡眠6个专场，约100名海内外采购商和行业代表参加。发布会展示了东莞在人工智能领域的最新成果，涵盖智能穿戴、具身智能机器人、智能家电等多个领域。" data-en="On December 4, the 'Intelligent Creation, Beautiful Life - Dongguan AI New Product Launch' event was held at the Venetian Macao Resort Hotel. The event was organized by the Dongguan Municipal Bureau of Commerce and undertaken by Dongguan Cultural Tourism Co., Ltd. as part of the 2026 Global Intelligent Manufacturing and Electronic Products Expo. Nine Dongguan companies unveiled 18 new products, with many making their global debut. The event featured six sessions: AI smart glasses, health wearables, interactive entertainment, aviation technology, smart hardware, and smart sleep. Approximately 100 procurement professionals and industry representatives from around the world attended. The event showcased Dongguan's latest achievements in artificial intelligence, covering smart wearables, embodied intelligent robots, smart home appliances, and more.">12月4日，「智创优品、和美宜居——东莞AI与美好生活新品发布会」在澳门威尼斯人金光会展中心举行。发布会由东莞市商务局主办、东莞文旅有限公司承办，是2026全球智能制造与电子产品博览会配套活动之一。9家东莞企业集中发布18款产品，其中多款为全球首发。本次发布会设AI智能眼镜、健康穿戴、潮玩互动、航空科技、智能硬件、智慧睡眠6个专场，约100名海内外采购商和行业代表参加。发布会展示了东莞在人工智能领域的最新成果，涵盖智能穿戴、具身智能机器人、智能家电等多个领域。</div>
+        <div class="item-body" data-zh="12月4日，「智创优品、和美宜居——东莞AI与美好生活新品发布会」在澳门威尼斯人金光会展中心举行。发布会由东莞市商务局主办、东莞文旅有限公司承办，是2026全球智能制造与电子产品博览会配套活动之一。9家东莞企业集中发布18款产品，其中多款为全球首发。发布会设AI智能眼镜、健康穿戴、潮玩互动、航空科技、智能硬件、智慧睡眠6个专场，约100名海内外采购商和行业代表参加。
+
+本次发布会展示了东莞在人工智能领域的最新成果和应用。参展企业涵盖了智能硬件、健康科技、娱乐等多个领域。东莞市商务局相关负责人表示，本次发布会旨在推动东莞市人工智能产业的发展，促进产学研合作，加强国内外交流合作。" data-en="On December 4, the 'Intelligent Creation, Beautiful Life - Dongguan AI New Product Launch' conference was held at the Venetian Macao Resort Hotel. The event was organized by the Dongguan Municipal Bureau of Commerce and undertaken by Dongguan Cultural Tourism Co., Ltd. as part of the 2026 Global Intelligent Manufacturing and Electronic Products Expo. Nine enterprises from Dongguan showcased 18 new products, with several being global premieres. The conference featured six sessions: AI smart glasses, health wearables, interactive entertainment, aviation technology, smart hardware, and smart sleep. Approximately 100 procurement professionals and industry representatives from around the world attended.
+
+The conference demonstrated Dongguan's latest achievements and applications in artificial intelligence. The participating enterprises covered various fields, including smart hardware, health technology, and entertainment. A representative from the Dongguan Municipal Bureau of Commerce stated that the conference aims to promote the development of Dongguan's artificial intelligence industry, foster cooperation between industry, academia, and research, and strengthen international exchanges.">12月4日，「智创优品、和美宜居——东莞AI与美好生活新品发布会」在澳门威尼斯人金光会展中心举行。发布会由东莞市商务局主办、东莞文旅有限公司承办，是2026全球智能制造与电子产品博览会配套活动之一。9家东莞企业集中发布18款产品，其中多款为全球首发。发布会设AI智能眼镜、健康穿戴、潮玩互动、航空科技、智能硬件、智慧睡眠6个专场，约100名海内外采购商和行业代表参加。
+
+本次发布会展示了东莞在人工智能领域的最新成果和应用。参展企业涵盖了智能硬件、健康科技、娱乐等多个领域。东莞市商务局相关负责人表示，本次发布会旨在推动东莞市人工智能产业的发展，促进产学研合作，加强国内外交流合作。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.gDIienrl81TaibrCw48jrQ&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">
         </div>
-        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu">出处：搜狐</div>
+        <div class="item-source" data-zh="出处：搜狐" data-en="Source: Sohu" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3b215048d3972fe7bea1edc3ec&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1110763174_121491211&amp;c=9958176195274535374&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3b215048d3972fe7bea1edc3ec&amp;url=https%3a%2f%2fwww.sohu.com%2fa%2f1110763174_121491211&amp;c=9958176195274535374&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：搜狐</a></div>
       </div>
       <div class="item" id="item-sec11-1">
         <div class="item-title" onclick="toggleItem('item-sec11-1')">
-          <strong data-zh="2. 中燃宝新品发布会暨白皮书2.0发布会圆满举行" data-en="2. Zhongranbao New Product Launch and White Paper 2.0 Release Event Successfully Held">2. 中燃宝新品发布会暨白皮书2.0发布会圆满举行</strong>
+          <strong data-zh="2. 中燃宝新品发布会暨白皮书2.0发布会圆满举行" data-en="2. Zhongranbao New Product Launch and White Paper 2.0 Release Conference Held Successfully">2. 中燃宝新品发布会暨白皮书2.0发布会圆满举行</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec11-1" onclick="event.stopPropagation();toggleItem('item-sec11-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec11-1" onclick="event.stopPropagation();toggleZoomItem('item-sec11-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec11-1" onclick="event.stopPropagation();toggleFsItem('item-sec11-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="11月30日，「壹启AI慧享安全」2026财年中燃宝新品发布会暨白皮书2.0发布会于佛山顺德如约启幕。本次活动共赴一场以产品为内核、以安全为底色、以智能为方向的品牌盛会。中燃宝此次发布的新品聚焦安全、智能、便捷等方面，旨在为用户提供更优质的使用体验。发布会还发布了白皮书2.0，详细阐述了中燃宝在智能家居领域的发展战略和技术布局。" data-en="On November 30, the 'One啟AI Wisdom Enjoy Safety' 2026 fiscal year Zhongranbao new product launch and White Paper 2.0 release event was held in Foshan Shunde. The event was a brand gathering centered on products, safety, and intelligence. Zhongranbao's newly released products focus on safety, intelligence, and convenience, aiming to provide users with a better experience. The event also saw the release of White Paper 2.0, which detailed Zhongranbao's development strategy and technical layout in the smart home sector.">11月30日，「壹启AI慧享安全」2026财年中燃宝新品发布会暨白皮书2.0发布会于佛山顺德如约启幕。本次活动共赴一场以产品为内核、以安全为底色、以智能为方向的品牌盛会。中燃宝此次发布的新品聚焦安全、智能、便捷等方面，旨在为用户提供更优质的使用体验。发布会还发布了白皮书2.0，详细阐述了中燃宝在智能家居领域的发展战略和技术布局。</div>
+        <div class="item-body" data-zh="11月30日，「壹启AI慧享安全」2026财年中燃宝新品发布会暨白皮书2.0发布会于佛山顺德如约启幕。本次发布会共赴一场以产品为内核、以安全为底色、以智能为方向的品牌盛会。中燃宝此次发布的新品涵盖了多项创新技术，旨在为用户提供更安全、更智能的家居生活体验。" data-en="On November 30, the 'One啟AI, Enjoy Safety' 2026 fiscal year Zhongranbao new product launch and White Paper 2.0 release conference was held in Foshan Shunde. The event was a brand gathering centered on products, safety, and intelligence. Zhongranbao's newly launched products incorporate multiple innovative technologies, aiming to provide users with a safer and smarter home life experience.">11月30日，「壹启AI慧享安全」2026财年中燃宝新品发布会暨白皮书2.0发布会于佛山顺德如约启幕。本次发布会共赴一场以产品为内核、以安全为底色、以智能为方向的品牌盛会。中燃宝此次发布的新品涵盖了多项创新技术，旨在为用户提供更安全、更智能的家居生活体验。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.FtcdRJ7gi8e7xNczgnFBRA&amp;pid=News" alt="0发布会圆满举行" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">
         </div>
-        <div class="item-source" data-zh="出处：新浪财经" data-en="Source: Sina Finance">出处：新浪财经</div>
+        <div class="item-source" data-zh="出处：新浪财经" data-en="Source: Sina Finance" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3b215048d3972fe7bea1edc3ec&amp;url=https%3a%2f%2ffinance.sina.com.cn%2ftech%2froll%2f2026-12-02%2fdoc-inkatexh6974500.shtml&amp;c=5292729632588034177&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3b215048d3972fe7bea1edc3ec&amp;url=https%3a%2f%2ffinance.sina.com.cn%2ftech%2froll%2f2026-12-02%2fdoc-inkatexh6974500.shtml&amp;c=5292729632588034177&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪财经</a></div>
       </div>
       <div class="item" id="item-sec11-2">
         <div class="item-title" onclick="toggleItem('item-sec11-2')">
@@ -1688,17 +1794,17 @@ img.xl-fade.loaded { opacity: 1; }
             <button class="fs-btn" id="fs-item-sec11-2" onclick="event.stopPropagation();toggleFsItem('item-sec11-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="12月7日，卢伟冰通过微博正式宣布，全新小米18定档12月10日（周四）晚7点发布。作为小米今年最后一场发布会，这回要发布的新品备受关注。据悉，小米18将带来多项技术创新，包括全新设计的摄像头系统、更强大的处理器和更长的续航能力。" data-en="On December 7, Lu Weibing announced on Weibo that the new Xiaomi 18 will be launched on December 10 at 7 pm. As Xiaomi's last product launch event of the year, the new products to be released are highly anticipated. It is reported that the Xiaomi 18 will bring multiple technological innovations, including a newly designed camera system, more powerful processor, and longer battery life.">12月7日，卢伟冰通过微博正式宣布，全新小米18定档12月10日（周四）晚7点发布。作为小米今年最后一场发布会，这回要发布的新品备受关注。据悉，小米18将带来多项技术创新，包括全新设计的摄像头系统、更强大的处理器和更长的续航能力。</div>
+        <div class="item-body" data-zh="12月7日，卢伟冰通过微博正式宣布，全新小米18定档12月10日（周四）晚7点发布。作为小米今年最后一场发布会，这回要发布的新品备受关注。据悉，小米18将带来多项创新技术和产品升级，涵盖智能手机、智能家居等多个领域。" data-en="On December 7, Lu Weibing officially announced on Weibo that the new Xiaomi 18 will be launched on December 10 (Thursday) at 7 pm. As Xiaomi's last product launch event of the year, the new products to be released are highly anticipated. It is reported that Xiaomi 18 will introduce multiple innovative technologies and product upgrades, covering multiple fields such as smartphones and smart home devices.">12月7日，卢伟冰通过微博正式宣布，全新小米18定档12月10日（周四）晚7点发布。作为小米今年最后一场发布会，这回要发布的新品备受关注。据悉，小米18将带来多项创新技术和产品升级，涵盖智能手机、智能家居等多个领域。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.M2MjR3sQ1Oa5D-cXyCYs0Q&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">
         </div>
-        <div class="item-source" data-zh="出处：什么值得买社区频道 on MSN" data-en="Source: MSN - What Worth Buying Community Channel">出处：什么值得买社区频道 on MSN</div>
+        <div class="item-source" data-zh="出处：什么值得买社区频道 on MSN" data-en="Source: MSN - What Worth Buying Community Channel" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3b215048d3972fe7bea1edc3ec&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2f%25E6%258A%2580%25E6%259C%25AF%2f%25E6%25B6%2588%25E8%25B4%25B9%25E7%2594%25B5%25E5%25AD%2590%25E4%25BA%25A7%25E5%2593%2581%2f%25E5%25B0%258F%25E7%25B1%25B3%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E5%2590%258E%25E4%25B8%2580%25E5%259C%25BA%25E5%258F%2591%25E5%25B8%2583%25E4%25BC%259A-%25E7%25BB%2588%25E4%25BA%258E%25E6%259D%25A5%25E4%25BA%2586-%25E6%2596%25B0%25E5%2593%2581%25E4%25B8%2580%25E7%25AF%2587%25E5%2585%25A8%25E7%259C%258B%25E5%25AE%258C%2far-AA2j2vfE&amp;c=15607285224760806972&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3b215048d3972fe7bea1edc3ec&amp;url=https%3a%2f%2fwww.msn.com%2fzh-cn%2f%25E6%258A%2580%25E6%259C%25AF%2f%25E6%25B6%2588%25E8%25B4%25B9%25E7%2594%25B5%25E5%25AD%2590%25E4%25BA%25A7%25E5%2593%2581%2f%25E5%25B0%258F%25E7%25B1%25B3%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E5%2590%258E%25E4%25B8%2580%25E5%259C%25BA%25E5%258F%2591%25E5%25B8%2583%25E4%25BC%259A-%25E7%25BB%2588%25E4%25BA%258E%25E6%259D%25A5%25E4%25BA%2586-%25E6%2596%25B0%25E5%2593%2581%25E4%25B8%2580%25E7%25AF%2587%25E5%2585%25A8%25E7%259C%258B%25E5%25AE%258C%2far-AA2j2vfE&amp;c=15607285224760806972&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：什么值得买社区频道 on MSN</a></div>
       </div>
     </div>
   </div>
   <div class="section-card" id="sec12">
     <div class="section-header" onclick="toggleSection('sec12')">
-      <img alt="" loading="lazy" decoding="async">
+      <img class="header-art" src="img/sec-society.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">
       <div class="section-titlebar">
         <span class="section-title" data-zh="社会与舆情" data-en="Society &amp; Public Opinion"><span class="section-icon">📱</span>社会与舆情</span>
         <span class="section-actions">
@@ -1711,57 +1817,57 @@ img.xl-fade.loaded { opacity: 1; }
     <div class="section-body" id="body-sec12">
       <div class="item" id="item-sec12-0">
         <div class="item-title" onclick="toggleItem('item-sec12-0')">
-          <strong data-zh="1. 社保基金投资比例新规出台" data-en="1. New regulations on social security fund investment ratios">1. 社保基金投资比例新规出台</strong>
+          <strong data-zh="1. 全国社保基金投资比例调整：股票等最高40%" data-en="1. Adjustment of Social Security Fund Investment Ratio: Stocks and Mixed Funds Limited to 40%">1. 全国社保基金投资比例调整：股票等最高40%</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec12-0" onclick="event.stopPropagation();toggleItem('item-sec12-0')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec12-0" onclick="event.stopPropagation();toggleZoomItem('item-sec12-0')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec12-0" onclick="event.stopPropagation();toggleFsItem('item-sec12-0')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="近日，财政部和人力资源社会保障部发布了《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法明确了全国社会保障基金的投资范围和比例。全国社会保障基金投资股票、存托凭证、混合型证券投资基金等合计不得高于40%。其中，直接股权投资、非上市公司优先股合计不得高于20%；产业投资基金和股权投资基金合计不得高于10%；上市公司优先股和非上市公司优先股合计不得高于5%。这一新规的出台，旨在规范全国社会保障基金的投资运营行为，提高基金的使用效率和安全性。" data-en="Recently, the Ministry of Finance and the Ministry of Human Resources and Social Security issued the 'Measures for the Administration of Domestic Investments by the National Social Security Fund', which will come into effect on January 1, 2027. The measures clarify the investment scope and ratios for the National Social Security Fund. The fund's investments in stocks, deposit receipts, mixed-type securities investment funds, etc. shall not exceed 40% in total. Among them, direct equity investments and non-listed company preferred shares shall not exceed 20% in total; industrial investment funds and equity investment funds shall not exceed 10% in total; listed company preferred shares and non-listed company preferred shares shall not exceed 5% in total. The introduction of this new regulation aims to standardize the investment and operation of the National Social Security Fund, and improve the efficiency and safety of the fund's use.">近日，财政部和人力资源社会保障部发布了《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法明确了全国社会保障基金的投资范围和比例。全国社会保障基金投资股票、存托凭证、混合型证券投资基金等合计不得高于40%。其中，直接股权投资、非上市公司优先股合计不得高于20%；产业投资基金和股权投资基金合计不得高于10%；上市公司优先股和非上市公司优先股合计不得高于5%。这一新规的出台，旨在规范全国社会保障基金的投资运营行为，提高基金的使用效率和安全性。</div>
+        <div class="item-body" data-zh="近日，财政部和人力资源社会保障部发布了修订后的《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法明确了全国社会保障基金的投资范围和比例。全国社会保障基金投资股票、存托凭证、混合型证券投资基金、股票型证券投资基金、基础设施领域不动产投资信托基金、上市公司优先股的合计比例不得高于40%。此外，直接股权投资、非上市公司优先股合计不得高于20%；产业投资基金和股权投资基金合计不得高于10%；上市公司优先股和非上市公司优先股合计不得高于5%。这一调整旨在规范全国社会保障基金的投资运营，保障基金安全和保值增值。" data-en="Recently, the Ministry of Finance and the Ministry of Human Resources and Social Security issued the revised 'Regulations on the Domestic Investment Management of the National Social Security Fund', effective from January 1, 2027. The regulations specify the investment scope and ratio of the National Social Security Fund. The fund's investments in stocks, deposit receipts, mixed-type securities investment funds, stock-type securities investment funds, infrastructure real estate investment trusts, and listed company preferred stocks are limited to a combined ratio of no more than 40%. In addition, direct equity investments and non-listed company preferred stocks are limited to a combined ratio of no more than 20%; industrial investment funds and equity investment funds are limited to a combined ratio of no more than 10%; and listed and non-listed company preferred stocks are limited to a combined ratio of no more than 5%. This adjustment aims to standardize the investment operations of the National Social Security Fund, ensuring its safety and preservation of value.">近日，财政部和人力资源社会保障部发布了修订后的《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法明确了全国社会保障基金的投资范围和比例。全国社会保障基金投资股票、存托凭证、混合型证券投资基金、股票型证券投资基金、基础设施领域不动产投资信托基金、上市公司优先股的合计比例不得高于40%。此外，直接股权投资、非上市公司优先股合计不得高于20%；产业投资基金和股权投资基金合计不得高于10%；上市公司优先股和非上市公司优先股合计不得高于5%。这一调整旨在规范全国社会保障基金的投资运营，保障基金安全和保值增值。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.0QwEScRaSvjPLvBN0mgNOw&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-society.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：新浪财经" data-en="Source: Sina Finance">出处：新浪财经</div>
+        <div class="item-source" data-zh="出处：新浪财经" data-en="Source: Sina Finance" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3cef464a31a3bffdc74a2a14da&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fwm%2f2026-12-07%2fdoc-inkcifnq3361371.shtml&amp;c=16566865919768935191&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3cef464a31a3bffdc74a2a14da&amp;url=https%3a%2f%2ffinance.sina.com.cn%2fwm%2f2026-12-07%2fdoc-inkcifnq3361371.shtml&amp;c=16566865919768935191&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：新浪财经</a></div>
       </div>
       <div class="item" id="item-sec12-1">
         <div class="item-title" onclick="toggleItem('item-sec12-1')">
-          <strong data-zh="2. 财政部详解社保基金投资新办法" data-en="2. Ministry of Finance explains new measures for social security fund investment">2. 财政部详解社保基金投资新办法</strong>
+          <strong data-zh="2. 财政部详解社保基金投资新规" data-en="2. Ministry of Finance Explains New Social Security Fund Investment Rules">2. 财政部详解社保基金投资新规</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec12-1" onclick="event.stopPropagation();toggleItem('item-sec12-1')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec12-1" onclick="event.stopPropagation();toggleZoomItem('item-sec12-1')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec12-1" onclick="event.stopPropagation();toggleFsItem('item-sec12-1')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="财政部有关负责人就修订出台的《全国社会保障基金境内投资管理办法》答记者问时表示，办法修订的背景和基本原则是规范全国社会保障基金境内投资运营行为，保护基金安全完整，防范投资风险。该办法自2027年1月1日起施行。财政部和人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，规范了全国社会保障基金的投资范围和比例。" data-en="A relevant person in charge of the Ministry of Finance answered reporters' questions about the revised 'Measures for the Administration of Domestic Investments by the National Social Security Fund'. The person stated that the background and basic principles of the revision are to standardize the domestic investment and operation of the National Social Security Fund, protect the safety and integrity of the fund, and prevent investment risks. The measures will come into effect on January 1, 2027. The Ministry of Finance and the Ministry of Human Resources and Social Security issued the 'Measures for the Administration of Domestic Investments by the National Social Security Fund' to standardize the investment scope and ratios for the National Social Security Fund.">财政部有关负责人就修订出台的《全国社会保障基金境内投资管理办法》答记者问时表示，办法修订的背景和基本原则是规范全国社会保障基金境内投资运营行为，保护基金安全完整，防范投资风险。该办法自2027年1月1日起施行。财政部和人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，规范了全国社会保障基金的投资范围和比例。</div>
+        <div class="item-body" data-zh="为规范全国社会保障基金的投资运营，财政部和人力资源社会保障部近日发布了修订后的《全国社会保障基金境内投资管理办法》。该办法自2027年1月1日起施行。在回答记者提问时，财政部有关负责人表示，修订后的办法坚持安全、审慎、稳健的原则，进一步规范了基金的投资行为。负责人强调，基金投资运营坚持长期投资、价值投资和责任投资的理念，注重风险防控，确保基金安全。" data-en="To standardize the investment operations of the National Social Security Fund, the Ministry of Finance and the Ministry of Human Resources and Social Security recently issued the revised 'Regulations on the Domestic Investment Management of the National Social Security Fund', effective from January 1, 2027. In response to questions from reporters, a relevant official from the Ministry of Finance stated that the revised regulations adhere to the principles of safety, caution, and stability, further standardizing the fund's investment behavior. The official emphasized that the fund's investment operations adhere to the philosophy of long-term investment, value investment, and responsible investment, focusing on risk prevention and control to ensure the fund's safety.">为规范全国社会保障基金的投资运营，财政部和人力资源社会保障部近日发布了修订后的《全国社会保障基金境内投资管理办法》。该办法自2027年1月1日起施行。在回答记者提问时，财政部有关负责人表示，修订后的办法坚持安全、审慎、稳健的原则，进一步规范了基金的投资行为。负责人强调，基金投资运营坚持长期投资、价值投资和责任投资的理念，注重风险防控，确保基金安全。</div>
         <div class="item-figs">
           <img class="item-figure" src="img/sec-society.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-society.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：东方财富网财经频道" data-en="Source: East Fortune Network Finance Channel">出处：东方财富网财经频道</div>
+        <div class="item-source" data-zh="出处：东方财富网财经频道" data-en="Source: Oriental Fortune Network Finance Channel" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3cef464a31a3bffdc74a2a14da&amp;url=https%3a%2f%2ffinance.eastmoney.com%2fa%2f202612073949000064.html&amp;c=16493367438820126556&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3cef464a31a3bffdc74a2a14da&amp;url=https%3a%2f%2ffinance.eastmoney.com%2fa%2f202612073949000064.html&amp;c=16493367438820126556&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：东方财富网财经频道</a></div>
       </div>
       <div class="item" id="item-sec12-2">
         <div class="item-title" onclick="toggleItem('item-sec12-2')">
-          <strong data-zh="3. 两部门发布社保基金投资管理办法" data-en="3. Two departments issue measures for social security fund investment management">3. 两部门发布社保基金投资管理办法</strong>
+          <strong data-zh="3. 两部门发布社保基金境内投资管理办法" data-en="3. Two Departments Issue Regulations on Social Security Fund Domestic Investment">3. 两部门发布社保基金境内投资管理办法</strong>
           <span class="item-actions">
             <button class="fold-btn" id="fold-item-sec12-2" onclick="event.stopPropagation();toggleItem('item-sec12-2')">▼</button>
             <button class="zoom-btn" id="zoom-item-sec12-2" onclick="event.stopPropagation();toggleZoomItem('item-sec12-2')" title="放大/缩小字体">□</button>
             <button class="fs-btn" id="fs-item-sec12-2" onclick="event.stopPropagation();toggleFsItem('item-sec12-2')" title="放大该内容至网页全屏">⛶</button>
           </span>
         </div>
-        <div class="item-body" data-zh="财政部和人力资源社会保障部发布《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法规范了全国社会保障基金的投资范围和比例，旨在保护基金安全完整，防范投资风险。" data-en="The Ministry of Finance and the Ministry of Human Resources and Social Security issued the 'Measures for the Administration of Domestic Investments by the National Social Security Fund', which will come into effect on January 1, 2027. The measures standardize the investment scope and ratios for the National Social Security Fund, aiming to protect the safety and integrity of the fund and prevent investment risks.">财政部和人力资源社会保障部发布《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法规范了全国社会保障基金的投资范围和比例，旨在保护基金安全完整，防范投资风险。</div>
+        <div class="item-body" data-zh="近日，财政部和人力资源社会保障部联合发布了《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法明确了全国社会保障基金的投资范围、比例和管理要求，旨在规范基金的投资运营行为，确保基金安全和保值增值。" data-en="Recently, the Ministry of Finance and the Ministry of Human Resources and Social Security jointly issued the 'Regulations on the Domestic Investment Management of the National Social Security Fund', effective from January 1, 2027. The regulations specify the investment scope, ratio, and management requirements of the National Social Security Fund, aiming to standardize the fund's investment operations and ensure its safety and preservation of value.">近日，财政部和人力资源社会保障部联合发布了《全国社会保障基金境内投资管理办法》，自2027年1月1日起施行。该办法明确了全国社会保障基金的投资范围、比例和管理要求，旨在规范基金的投资运营行为，确保基金安全和保值增值。</div>
         <div class="item-figs">
           <img class="item-figure" src="https://www.bing.com/th?id=ONUT.mq_S9H0enBASiSWlBNJ2xQ&amp;pid=News" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;img/sec-society.jpg&quot;">
         </div>
-        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent.com">出处：腾讯网</div>
+        <div class="item-source" data-zh="出处：腾讯网" data-en="Source: Tencent.com" data-href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3cef464a31a3bffdc74a2a14da&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A0B5H600&amp;c=2255600367177419467&amp;mkt=en-us"><a class="source-link" href="http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b172e3cef464a31a3bffdc74a2a14da&amp;url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261207A0B5H600&amp;c=2255600367177419467&amp;mkt=en-us" target="_blank" rel="noopener noreferrer">出处：腾讯网</a></div>
       </div>
     </div>
   </div>
 
-  <div class="closing" id="closingText" data-zh="全球化与科技创新成为今日新闻的关键词。" data-en="Globalization and technological innovation were key themes in today's news.">全球化与科技创新成为今日新闻的关键词。</div>
+  <div class="closing" id="closingText" data-zh="全球动态持续演变，关注科技、金融与国际局势的最新发展。" data-en="Global dynamics continue to evolve; stay tuned for the latest developments in tech, finance, and international affairs.">全球动态持续演变，关注科技、金融与国际局势的最新发展。</div>
 
   <div class="summary">
     <h3 id="summaryTitle">核心主线</h3>
-    <p id="summaryBody" data-zh="今日头条涵盖科技、经济、体育及社会等多个领域。科技方面，中国商业航天发展迅速，发射次数达到59次，同时出台了可复用火箭标准。台积电追加投资以推动国产芯片发展，2027年有望成为国产芯片发展的重要转折点。此外，人工智能技术不断应用于各领域，如智能气候与能源企业Carrier利用AI优化全球员工服务体验。" data-en="Today's headlines cover various fields including technology, economy, sports, and society. In technology, China's commercial space sector has seen significant growth with 59 launches and the introduction of reusable rocket standards. TSMC has made additional investments to boost domestic chip development, with 2027 expected to be a pivotal year for domestic chips. Furthermore, AI technology is being increasingly applied across various sectors, such as Carrier, a smart climate and energy company, using AI to enhance global employee service experience.">今日头条涵盖科技、经济、体育及社会等多个领域。科技方面，中国商业航天发展迅速，发射次数达到59次，同时出台了可复用火箭标准。台积电追加投资以推动国产芯片发展，2027年有望成为国产芯片发展的重要转折点。此外，人工智能技术不断应用于各领域，如智能气候与能源企业Carrier利用AI优化全球员工服务体验。</p>
+    <p id="summaryBody" data-zh="今日，科技与金融领域成为热点。韩国即将推出虚拟男团选秀节目，而刘浩存方则回应遭私生围堵。新加坡武装部队强调军官与军事专才的融合，以色列则称打死哈马斯军事负责人。资本市场政策迎来新机遇，财经资讯软件受到评测。多国人士热议人工智能发展与治理，英伟达紧急停止AI芯片和服务器出货，美科技巨头成立作战室应对监管。" data-en="Today, the tech and finance sectors take center stage. Korea is set to launch a virtual boy band audition show, while Liu Hao's team responds to a stalker incident. Singapore's armed forces emphasize the integration of officers and military experts, and Israel claims to have killed a Hamas military leader. New opportunities emerge for capital market policies, and financial information apps are under review. Global figures discuss AI development and governance, as NVIDIA halts AI chip and server shipments, and US tech giants set up 'war rooms' to cope with regulatory scrutiny.">今日，科技与金融领域成为热点。韩国即将推出虚拟男团选秀节目，而刘浩存方则回应遭私生围堵。新加坡武装部队强调军官与军事专才的融合，以色列则称打死哈马斯军事负责人。资本市场政策迎来新机遇，财经资讯软件受到评测。多国人士热议人工智能发展与治理，英伟达紧急停止AI芯片和服务器出货，美科技巨头成立作战室应对监管。</p>
     <p style="margin-top:12px;font-size:.85em;">图片来源：本地实拍 + Wikimedia / Openverse 等多条 CC 授权线路，自动选用最快线路（离线始终有图）；语音由浏览器 Web Speech API 生成，播放器可一键开启「AI 语音增强」选用云端神经语音。</p>
   </div>
 
@@ -2631,7 +2737,16 @@ var safeLS = (function() {
     });
     document.querySelectorAll('.item-source').forEach(function(el) {
       if (!el.dataset.zh && !el.dataset.en) return;
-      el.textContent = isZh ? (el.dataset.zh || '') : (el.dataset.en || '');
+      var label = isZh ? (el.dataset.zh || '') : (el.dataset.en || '');
+      var link = el.querySelector('a.source-link');
+      if (link) {
+        link.textContent = label;
+      } else if (el.dataset.href) {
+        el.innerHTML = '<a class="source-link" href="' + el.dataset.href + '" target="_blank" rel="noopener noreferrer"></a>';
+        el.firstChild.textContent = label;
+      } else {
+        el.textContent = label;
+      }
     });
     var sb = document.getElementById('summaryBody');
     if (sb && sb.dataset.zh) sb.textContent = isZh ? sb.dataset.zh : (sb.dataset.en || sb.dataset.zh);
