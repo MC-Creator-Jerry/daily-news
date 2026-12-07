@@ -144,6 +144,19 @@ function safeImageUrl(raw) {
   }
 }
 __name(safeImageUrl, "safeImageUrl");
+function safeLinkUrl(raw) {
+  let u = decodeXml(raw || "").trim();
+  if (!u) return "";
+  if (u.indexOf("//") === 0) u = "https:" + u;
+  if (!/^https?:\/\//i.test(u)) return "";
+  try {
+    const p = new URL(u);
+    return (p.protocol === "http:" || p.protocol === "https:") ? p.href : "";
+  } catch (e) {
+    return "";
+  }
+}
+__name(safeLinkUrl, "safeLinkUrl");
 function extractRssImage(item, descriptionRaw) {
   const pats = [
     /<News:Image>([\s\S]*?)<\/News:Image>/i,
@@ -333,6 +346,7 @@ async function generateSection(env, def) {
       // 兜底：极端情况下同源图片全部失效，退回栏目通用图。
       if (!img && imgSlug) img = "img/" + imgSlug + ".jpg";
       it.imgs = img ? [img] : [];
+      it.url = sig ? safeLinkUrl(sig.link) : "";
       if (img) console.log("image " + zh + " item" + (idx + 1) + " <- signal" + si + " " + img.slice(0, 90));
       delete it.si;
     });
@@ -351,7 +365,9 @@ function buildSectionsHtml(sections) {
     const sid = "sec" + idx;
     out.push('  <div class="section-card" id="' + sid + '">');
     out.push(`    <div class="section-header" onclick="toggleSection('` + sid + `')">`);
-    out.push('      <img alt="" loading="lazy" decoding="async">');
+    if (sectionFallback) {
+      out.push('      <img class="header-art" src="' + escAttr(sectionFallback) + '" alt="" loading="lazy" decoding="async" onload="this.classList.add(\'img-loaded\')" onerror="this.style.display=\'none\'">');
+    }
     out.push('      <div class="section-titlebar">');
     out.push('        <span class="section-title" data-zh="' + escAttr(zh) + '" data-en="' + escAttr(en) + '"><span class="section-icon">' + icon + "</span>" + escText(zh) + "</span>");
     out.push('        <span class="section-actions">');
@@ -401,7 +417,12 @@ function buildSectionsHtml(sections) {
       else if (szh.indexOf("\u51FA\u5904") !== 0) szh = "\u51FA\u5904\uFF1A" + szh;
       if (!sen) sen = DEFAULT_SOURCE_EN;
       else if (sen.toLowerCase().indexOf("source") !== 0) sen = "Source: " + sen;
-      out.push('        <div class="item-source" data-zh="' + escAttr(szh) + '" data-en="' + escAttr(sen) + '">' + escText(szh) + "</div>");
+      const srcUrl = safeLinkUrl(it.url);
+      if (srcUrl) {
+        out.push('        <div class="item-source" data-zh="' + escAttr(szh) + '" data-en="' + escAttr(sen) + '" data-href="' + escAttr(srcUrl) + '"><a class="source-link" href="' + escAttr(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + escText(szh) + '</a></div>');
+      } else {
+        out.push('        <div class="item-source" data-zh="' + escAttr(szh) + '" data-en="' + escAttr(sen) + '">' + escText(szh) + "</div>");
+      }
       out.push("      </div>");
     });
     out.push("    </div>");
@@ -526,9 +547,24 @@ async function run(env, opts) {
     const total2 = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
     return { smoke: true, date: dateStr, sections: sections.length, items: total2, sample: (sections[0].items || [])[0] || null };
   }
+  // 空栏补生成：13 栏并发时个别栏偶发 AI/信号失败，先针对性重试一次再决定是否跳过。
+  // 只补空栏，且复用同一批信号定义，不额外拉全部 RSS，避免 subrequest 超限。
+  for (let si2 = 0; si2 < sections.length; si2++) {
+    if (sections[si2].items && sections[si2].items.length) continue;
+    try {
+      const retryBlock = await generateSection(env, defs[si2]);
+      if (retryBlock && retryBlock.items && retryBlock.items.length) {
+        sections[si2] = retryBlock;
+        console.log("recovered empty section " + retryBlock.zh);
+      }
+    } catch (e) {
+      console.warn("section retry failed " + defs[si2][0] + ": " + String(e && e.message || e));
+    }
+  }
   const totalItems = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
   const emptySections = sections.filter((b) => !b.items || !b.items.length).map((b) => b.zh);
-  if (emptySections.length >= 5 || totalItems < CFG.min_total_items) {
+  // 空栏 >=2 就跳过整期：宁可不出刊，也不留「标题齐全、内容全空」的死栏。
+  if (emptySections.length >= 2 || totalItems < CFG.min_total_items) {
     console.warn("daily-news skipped " + dateStr + ": items=" + totalItems + " empty=" + emptySections.join(","));
     return {
       ok: false,
@@ -592,6 +628,18 @@ async function run(env, opts) {
       }
     }
   } catch (e) {
+  }
+  // sitemap：始终反映当前清单，避免长期停留在建站初期的日期。
+  try {
+    const siteBase = "https://mc-creator-jerry.github.io/daily-news/";
+    const urls = [siteBase].concat(manifest.dates.map(function (d) { return siteBase + d.file; }));
+    const smText = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map(function (u) { return '  <url><loc>' + u + '</loc><changefreq>daily</changefreq></url>'; }).join("\n") +
+      "\n</urlset>\n";
+    const smFile = await gh.getFile("sitemap.xml");
+    await gh.putFile("sitemap.xml", smText, "\u66F4\u65B0 sitemap " + dateStr, smFile && smFile.sha);
+  } catch (e) {
+    console.warn("sitemap update failed: " + String(e && e.message || e));
   }
   const total = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
   console.log("daily-news published " + outName + " items=" + total + " pruned=" + pruned);
