@@ -14,6 +14,7 @@ on:
           - run
           - smoke
           - reconcile
+          - force-run
 
 jobs:
   run:
@@ -46,12 +47,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4.170.0 deploy
 
-      - name: Run now
+      - name: Run now (foreground, may hit request limit)
         if: inputs.mode == 'run'
         env:
           NEWS_RUN_KEY: ${{ secrets.NEWS_RUN_KEY }}
         run: |
           curl -sS --max-time 900 "https://daily-news-generator.jerryjwx.workers.dev/run?key=$NEWS_RUN_KEY&wait=1&force=1" | tee result.json
+
+      - name: Run in background (recommended, avoids Worker request timeout)
+        if: inputs.mode == 'force-run'
+        env:
+          NEWS_RUN_KEY: ${{ secrets.NEWS_RUN_KEY }}
+        run: |
+          curl -sS --max-time 30 "https://daily-news-generator.jerryjwx.workers.dev/run?key=$NEWS_RUN_KEY&force=1" | tee result.json
 
       - name: Upload run result
         if: inputs.mode == 'run'
