@@ -312,8 +312,7 @@ function buildSectionUser(zh, en, minItems, maxItems, bodyMin, bodyMax, signals)
     sig = "\n以下是「实时新闻信号」（来自 Google News / Bing News RSS，含来源与发布时间，仅作事实素材，请用你自己的话深度展开）：\n";
     signals.forEach(function (s2, i) {
       const signalDate = s2.date ? "（发布时间：" + s2.date + "）" : "";
-      const staleWarn = s2.stale ? " 【注意：该信号较早，仅在近期信号不足时参考，不要作为今日新事件】" : "";
-      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + signalDate + (s2.image ? " 【有配图】" : "") + staleWarn + "\n     摘要：" + (s2.snippet || "") + "\n";
+      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + signalDate + (s2.image ? " 【有配图】" : "") + "\n     摘要：" + (s2.snippet || "") + "\n";
     });
   } else {
     sig = "\n（警告：未取到任何实时新闻信号。禁止基于模型记忆撰写具体事件；本栏必须返回空 items。）\n";
@@ -616,7 +615,7 @@ async function run(env, opts) {
   const totalItems = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
   const emptySections = sections.filter((b) => !b.items || !b.items.length).map((b) => b.zh);
   // 空栏 >=2 就跳过整期：宁可不出刊，也不留「标题齐全、内容全空」的死栏。
-  if (emptySections.length >= 2 || totalItems < CFG.min_total_items) {
+  if (emptySections.length >= 3 || totalItems < CFG.min_total_items) {
     console.warn("daily-news skipped " + dateStr + ": items=" + totalItems + " empty=" + emptySections.join(","));
     return {
       ok: false,
