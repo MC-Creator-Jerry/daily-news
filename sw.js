@@ -1,7 +1,7 @@
-/* Service Worker 20261109a — 静态壳缓存 + 推送通知
+/* Service Worker 20261208a — 静态壳缓存 + 推送通知
    策略：HTML = network-first（在线永远拿最新，离线回退缓存）；静态资源 = cache-first。
    /api/ 与 /sso/ 等动态接口一律不拦截、不缓存。 */
-var CACHE = 'jerry-shell-v1';
+var CACHE = 'jerry-shell-v20261208';
 self.addEventListener('install', function (e) {
   e.waitUntil(Promise.all([
     caches.open(CACHE).then(function (c) { return c.add('./').catch(function () {}); }),
@@ -19,10 +19,16 @@ self.addEventListener('fetch', function (e) {
   var u;
   try { u = new URL(req.url); } catch (err) { return; }
   if (u.origin !== self.location.origin) return;
+  // 动态清单必须走网络：前端已带 cache:'no-store'，SW 不能再把 dates.json
+  // 当静态资源 cache-first，否则普通刷新会读到旧清单，页面「回到缓存」。
   if (u.pathname.indexOf('/api/') >= 0 || u.pathname.indexOf('/sso/') >= 0) return;
+  if (/\.json$/i.test(u.pathname) || u.searchParams.get('_nocache') === '1') return;
   var html = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
   if (html) {
-    e.respondWith(fetch(req).then(function (r) {
+    // 导航请求强制绕过浏览器 HTTP 缓存，避免普通刷新命中旧 HTML（表现为「回到缓存」）。
+    let netReq = req;
+    try { netReq = new Request(req, { cache: 'no-store' }); } catch (err) {}
+    e.respondWith(fetch(netReq).then(function (r) {
       if (r && r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp).catch(function () {}); }); }
       return r;
     }).catch(function () {
