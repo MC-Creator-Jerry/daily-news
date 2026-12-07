@@ -1383,7 +1383,7 @@ img.xl-fade.loaded { opacity: 1; }
       var file = latest.file, date = latest.date;
       if(card) card.href = file;
       if(dateEl) dateEl.textContent = date;
-      return fetch(file, Object.assign({cache:'force-cache'}, sig)).then(function(r){
+      return fetch(file, Object.assign({cache:'no-store'}, sig)).then(function(r){
         if(!r.ok) throw new Error('fetch edition failed');
         return r.text();
       }).then(function(html){
