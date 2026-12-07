@@ -714,6 +714,24 @@ __name(run, "run");
 var worker_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/diag") {
+      const targets = {
+        google: "https://news.google.com/rss/search?q=military%20news&hl=en-US&gl=US&ceid=US:en",
+        bing_zh: "https://www.bing.com/news/search?q=" + encodeURIComponent("\u519b\u4e8b \u65b0\u95fb") + "&format=RSS",
+        bing_en: "https://www.bing.com/news/search?q=military%20news&format=RSS"
+      };
+      const out = {};
+      for (const k of Object.keys(targets)) {
+        try {
+          const r = await fetch(targets[k], { headers: { "User-Agent": "Mozilla/5.0" } });
+          const t = await r.text();
+          out[k] = { status: r.status, items: (t.match(/<item>/g) || []).length };
+        } catch (e) {
+          out[k] = { error: String(e && e.message || e) };
+        }
+      }
+      return Response.json(out);
+    }
     if (url.pathname !== "/" && url.pathname !== "/run" && url.pathname !== "/health" && url.pathname !== "/reconcile") {
       return new Response("daily-news-generator", { status: 200 });
     }
