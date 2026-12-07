@@ -237,10 +237,13 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
   // 三个源会让单栏 3 次 fetch × 13 栏触发 Cloudflare 单调用 subrequest 上限。
   const feeds = [
     { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News", cap: 3 },
-    { base: "https://www.bing.com/news/search?q=", q: zhQuery, tail: "&format=RSS", fallback: "Bing News", cap: 4 }
+    { base: "https://www.bing.com/news/search?q=", q: zhQuery, tail: "&format=RSS", fallback: "Bing News", cap: 4 },
+    // 备用源：仅当 Google + Bing 都失败（CF 出口被 Google 限流 503 时）才拉，正常路径不增加 subrequest。
+    { base: "https://www.bing.com/news/search?q=", q: enQuery, tail: "&format=RSS", fallback: "Bing News EN", cap: 4, fallbackOnly: true }
   ];
   for (const feed of feeds) {
     if (signals.length >= 8) break;
+    if (feed.fallbackOnly && signals.length > 0) continue;
     if (!feed.q) continue;
     const u = feed.base + encodeURIComponent(feed.q) + feed.tail;
     let data = "";
