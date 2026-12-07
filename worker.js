@@ -10,10 +10,10 @@ var MODEL_FALLBACK = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 var CFG = {
   min_items: 3,
   max_items: 4,
-  body_min_chars: 500,
-  body_max_chars: 700,
-  max_tokens: 11000,
-  section_retries: 0,
+  body_min_chars: 400,
+  body_max_chars: 600,
+  max_tokens: 6000,
+  section_retries: 1,
   // 13 栏并发生成后，单栏偶发失败不再拖垮整期；保留下限防止「标题齐全、内容全空」。
   // 凌晨 RSS 信号少时可能只有部分栏目出内容，10 条是可接受的最低真实内容量。
   min_total_items: 10
