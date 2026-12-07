@@ -13,11 +13,10 @@ var CFG = {
   body_min_chars: 700,
   body_max_chars: 900,
   max_tokens: 6e3,
-  section_retries: 2,
-  // 护栏：13 栏 × 每栏 3-4 条，正常应有 39+ 条。
-  // 全站条数低于此值说明大量栏目的 AI 生成失败了，宁可今天不发刊，
-  // 也不要推一篇「标题齐全、内容全空」的假日报出去。
-  min_total_items: 26
+  section_retries: 0,
+  // 13 栏并发生成后，单栏偶发失败不再拖垮整期；保留下限防止「标题齐全、内容全空」。
+  // 凌晨 RSS 信号少时可能只有部分栏目出内容，10 条是可接受的最低真实内容量。
+  min_total_items: 10
 };
 var SECTION_DEFS = [
   ["\u4E0A\u70ED\u641C", "Trending", "\u{1F525}", null],
@@ -512,11 +511,17 @@ async function run(env, opts) {
   if (!tplFile) throw new Error("template.html not found in repo");
   const tpl = tplFile.text;
   const defs = smoke ? SECTION_DEFS.slice(0, 2) : SECTION_DEFS;
-  const sections = [];
-  for (const def of defs) {
-    const block = await generateSection(env, def);
-    sections.push(block || { zh: def[0], en: def[1], items: [] });
-  }
+  // 并发生成：13 栏串行时 AI+RSS 累计极易超过 Cloudflare 单次请求时限被掐断，
+  // 表现为「每天靠运气、某些天完全不出刊」。并发把墙钟时间压到单栏量级。
+  const sections = await Promise.all(defs.map(async function (def) {
+    try {
+      const block = await generateSection(env, def);
+      return block || { zh: def[0], en: def[1], items: [] };
+    } catch (e) {
+      console.warn("section failed " + def[0] + ": " + String(e && e.message || e));
+      return { zh: def[0], en: def[1], items: [] };
+    }
+  }));
   if (smoke) {
     const total2 = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
     return { smoke: true, date: dateStr, sections: sections.length, items: total2, sample: (sections[0].items || [])[0] || null };
