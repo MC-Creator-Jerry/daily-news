@@ -10,9 +10,9 @@ var MODEL_FALLBACK = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 var CFG = {
   min_items: 3,
   max_items: 4,
-  body_min_chars: 700,
-  body_max_chars: 900,
-  max_tokens: 6e3,
+  body_min_chars: 500,
+  body_max_chars: 700,
+  max_tokens: 11000,
   section_retries: 0,
   // 13 栏并发生成后，单栏偶发失败不再拖垮整期；保留下限防止「标题齐全、内容全空」。
   // 凌晨 RSS 信号少时可能只有部分栏目出内容，10 条是可接受的最低真实内容量。
@@ -153,12 +153,43 @@ function safeLinkUrl(raw) {
   if (!/^https:\/\//i.test(u)) return "";
   try {
     const p = new URL(u);
+    // Bing apiclick.aspx?url=<encoded> 里包着原始新闻地址，直接取出，避免中间跳转。
+    if (/^www\.bing\.com$/i.test(p.hostname) && /\/news\/apiclick\.aspx/i.test(p.pathname)) {
+      const inner = p.searchParams.get("url");
+      if (inner) {
+        let real = inner.trim();
+        if (real.indexOf("//") === 0) real = "https:" + real;
+        if (/^http:\/\//i.test(real)) real = "https://" + real.slice(7);
+        if (/^https:\/\//i.test(real)) {
+          try {
+            const rp = new URL(real);
+            if (rp.hostname && !/^www\.bing\.com$/i.test(rp.hostname)) return rp.href;
+          } catch (e) {
+          }
+        }
+      }
+    }
     return p.protocol === "https:" ? p.href : "";
   } catch (e) {
     return "";
   }
 }
 __name(safeLinkUrl, "safeLinkUrl");
+// 解析 RSS pubDate，返回 UTC 毫秒；无法解析返回 0。
+function parsePubDate(raw) {
+  const s = decodeXml(raw || "").trim();
+  if (!s) return 0;
+  const ms = Date.parse(s);
+  return Number.isFinite(ms) ? ms : 0;
+}
+__name(parsePubDate, "parsePubDate");
+// 信号时效性：默认 3 天窗口；时间以北京当天为基准，UTC 时间早 8 小时不影响天数判断。
+function signalFresh(pubMs, nowMs, maxDays) {
+  if (!pubMs) return true; // 无日期不误杀，交给正文年份校验
+  const age = (nowMs - pubMs) / 86400000;
+  return age >= -1 && age <= (maxDays || 3);
+}
+__name(signalFresh, "signalFresh");
 function extractRssImage(item, descriptionRaw) {
   const pats = [
     /<News:Image>([\s\S]*?)<\/News:Image>/i,
@@ -213,14 +244,16 @@ function borrowImages(signals) {
   return signals;
 }
 __name(borrowImages, "borrowImages");
-async function fetchRss(zhQuery, enQuery, maxItems) {
+async function fetchRss(zhQuery, enQuery, nowMs, maxItems, maxDays) {
   maxItems = maxItems || 4;
+  maxDays = maxDays || 3;
+  nowMs = nowMs || Date.now();
   const signals = [];
   const seen = /* @__PURE__ */ new Set();
   // 只取两个源：Google 英文保时效，Bing 中文自带新闻缩略图。
   // 三个源会让单栏 3 次 fetch × 13 栏触发 Cloudflare 单调用 subrequest 上限。
   const feeds = [
-    { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News", cap: 3 },
+    { base: "https://news.google.com/rss/search?q=", q: enQuery, tail: "&hl=en-US&gl=US&ceid=US:en", fallback: "Google News", cap: 5 },
     { base: "https://www.bing.com/news/search?q=", q: zhQuery, tail: "&format=RSS", fallback: "Bing News", cap: 4 }
   ];
   for (const feed of feeds) {
@@ -247,6 +280,8 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
       const dm = item.match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/);
       const pm = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
       const lm = item.match(/<link>([\s\S]*?)<\/link>/);
+      const pubMs = parsePubDate(pm ? pm[1] : "");
+      if (!signalFresh(pubMs, nowMs, maxDays)) continue; // 掐掉 RSS 里混入的旧文章
       const title = tm ? decodeXml(tm[1]).replace(/<[^>]+>/g, "").trim() : "";
       if (!title || seen.has(title)) continue;
       seen.add(title);
@@ -255,7 +290,8 @@ async function fetchRss(zhQuery, enQuery, maxItems) {
       const image = extractRssImage(item, dm ? dm[1] : "");
       signals.push({
         title, source, snippet: snippet.slice(0, 240), date: pm ? pm[1].trim() : "",
-        link: lm ? decodeXml(lm[1]).trim() : "", image
+        link: lm ? decodeXml(lm[1]).trim() : "", image,
+        pubMs
       });
       added += 1;
       if (added >= feed.cap) break;
@@ -273,7 +309,8 @@ function buildSectionUser(zh, en, minItems, maxItems, bodyMin, bodyMax, signals)
   if (signals && signals.length) {
     sig = "\n以下是「实时新闻信号」（来自 Google News / Bing News RSS，含来源与发布时间，仅作事实素材，请用你自己的话深度展开）：\n";
     signals.forEach(function (s2, i) {
-      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + (s2.date ? "（发布时间：" + s2.date + "）" : "") + (s2.image ? " 【有配图】" : "") + "\n     摘要：" + (s2.snippet || "") + "\n";
+      const signalDate = s2.date ? "（发布时间：" + s2.date + "）" : "";
+      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + signalDate + (s2.image ? " 【有配图】" : "") + "\n     摘要：" + (s2.snippet || "") + "\n";
     });
   } else {
     sig = "\n（警告：未取到任何实时新闻信号。禁止基于模型记忆撰写具体事件；本栏必须返回空 items。）\n";
@@ -305,17 +342,26 @@ async function callAI(env, system, user) {
       if (res && typeof res.response === "string" && res.response) return res.response;
       if (res && res.choices && res.choices[0] && res.choices[0].message) return res.choices[0].message.content;
     } catch (e) {
+      console.warn("AI model " + model + " failed: " + String(e && e.message || e));
     }
   }
+  console.warn("AI call failed for both models");
   return null;
 }
 __name(callAI, "callAI");
 async function generateSection(env, def) {
   const [zh, en, , imgSlug] = def;
   const queries = SECTION_RSS[zh] || [zh, en];
+  const nowMs = Date.now();
   let signals = [];
   if (queries && queries.length) {
-    signals = await fetchRss(queries[0], queries[queries.length - 1]);
+    signals = await fetchRss(queries[0], queries[queries.length - 1], nowMs);
+  }
+  // 时效过滤后信号仍过少：放宽到 7 天再拉一轮，避免冷门栏整栏空白。
+  if (signals.length < 3) {
+    const relaxed = await fetchRss(queries[0], queries[queries.length - 1], nowMs, 6, 7);
+    const seenT = new Set(signals.map(function (s) { return s.title; }));
+    relaxed.forEach(function (s) { if (!seenT.has(s.title) && signals.length < 6) { signals.push(s); seenT.add(s.title); } });
   }
   if (!signals.length) {
     console.warn("No live RSS signals for " + zh + "; refusing to invent news.");
@@ -581,16 +627,20 @@ async function run(env, opts) {
   sections.forEach((b) => (b.items || []).slice(0, 2).forEach((it) => topTitles.push([it.t_zh || "", it.t_en || ""])));
   const ovRaw = await callAI(env, buildOverviewSystem(), buildOverviewUser(topTitles));
   const ov = extractJson(ovRaw) || {};
+  // 概览 AI 失败时不留空：用头条拼一段中性综述，保证页面结构完整。
+  const fallbackOverview = topTitles.slice(0, 6).map(function (p) { return p[0]; }).filter(Boolean).join("；");
+  const summaryFallback = fallbackOverview ? ("今日要闻焦点：" + fallbackOverview + "。以下内容依据公开报道整理，请以权威发布为准。") : "今日各领域要闻如下，内容依据公开报道整理。";
+  const closingFallback = "以上为今日全球要闻速览，将持续关注后续进展。";
   const sectionsHtml = buildSectionsHtml(sections);
   const out = fillTemplate(
     tpl,
     sectionsHtml,
     dateStr,
     weekdayZh,
-    ov.summary_zh || "",
-    ov.summary_en || "",
-    ov.closing_zh || "",
-    ov.closing_en || ""
+    ov.summary_zh || summaryFallback,
+    ov.summary_en || "Today's headlines are summarized below from public reports.",
+    ov.closing_zh || closingFallback,
+    ov.closing_en || "Stay tuned for further developments."
   );
   if (!out) throw new Error("fill_template failed (leftover placeholders?)");
   const keepFrom = new Date(now + 8 * 3600 * 1e3 - 24 * 3600 * 1e3).toISOString().slice(0, 10);
