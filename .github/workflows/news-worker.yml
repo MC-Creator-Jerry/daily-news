@@ -74,6 +74,10 @@ jobs:
           NEWS_RUN_KEY: ${{ secrets.NEWS_RUN_KEY }}
         run: |
           curl -sS --max-time 900 "https://daily-news-generator.jerryjwx.workers.dev/run?key=$NEWS_RUN_KEY&smoke=1" | tee smoke.json
+      - name: RSS diagnostics
+        if: inputs.mode == 'smoke'
+        run: |
+          echo "DIAG_RESULT=$(curl -sS --max-time 120 'https://daily-news-generator.jerryjwx.workers.dev/diag')"
 
       - name: Upload smoke result
         if: inputs.mode == 'smoke'
