@@ -325,6 +325,9 @@
   .item-body.zoomed { font-size: 1.25em; line-height: 1.7; }
   /* 出处标注：默认隐藏，随正文展开而显示；放大时同步放大 */
   .item-source { display: none; padding: 8px 0 2px 4px; margin-top: 8px; border-top: 1px dashed var(--border); color: var(--text-secondary); font-size: .82em; opacity: .9; white-space: pre-line; }
+  .item-source a.source-link { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .item-source a.source-link:hover { text-decoration: none; border-bottom-style: solid; }
+  .section-header img.header-art.img-loaded { opacity: .75; }
   .item-body.open ~ .item-source { display: block; }
   .item-body.zoomed ~ .item-source { font-size: 1em; line-height: 1.7; }
   .zoom-btn {
@@ -1975,7 +1978,16 @@ var safeLS = (function() {
     });
     document.querySelectorAll('.item-source').forEach(function(el) {
       if (!el.dataset.zh && !el.dataset.en) return;
-      el.textContent = isZh ? (el.dataset.zh || '') : (el.dataset.en || '');
+      var label = isZh ? (el.dataset.zh || '') : (el.dataset.en || '');
+      var link = el.querySelector('a.source-link');
+      if (link) {
+        link.textContent = label;
+      } else if (el.dataset.href) {
+        el.innerHTML = '<a class="source-link" href="' + el.dataset.href + '" target="_blank" rel="noopener noreferrer"></a>';
+        el.firstChild.textContent = label;
+      } else {
+        el.textContent = label;
+      }
     });
     var sb = document.getElementById('summaryBody');
     if (sb && sb.dataset.zh) sb.textContent = isZh ? sb.dataset.zh : (sb.dataset.en || sb.dataset.zh);
