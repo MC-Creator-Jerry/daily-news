@@ -281,7 +281,7 @@ async function fetchRss(zhQuery, enQuery, nowMs, maxItems, maxDays) {
       const pm = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
       const lm = item.match(/<link>([\s\S]*?)<\/link>/);
       const pubMs = parsePubDate(pm ? pm[1] : "");
-      if (!signalFresh(pubMs, nowMs, maxDays)) continue; // 掐掉 RSS 里混入的旧文章
+      const stale = !signalFresh(pubMs, nowMs, maxDays);
       const title = tm ? decodeXml(tm[1]).replace(/<[^>]+>/g, "").trim() : "";
       if (!title || seen.has(title)) continue;
       seen.add(title);
@@ -291,12 +291,14 @@ async function fetchRss(zhQuery, enQuery, nowMs, maxItems, maxDays) {
       signals.push({
         title, source, snippet: snippet.slice(0, 240), date: pm ? pm[1].trim() : "",
         link: lm ? decodeXml(lm[1]).trim() : "", image,
-        pubMs
+        pubMs, stale
       });
       added += 1;
       if (added >= feed.cap) break;
     }
   }
+  // 新鲜信号排前、旧信号兜底：既不整栏空掉，也让 AI 优先采用近期素材。
+  signals.sort(function (a, b) { return (a.stale ? 1 : 0) - (b.stale ? 1 : 0); });
   return borrowImages(signals);
 }
 __name(fetchRss, "fetchRss");
@@ -310,7 +312,8 @@ function buildSectionUser(zh, en, minItems, maxItems, bodyMin, bodyMax, signals)
     sig = "\n以下是「实时新闻信号」（来自 Google News / Bing News RSS，含来源与发布时间，仅作事实素材，请用你自己的话深度展开）：\n";
     signals.forEach(function (s2, i) {
       const signalDate = s2.date ? "（发布时间：" + s2.date + "）" : "";
-      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + signalDate + (s2.image ? " 【有配图】" : "") + "\n     摘要：" + (s2.snippet || "") + "\n";
+      const staleWarn = s2.stale ? " 【注意：该信号较早，仅在近期信号不足时参考，不要作为今日新事件】" : "";
+      sig += "  " + (i + 1) + ") [" + (s2.source || "未知来源") + "] " + (s2.title || "") + signalDate + (s2.image ? " 【有配图】" : "") + staleWarn + "\n     摘要：" + (s2.snippet || "") + "\n";
     });
   } else {
     sig = "\n（警告：未取到任何实时新闻信号。禁止基于模型记忆撰写具体事件；本栏必须返回空 items。）\n";
@@ -357,11 +360,12 @@ async function generateSection(env, def) {
   if (queries && queries.length) {
     signals = await fetchRss(queries[0], queries[queries.length - 1], nowMs);
   }
-  // 时效过滤后信号仍过少：放宽到 7 天再拉一轮，避免冷门栏整栏空白。
+  // 信号不足时放宽到 14 天再拉一轮，冷门栏也能凑够素材。
   if (signals.length < 3) {
-    const relaxed = await fetchRss(queries[0], queries[queries.length - 1], nowMs, 6, 7);
+    const relaxed = await fetchRss(queries[0], queries[queries.length - 1], nowMs, 8, 14);
     const seenT = new Set(signals.map(function (s) { return s.title; }));
-    relaxed.forEach(function (s) { if (!seenT.has(s.title) && signals.length < 6) { signals.push(s); seenT.add(s.title); } });
+    relaxed.forEach(function (s) { if (!seenT.has(s.title) && signals.length < 8) { signals.push(s); seenT.add(s.title); } });
+    signals.sort(function (a, b) { return (a.stale ? 1 : 0) - (b.stale ? 1 : 0); });
   }
   if (!signals.length) {
     console.warn("No live RSS signals for " + zh + "; refusing to invent news.");
