@@ -647,22 +647,27 @@ async function run(env, opts) {
     }
   } catch (e) {
   }
-  // sitemap：始终反映当前清单，避免长期停留在建站初期的日期。
-  try {
-    const siteBase = "https://mc-creator-jerry.github.io/daily-news/";
-    const urls = [siteBase].concat(manifest.dates.map(function (d) { return siteBase + d.file; }));
-    const smText = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      urls.map(function (u) { return '  <url><loc>' + u + '</loc><changefreq>daily</changefreq></url>'; }).join("\n") +
-      "\n</urlset>\n";
-    const smFile = await gh.getFile("sitemap.xml");
-    await gh.putFile("sitemap.xml", smText, "\u66F4\u65B0 sitemap " + dateStr, smFile && smFile.sha);
-  } catch (e) {
-    console.warn("sitemap update failed: " + String(e && e.message || e));
-  }
+  await syncSitemap(gh, manifest.dates, dateStr);
   const total = sections.reduce((n, b) => n + (b.items && b.items.length || 0), 0);
   console.log("daily-news published " + outName + " items=" + total + " pruned=" + pruned);
   return { ok: true, file: outName, sections: sections.length, items: total, bytes: out.length, removed, pruned };
 }
+
+// sitemap 同步：run 与 reconcile 共用，确保自愈路径也不会让 sitemap 停更。
+async function syncSitemap(gh, dates, label) {
+  try {
+    const siteBase = "https://mc-creator-jerry.github.io/daily-news/";
+    const urls = [siteBase].concat((dates || []).map(function (d) { return siteBase + d.file; }));
+    const smText = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map(function (u) { return '  <url><loc>' + u + '</loc><changefreq>daily</changefreq></url>'; }).join("\n") +
+      "\n</urlset>\n";
+    const smFile = await gh.getFile("sitemap.xml");
+    await gh.putFile("sitemap.xml", smText, "\u66F4\u65B0 sitemap " + label, smFile && smFile.sha);
+  } catch (e) {
+    console.warn("sitemap update failed: " + String(e && e.message || e));
+  }
+}
+__name(syncSitemap, "syncSitemap");
 
 // 独立自愈：只同步清单与入口，不跑 RSS/AI，subrequest 极少，供定时任务与手动调用
 async function reconcile(env) {
@@ -707,6 +712,7 @@ async function reconcile(env) {
       }
     }
   }
+  await syncSitemap(gh, days, "\u81EA\u6108 " + (days[0] && days[0].date || ""));
   return { ok: true, mode: "reconcile", dates: days, indexFixed };
 }
 __name(reconcile, "reconcile");
